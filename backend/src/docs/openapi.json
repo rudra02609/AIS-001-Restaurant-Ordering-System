@@ -1,0 +1,17 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AIS-001 Restaurant Ordering API",
+    "version": "1.0.0",
+    "description": "REST API for the AIS-001 restaurant ordering system. Documentation is expanded in docs/openapi.json."
+  },
+  "servers": [{ "url": "/api/v1" }],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": { "200": { "description": "API and database are available" } }
+      }
+    }
+  }
+}

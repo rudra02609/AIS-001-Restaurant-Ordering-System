@@ -1,0 +1,84 @@
+model Order {
+  id              String               @id @default(cuid())
+  reference       String               @unique
+  trackingToken   String               @unique
+  customerName    String
+  customerPhone   String
+  orderType       OrderType
+  status          OrderStatus          @default(PLACED)
+  deliveryAddress String?
+  notes           String?
+  subtotal        Decimal              @db.Decimal(10, 2)
+  taxAmount       Decimal              @db.Decimal(10, 2)
+  deliveryFee     Decimal              @db.Decimal(10, 2)
+  total           Decimal              @db.Decimal(10, 2)
+  currency        String               @default("INR")
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  items           OrderItem[]
+  payments        Payment[]
+  statusHistory   OrderStatusHistory[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([customerPhone])
+}
+
+model OrderItem {
+  id                  String           @id @default(cuid())
+  orderId             String
+  order               Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId          String?
+  menuItem            MenuItem?        @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+  variantId           String?
+  variant             ItemVariant?     @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  nameSnapshot        String
+  variantNameSnapshot String?
+  unitPrice           Decimal          @db.Decimal(10, 2)
+  quantity            Int
+  lineTotal           Decimal          @db.Decimal(10, 2)
+  instructions        String?
+  customizations      OrderItemAddOn[]
+
+  @@index([orderId])
+}
+
+model OrderItemAddOn {
+  id           String    @id @default(cuid())
+  orderItemId  String
+  orderItem    OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  addOnId      String?
+  addOn        AddOn?    @relation(fields: [addOnId], references: [id], onDelete: SetNull)
+  nameSnapshot String
+  price        Decimal   @db.Decimal(10, 2)
+
+  @@index([orderItemId])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  orderId       String
+  order         Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  method        PaymentMethod
+  status        PaymentStatus @default(PENDING)
+  amount        Decimal       @db.Decimal(10, 2)
+  provider      String        @default("sandbox")
+  providerRef   String?
+  failureReason String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([orderId])
+  @@index([status])
+}
+
+model OrderStatusHistory {
+  id        String      @id @default(cuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  note      String?
+  createdAt DateTime    @default(now())
+
+  @@index([orderId])
+}

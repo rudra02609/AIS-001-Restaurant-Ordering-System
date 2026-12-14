@@ -1,0 +1,18 @@
+model RestaurantSetting {
+  id              Int      @id @default(1)
+  name            String
+  description     String
+  logoUrl         String?
+  phone           String
+  email           String
+  addressLine     String
+  city            String
+  openingHours    String
+  deliveryEnabled Boolean  @default(true)
+  pickupEnabled   Boolean  @default(true)
+  taxPercent      Decimal  @db.Decimal(5, 2)
+  deliveryFee     Decimal  @db.Decimal(10, 2)
+  currency        String   @default("INR")
+  paymentMethods  String[]
+  updatedAt       DateTime @updatedAt
+}

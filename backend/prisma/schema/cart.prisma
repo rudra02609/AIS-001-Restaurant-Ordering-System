@@ -1,0 +1,33 @@
+model Cart {
+  id        String     @id @default(cuid())
+  token     String     @unique
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  items     CartItem[]
+}
+
+model CartItem {
+  id           String          @id @default(cuid())
+  cartId       String
+  cart         Cart            @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  menuItemId   String
+  menuItem     MenuItem        @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  variantId    String?
+  variant      ItemVariant?    @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  quantity     Int
+  instructions String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  addOns       CartItemAddOn[]
+
+  @@index([cartId])
+}
+
+model CartItemAddOn {
+  cartItemId String
+  addOnId    String
+  cartItem   CartItem @relation(fields: [cartItemId], references: [id], onDelete: Cascade)
+  addOn      AddOn    @relation(fields: [addOnId], references: [id], onDelete: Cascade)
+
+  @@id([cartItemId, addOnId])
+}
