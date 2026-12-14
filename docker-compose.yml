@@ -44,6 +44,9 @@ services:
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-12h}
       BCRYPT_ROUNDS: ${BCRYPT_ROUNDS:-10}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      SEED_ADMIN_NAME: ${SEED_ADMIN_NAME:-AIS Admin}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@ais001.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-ChangeMe123!}
     depends_on:
       db:
         condition: service_healthy

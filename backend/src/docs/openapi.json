@@ -3,14 +3,958 @@
   "info": {
     "title": "AIS-001 Restaurant Ordering API",
     "version": "1.0.0",
-    "description": "REST API for the AIS-001 restaurant ordering system. Documentation is expanded in docs/openapi.json."
+    "description": "REST API for the AIS-001 premium restaurant ordering system. All customer endpoints are public; admin endpoints require a JWT bearer token. Payments are sandbox-only simulations and no real gateway is connected."
   },
-  "servers": [{ "url": "/api/v1" }],
+  "servers": [{ "url": "/api/v1", "description": "Versioned API base path" }],
+  "tags": [
+    { "name": "Health" },
+    { "name": "Menu" },
+    { "name": "Cart" },
+    { "name": "Orders" },
+    { "name": "Payments" },
+    { "name": "Settings" },
+    { "name": "Admin Auth" },
+    { "name": "Admin Menu" },
+    { "name": "Admin Orders" },
+    { "name": "Admin Analytics" },
+    { "name": "Admin Settings" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "parameters": {
+      "IdOrSlug": { "name": "idOrSlug", "in": "path", "required": true, "schema": { "type": "string" } },
+      "Id": { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+      "ItemId": { "name": "itemId", "in": "path", "required": true, "schema": { "type": "string" } },
+      "PaymentId": { "name": "paymentId", "in": "path", "required": true, "schema": { "type": "string" } },
+      "TrackingToken": { "name": "trackingToken", "in": "path", "required": true, "schema": { "type": "string" } },
+      "CartToken": { "name": "x-cart-token", "in": "header", "required": true, "schema": { "type": "string" } },
+      "OrderTypeQuery": { "name": "orderType", "in": "query", "schema": { "type": "string", "enum": ["DELIVERY", "PICKUP"], "default": "DELIVERY" } },
+      "FoodType": { "name": "foodType", "in": "query", "schema": { "$ref": "#/components/schemas/FoodType" } },
+      "CategorySlug": { "name": "category", "in": "query", "schema": { "type": "string" } },
+      "Search": { "name": "search", "in": "query", "schema": { "type": "string" } },
+      "Popular": { "name": "popular", "in": "query", "schema": { "type": "string", "enum": ["true", "false"] } },
+      "Available": { "name": "available", "in": "query", "schema": { "type": "string", "enum": ["true", "false"] } },
+      "Page": { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+      "Limit": { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 50 } },
+      "Status": { "name": "status", "in": "query", "schema": { "$ref": "#/components/schemas/OrderStatus" } },
+      "From": { "name": "from", "in": "query", "schema": { "type": "string", "format": "date-time" } },
+      "To": { "name": "to", "in": "query", "schema": { "type": "string", "format": "date-time" } }
+    },
+    "responses": {
+      "Unauthorized": { "description": "Missing or invalid access token", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+      "Forbidden": { "description": "Insufficient role permissions", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+      "NotFound": { "description": "Resource not found", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+      "ValidationError": { "description": "Invalid request input", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+      "BadRequest": { "description": "Business rule violation", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+      "Conflict": { "description": "Conflicting record", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+    },
+    "schemas": {
+      "FoodType": { "type": "string", "enum": ["VEG", "NON_VEG", "EGG"] },
+      "OrderType": { "type": "string", "enum": ["DELIVERY", "PICKUP"] },
+      "OrderStatus": { "type": "string", "enum": ["PLACED", "CONFIRMED", "PREPARING", "READY_FOR_PICKUP", "OUT_FOR_DELIVERY", "COMPLETED", "CANCELLED"] },
+      "PaymentMethod": { "type": "string", "enum": ["COD", "SANDBOX_ONLINE"] },
+      "PaymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "FAILED", "REFUNDED"] },
+      "AdminRole": { "type": "string", "enum": ["ADMIN", "SUPER_ADMIN"] },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": false },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "string", "example": "VALIDATION_ERROR" },
+              "message": { "type": "string" },
+              "details": {}
+            }
+          }
+        }
+      },
+      "Meta": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer" },
+          "limit": { "type": "integer" },
+          "total": { "type": "integer" },
+          "totalPages": { "type": "integer" }
+        }
+      },
+      "Variant": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "priceDelta": { "type": "number" },
+          "isDefault": { "type": "boolean" },
+          "isAvailable": { "type": "boolean" }
+        }
+      },
+      "AddOn": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "price": { "type": "number" },
+          "isAvailable": { "type": "boolean" }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "slug": { "type": "string" },
+          "description": { "type": "string", "nullable": true },
+          "imageUrl": { "type": "string", "nullable": true },
+          "sortOrder": { "type": "integer" },
+          "isActive": { "type": "boolean" },
+          "itemCount": { "type": "integer" }
+        }
+      },
+      "MenuItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "slug": { "type": "string" },
+          "description": { "type": "string" },
+          "imageUrl": { "type": "string", "nullable": true },
+          "price": { "type": "number", "description": "Base price in the configured currency" },
+          "foodType": { "$ref": "#/components/schemas/FoodType" },
+          "isAvailable": { "type": "boolean" },
+          "isPopular": { "type": "boolean" },
+          "category": {
+            "type": "object",
+            "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "slug": { "type": "string" } }
+          },
+          "variants": { "type": "array", "items": { "$ref": "#/components/schemas/Variant" } },
+          "addOns": { "type": "array", "items": { "$ref": "#/components/schemas/AddOn" } }
+        }
+      },
+      "CartItemInput": {
+        "type": "object",
+        "required": ["menuItemId"],
+        "properties": {
+          "menuItemId": { "type": "string" },
+          "variantId": { "type": "string", "nullable": true },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 50, "default": 1 },
+          "addOnIds": { "type": "array", "items": { "type": "string" }, "default": [] },
+          "instructions": { "type": "string", "maxLength": 300, "nullable": true }
+        }
+      },
+      "CartItemUpdate": {
+        "type": "object",
+        "required": ["quantity"],
+        "properties": {
+          "quantity": { "type": "integer", "minimum": 0, "maximum": 50, "description": "Set to 0 to remove the line" },
+          "instructions": { "type": "string", "maxLength": 300, "nullable": true }
+        }
+      },
+      "CartPricing": {
+        "type": "object",
+        "properties": {
+          "subtotal": { "type": "number" },
+          "taxAmount": { "type": "number" },
+          "deliveryFee": { "type": "number" },
+          "total": { "type": "number" },
+          "currency": { "type": "string" }
+        }
+      },
+      "CartItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "menuItemId": { "type": "string" },
+          "name": { "type": "string" },
+          "variantId": { "type": "string", "nullable": true },
+          "variantName": { "type": "string", "nullable": true },
+          "basePrice": { "type": "number" },
+          "unitPrice": { "type": "number" },
+          "quantity": { "type": "integer" },
+          "lineTotal": { "type": "number" },
+          "instructions": { "type": "string", "nullable": true },
+          "addOns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": { "addOnId": { "type": "string" }, "name": { "type": "string" }, "price": { "type": "number" } }
+            }
+          }
+        }
+      },
+      "Cart": {
+        "type": "object",
+        "properties": {
+          "token": { "type": "string" },
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/CartItem" } },
+          "pricing": { "$ref": "#/components/schemas/CartPricing" }
+        }
+      },
+      "OrderItemInput": {
+        "type": "object",
+        "required": ["menuItemId", "quantity"],
+        "properties": {
+          "menuItemId": { "type": "string" },
+          "variantId": { "type": "string", "nullable": true },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 50 },
+          "addOnIds": { "type": "array", "items": { "type": "string" }, "default": [] },
+          "instructions": { "type": "string", "maxLength": 300, "nullable": true }
+        }
+      },
+      "CreateOrder": {
+        "type": "object",
+        "required": ["customerName", "customerPhone", "orderType", "paymentMethod"],
+        "properties": {
+          "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "customerPhone": { "type": "string", "example": "9876543210" },
+          "orderType": { "$ref": "#/components/schemas/OrderType" },
+          "deliveryAddress": { "type": "string", "minLength": 10, "maxLength": 300, "description": "Required when orderType is DELIVERY" },
+          "notes": { "type": "string", "maxLength": 500 },
+          "paymentMethod": { "$ref": "#/components/schemas/PaymentMethod" },
+          "cartToken": { "type": "string", "description": "Alternative to items; may also be sent in x-cart-token" },
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/OrderItemInput" }, "minItems": 1, "maxItems": 50 }
+        }
+      },
+      "Payment": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "method": { "$ref": "#/components/schemas/PaymentMethod" },
+          "status": { "$ref": "#/components/schemas/PaymentStatus" },
+          "amount": { "type": "number" },
+          "provider": { "type": "string" },
+          "providerRef": { "type": "string", "nullable": true },
+          "failureReason": { "type": "string", "nullable": true },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "reference": { "type": "string", "example": "AIS-20261214-1A2B3C4D" },
+          "trackingToken": { "type": "string", "description": "Returned only when the order is created" },
+          "status": { "$ref": "#/components/schemas/OrderStatus" },
+          "orderType": { "$ref": "#/components/schemas/OrderType" },
+          "customer": {
+            "type": "object",
+            "properties": { "name": { "type": "string" }, "phone": { "type": "string" } }
+          },
+          "deliveryAddress": { "type": "string", "nullable": true },
+          "notes": { "type": "string", "nullable": true },
+          "subtotal": { "type": "number" },
+          "taxAmount": { "type": "number" },
+          "deliveryFee": { "type": "number" },
+          "total": { "type": "number" },
+          "currency": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "menuItemId": { "type": "string", "nullable": true },
+                "name": { "type": "string" },
+                "variantName": { "type": "string", "nullable": true },
+                "unitPrice": { "type": "number" },
+                "quantity": { "type": "integer" },
+                "lineTotal": { "type": "number" },
+                "instructions": { "type": "string", "nullable": true },
+                "addOns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "string" },
+                      "name": { "type": "string" },
+                      "price": { "type": "number" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "payments": { "type": "array", "items": { "$ref": "#/components/schemas/Payment" } },
+          "statusHistory": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": { "$ref": "#/components/schemas/OrderStatus" },
+                "note": { "type": "string", "nullable": true },
+                "createdAt": { "type": "string", "format": "date-time" }
+              }
+            }
+          },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Settings": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "logoUrl": { "type": "string", "nullable": true },
+          "phone": { "type": "string" },
+          "email": { "type": "string" },
+          "addressLine": { "type": "string" },
+          "city": { "type": "string" },
+          "openingHours": { "type": "string" },
+          "deliveryEnabled": { "type": "boolean" },
+          "pickupEnabled": { "type": "boolean" },
+          "taxPercent": { "type": "number" },
+          "deliveryFee": { "type": "number" },
+          "currency": { "type": "string" },
+          "paymentMethods": { "type": "array", "items": { "$ref": "#/components/schemas/PaymentMethod" } }
+        }
+      },
+      "AdminUser": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "email": { "type": "string" },
+          "role": { "$ref": "#/components/schemas/AdminRole" }
+        }
+      },
+      "AdminLogin": {
+        "type": "object",
+        "required": ["email", "password"],
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "password": { "type": "string", "minLength": 8, "maxLength": 72 }
+        }
+      },
+      "CategoryInput": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+          "slug": { "type": "string" },
+          "description": { "type": "string", "maxLength": 500 },
+          "imageUrl": { "type": "string" },
+          "sortOrder": { "type": "integer", "minimum": 0, "maximum": 999 },
+          "isActive": { "type": "boolean" }
+        }
+      },
+      "CategoryUpdate": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+          "slug": { "type": "string" },
+          "description": { "type": "string", "maxLength": 500 },
+          "imageUrl": { "type": "string" },
+          "sortOrder": { "type": "integer", "minimum": 0, "maximum": 999 },
+          "isActive": { "type": "boolean" }
+        }
+      },
+      "MenuItemInput": {
+        "type": "object",
+        "required": ["categoryId", "name", "description", "price"],
+        "properties": {
+          "categoryId": { "type": "string" },
+          "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "slug": { "type": "string" },
+          "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "imageUrl": { "type": "string" },
+          "price": { "type": "number", "minimum": 0 },
+          "foodType": { "$ref": "#/components/schemas/FoodType" },
+          "isAvailable": { "type": "boolean" },
+          "isPopular": { "type": "boolean" },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": { "type": "string" },
+                "priceDelta": { "type": "number" },
+                "isDefault": { "type": "boolean" },
+                "isAvailable": { "type": "boolean" }
+              }
+            }
+          },
+          "addOnIds": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "MenuItemUpdate": {
+        "type": "object",
+        "properties": {
+          "categoryId": { "type": "string" },
+          "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "slug": { "type": "string" },
+          "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "imageUrl": { "type": "string" },
+          "price": { "type": "number", "minimum": 0 },
+          "foodType": { "$ref": "#/components/schemas/FoodType" },
+          "isAvailable": { "type": "boolean" },
+          "isPopular": { "type": "boolean" },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": { "type": "string" },
+                "priceDelta": { "type": "number" },
+                "isDefault": { "type": "boolean" },
+                "isAvailable": { "type": "boolean" }
+              }
+            }
+          },
+          "addOnIds": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "VariantInput": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "priceDelta": { "type": "number" },
+          "isDefault": { "type": "boolean" },
+          "isAvailable": { "type": "boolean" }
+        }
+      },
+      "VariantUpdate": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "priceDelta": { "type": "number" },
+          "isDefault": { "type": "boolean" },
+          "isAvailable": { "type": "boolean" }
+        }
+      },
+      "AddOnInput": {
+        "type": "object",
+        "required": ["name", "price"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+          "price": { "type": "number", "minimum": 0 },
+          "isAvailable": { "type": "boolean" }
+        }
+      },
+      "AddOnUpdate": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+          "price": { "type": "number", "minimum": 0 },
+          "isAvailable": { "type": "boolean" }
+        }
+      },
+      "OrderStatusUpdate": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": { "$ref": "#/components/schemas/OrderStatus" },
+          "note": { "type": "string", "maxLength": 300 }
+        }
+      },
+      "PaymentStatusUpdate": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": { "$ref": "#/components/schemas/PaymentStatus" },
+          "failureReason": { "type": "string", "maxLength": 200 }
+        }
+      },
+      "SandboxConfirm": {
+        "type": "object",
+        "required": ["paymentId", "trackingToken", "outcome"],
+        "properties": {
+          "paymentId": { "type": "string" },
+          "trackingToken": { "type": "string" },
+          "outcome": { "type": "string", "enum": ["SUCCESS", "FAILURE"] },
+          "failureReason": { "type": "string", "maxLength": 200 }
+        }
+      },
+      "SettingsUpdate": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "logoUrl": { "type": "string", "nullable": true },
+          "phone": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "addressLine": { "type": "string" },
+          "city": { "type": "string" },
+          "openingHours": { "type": "string" },
+          "deliveryEnabled": { "type": "boolean" },
+          "pickupEnabled": { "type": "boolean" },
+          "taxPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+          "deliveryFee": { "type": "number", "minimum": 0 },
+          "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+          "paymentMethods": { "type": "array", "items": { "$ref": "#/components/schemas/PaymentMethod" } }
+        }
+      },
+      "AnalyticsOverview": {
+        "type": "object",
+        "properties": {
+          "totalOrders": { "type": "integer" },
+          "pendingOrders": { "type": "integer" },
+          "completedOrders": { "type": "integer" },
+          "cancelledOrders": { "type": "integer" },
+          "recordedRevenue": { "type": "number", "description": "Sum of payments with status PAID" },
+          "recentOrders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "reference": { "type": "string" },
+                "customerName": { "type": "string" },
+                "status": { "$ref": "#/components/schemas/OrderStatus" },
+                "orderType": { "$ref": "#/components/schemas/OrderType" },
+                "total": { "type": "number" },
+                "createdAt": { "type": "string", "format": "date-time" }
+              }
+            }
+          }
+        }
+      },
+      "PopularItem": {
+        "type": "object",
+        "properties": {
+          "menuItemId": { "type": "string", "nullable": true },
+          "name": { "type": "string" },
+          "quantitySold": { "type": "integer" },
+          "revenue": { "type": "number" }
+        }
+      },
+      "Deleted": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "object", "properties": { "deleted": { "type": "boolean" } } } } }
+    }
+  },
   "paths": {
     "/health": {
       "get": {
-        "summary": "Health check",
-        "responses": { "200": { "description": "API and database are available" } }
+        "tags": ["Health"],
+        "summary": "Health check including database connectivity",
+        "responses": {
+          "200": { "description": "API and database available" },
+          "503": { "description": "Database unavailable", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/menu/categories": {
+      "get": {
+        "tags": ["Menu"],
+        "summary": "List active menu categories",
+        "responses": {
+          "200": {
+            "description": "Categories",
+            "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/Category" } } } } } }
+          }
+        }
+      }
+    },
+    "/menu/items": {
+      "get": {
+        "tags": ["Menu"],
+        "summary": "List, search and filter menu items",
+        "parameters": [
+          { "$ref": "#/components/parameters/CategorySlug" },
+          { "$ref": "#/components/parameters/FoodType" },
+          { "$ref": "#/components/parameters/Search" },
+          { "$ref": "#/components/parameters/Popular" },
+          { "$ref": "#/components/parameters/Available" },
+          { "$ref": "#/components/parameters/Page" },
+          { "$ref": "#/components/parameters/Limit" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated menu items",
+            "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/MenuItem" } }, "meta": { "$ref": "#/components/schemas/Meta" } } } } }
+          },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/menu/items/{idOrSlug}": {
+      "get": {
+        "tags": ["Menu"],
+        "summary": "Get a menu item by id or slug",
+        "parameters": [{ "$ref": "#/components/parameters/IdOrSlug" }],
+        "responses": {
+          "200": { "description": "Menu item", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/MenuItem" } } } } } },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/menu/items/{idOrSlug}/availability": {
+      "get": {
+        "tags": ["Menu"],
+        "summary": "Check item and variant availability",
+        "parameters": [{ "$ref": "#/components/parameters/IdOrSlug" }],
+        "responses": { "200": { "description": "Availability snapshot" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/menu/popular": {
+      "get": {
+        "tags": ["Menu"],
+        "summary": "List popular items",
+        "parameters": [{ "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 6 } }],
+        "responses": {
+          "200": { "description": "Popular items", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/MenuItem" } } } } } } }
+        }
+      }
+    },
+    "/cart": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "Create a guest cart",
+        "responses": { "201": { "description": "Cart created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Cart" } } } } }
+      },
+      "get": {
+        "tags": ["Cart"],
+        "summary": "Get the current cart with recalculated pricing",
+        "parameters": [{ "$ref": "#/components/parameters/CartToken" }, { "$ref": "#/components/parameters/OrderTypeQuery" }],
+        "responses": {
+          "200": { "description": "Cart", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Cart" } } } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "delete": {
+        "tags": ["Cart"],
+        "summary": "Remove all items from the cart",
+        "parameters": [{ "$ref": "#/components/parameters/CartToken" }],
+        "responses": { "200": { "description": "Cleared cart" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/cart/items": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "Add an item to the cart (creates a cart when no token is supplied)",
+        "parameters": [{ "name": "x-cart-token", "in": "header", "required": false, "schema": { "type": "string" } }, { "$ref": "#/components/parameters/OrderTypeQuery" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CartItemInput" } } } },
+        "responses": {
+          "201": { "description": "Updated cart", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Cart" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/cart/items/{itemId}": {
+      "patch": {
+        "tags": ["Cart"],
+        "summary": "Update cart item quantity or instructions (quantity 0 removes it)",
+        "parameters": [{ "$ref": "#/components/parameters/CartToken" }, { "$ref": "#/components/parameters/ItemId" }, { "$ref": "#/components/parameters/OrderTypeQuery" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CartItemUpdate" } } } },
+        "responses": { "200": { "description": "Updated cart" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      },
+      "delete": {
+        "tags": ["Cart"],
+        "summary": "Remove a line from the cart",
+        "parameters": [{ "$ref": "#/components/parameters/CartToken" }, { "$ref": "#/components/parameters/ItemId" }],
+        "responses": { "200": { "description": "Updated cart" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/orders": {
+      "post": {
+        "tags": ["Orders"],
+        "summary": "Place a guest order; totals are recalculated server-side",
+        "parameters": [{ "name": "x-cart-token", "in": "header", "required": false, "schema": { "type": "string" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateOrder" } } } },
+        "responses": {
+          "201": { "description": "Order created with tracking token", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Order" } } } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/orders/track/{trackingToken}": {
+      "get": {
+        "tags": ["Orders"],
+        "summary": "Securely track an order using its unpredictable tracking token",
+        "parameters": [{ "$ref": "#/components/parameters/TrackingToken" }],
+        "responses": {
+          "200": { "description": "Order status and history", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Order" } } } } } },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/payments/sandbox/confirm": {
+      "post": {
+        "tags": ["Payments"],
+        "summary": "Simulate a sandbox online payment outcome",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SandboxConfirm" } } } },
+        "responses": {
+          "200": { "description": "Payment outcome recorded" },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/payments/sandbox/{paymentId}": {
+      "get": {
+        "tags": ["Payments"],
+        "summary": "Poll a sandbox payment status",
+        "parameters": [{ "$ref": "#/components/parameters/PaymentId" }, { "name": "trackingToken", "in": "query", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Payment status" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/settings": {
+      "get": {
+        "tags": ["Settings"],
+        "summary": "Public restaurant settings",
+        "responses": { "200": { "description": "Settings", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Settings" } } } } } } }
+      }
+    },
+    "/admin/auth/login": {
+      "post": {
+        "tags": ["Admin Auth"],
+        "summary": "Authenticate an administrator",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AdminLogin" } } } },
+        "responses": {
+          "200": { "description": "JWT access token and safe admin profile" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+    "/admin/auth/me": {
+      "get": {
+        "tags": ["Admin Auth"],
+        "summary": "Get the authenticated administrator",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Admin profile" }, "401": { "$ref": "#/components/responses/Unauthorized" } }
+      }
+    },
+    "/admin/menu/categories": {
+      "get": {
+        "tags": ["Admin Menu"],
+        "summary": "List all categories including inactive ones",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Categories" }, "401": { "$ref": "#/components/responses/Unauthorized" } }
+      },
+      "post": {
+        "tags": ["Admin Menu"],
+        "summary": "Create a category",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CategoryInput" } } } },
+        "responses": { "201": { "description": "Category created" }, "401": { "$ref": "#/components/responses/Unauthorized" }, "422": { "$ref": "#/components/responses/ValidationError" } }
+      }
+    },
+    "/admin/menu/categories/{id}": {
+      "patch": {
+        "tags": ["Admin Menu"],
+        "summary": "Update a category",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CategoryUpdate" } } } },
+        "responses": { "200": { "description": "Category updated" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      },
+      "delete": {
+        "tags": ["Admin Menu"],
+        "summary": "Delete an empty category (SUPER_ADMIN only)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Deleted", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Deleted" } } } }, "403": { "$ref": "#/components/responses/Forbidden" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
+    "/admin/menu/items": {
+      "get": {
+        "tags": ["Admin Menu"],
+        "summary": "List all items including unavailable ones",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "categoryId", "in": "query", "schema": { "type": "string" } },
+          { "$ref": "#/components/parameters/Search" },
+          { "$ref": "#/components/parameters/Available" },
+          { "$ref": "#/components/parameters/Page" },
+          { "$ref": "#/components/parameters/Limit" }
+        ],
+        "responses": { "200": { "description": "Items" }, "401": { "$ref": "#/components/responses/Unauthorized" } }
+      },
+      "post": {
+        "tags": ["Admin Menu"],
+        "summary": "Create a menu item with optional variants and add-ons",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MenuItemInput" } } } },
+        "responses": { "201": { "description": "Item created" }, "422": { "$ref": "#/components/responses/ValidationError" } }
+      }
+    },
+    "/admin/menu/items/{id}": {
+      "get": {
+        "tags": ["Admin Menu"],
+        "summary": "Get an item for administration",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Item" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      },
+      "patch": {
+        "tags": ["Admin Menu"],
+        "summary": "Update item fields, replace variants or add-on links",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MenuItemUpdate" } } } },
+        "responses": { "200": { "description": "Item updated" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      },
+      "delete": {
+        "tags": ["Admin Menu"],
+        "summary": "Delete an item (SUPER_ADMIN only)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Deleted" }, "403": { "$ref": "#/components/responses/Forbidden" } }
+      }
+    },
+    "/admin/menu/items/{id}/availability": {
+      "patch": {
+        "tags": ["Admin Menu"],
+        "summary": "Update item availability",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["isAvailable"], "properties": { "isAvailable": { "type": "boolean" } } } } } },
+        "responses": { "200": { "description": "Availability updated" } }
+      }
+    },
+    "/admin/menu/items/{id}/variants": {
+      "post": {
+        "tags": ["Admin Menu"],
+        "summary": "Add a variant to an item",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VariantInput" } } } },
+        "responses": { "201": { "description": "Variant created" }, "422": { "$ref": "#/components/responses/ValidationError" } }
+      }
+    },
+    "/admin/menu/variants/{id}": {
+      "patch": {
+        "tags": ["Admin Menu"],
+        "summary": "Update a variant",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VariantUpdate" } } } },
+        "responses": { "200": { "description": "Variant updated" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      },
+      "delete": {
+        "tags": ["Admin Menu"],
+        "summary": "Delete a variant (SUPER_ADMIN only)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/admin/menu/add-ons": {
+      "get": {
+        "tags": ["Admin Menu"],
+        "summary": "List add-ons",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Add-ons" } }
+      },
+      "post": {
+        "tags": ["Admin Menu"],
+        "summary": "Create an add-on",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AddOnInput" } } } },
+        "responses": { "201": { "description": "Add-on created" }, "422": { "$ref": "#/components/responses/ValidationError" } }
+      }
+    },
+    "/admin/menu/add-ons/{id}": {
+      "patch": {
+        "tags": ["Admin Menu"],
+        "summary": "Update an add-on",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AddOnUpdate" } } } },
+        "responses": { "200": { "description": "Add-on updated" } }
+      },
+      "delete": {
+        "tags": ["Admin Menu"],
+        "summary": "Delete an add-on (SUPER_ADMIN only)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/admin/orders": {
+      "get": {
+        "tags": ["Admin Orders"],
+        "summary": "List orders with status, date and search filters",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "$ref": "#/components/parameters/Status" },
+          { "$ref": "#/components/parameters/From" },
+          { "$ref": "#/components/parameters/To" },
+          { "$ref": "#/components/parameters/Search" },
+          { "$ref": "#/components/parameters/Page" },
+          { "$ref": "#/components/parameters/Limit" }
+        ],
+        "responses": { "200": { "description": "Paginated orders" }, "401": { "$ref": "#/components/responses/Unauthorized" } }
+      }
+    },
+    "/admin/orders/{id}": {
+      "get": {
+        "tags": ["Admin Orders"],
+        "summary": "Get full order details",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Order", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Order" } } } } } }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/admin/orders/{id}/status": {
+      "patch": {
+        "tags": ["Admin Orders"],
+        "summary": "Transition an order to a valid next status",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/OrderStatusUpdate" } } } },
+        "responses": { "200": { "description": "Order updated" }, "400": { "$ref": "#/components/responses/BadRequest" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/admin/orders/{id}/cancel": {
+      "post": {
+        "tags": ["Admin Orders"],
+        "summary": "Cancel an eligible order and record a note",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": false, "content": { "application/json": { "schema": { "type": "object", "properties": { "note": { "type": "string" } } } } } },
+        "responses": { "200": { "description": "Order cancelled" }, "400": { "$ref": "#/components/responses/BadRequest" } }
+      }
+    },
+    "/admin/orders/payments/{paymentId}": {
+      "patch": {
+        "tags": ["Admin Orders"],
+        "summary": "Update a payment status (for example mark COD as paid)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/PaymentId" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PaymentStatusUpdate" } } } },
+        "responses": { "200": { "description": "Payment updated" }, "400": { "$ref": "#/components/responses/BadRequest" } }
+      }
+    },
+    "/admin/analytics/overview": {
+      "get": {
+        "tags": ["Admin Analytics"],
+        "summary": "Database-driven order and revenue overview",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Analytics", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/AnalyticsOverview" } } } } } } }
+      }
+    },
+    "/admin/analytics/popular-items": {
+      "get": {
+        "tags": ["Admin Analytics"],
+        "summary": "Popular items aggregated from non-cancelled orders",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Popular items", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/PopularItem" } } } } } } } }
+      }
+    },
+    "/admin/settings": {
+      "get": {
+        "tags": ["Admin Settings"],
+        "summary": "Get restaurant settings",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Settings" } }
+      },
+      "patch": {
+        "tags": ["Admin Settings"],
+        "summary": "Update restaurant settings",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SettingsUpdate" } } } },
+        "responses": { "200": { "description": "Settings updated", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Settings" } } } } } }, "422": { "$ref": "#/components/responses/ValidationError" } }
       }
     }
   }

@@ -9,7 +9,7 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "lint": "eslint src/**/*.ts tests/**/*.ts prisma/**/*.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "check:lines": "node scripts/check-lines.mjs",
