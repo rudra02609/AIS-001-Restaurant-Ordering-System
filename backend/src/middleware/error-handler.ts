@@ -28,6 +28,10 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     }
     return sendError(res, 400, "DATABASE_ERROR", "Database operation failed");
   }
+  const httpStatus = (error as { status?: number }).status;
+  if (typeof httpStatus === "number" && httpStatus >= 400 && httpStatus < 500) {
+    return sendError(res, httpStatus, "REQUEST_ERROR", error instanceof Error ? error.message : "Invalid request");
+  }
   console.error("Unhandled error:", error);
   const message = env.NODE_ENV === "production" ? "Something went wrong" : String(error);
   return sendError(res, 500, "INTERNAL_ERROR", message);

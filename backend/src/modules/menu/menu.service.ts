@@ -2,7 +2,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "../../db/prisma";
 import { notFound } from "../../lib/errors";
 import type { ListItemsQuery } from "./menu.schemas";
-import { serializeMenuItem, type MenuItemWithDetails } from "./menu.serializers";
+import { serializeCategory, serializeMenuItem, type MenuItemWithDetails } from "./menu.serializers";
 
 export const itemInclude = {
   category: true,
@@ -11,11 +11,12 @@ export const itemInclude = {
 } satisfies Prisma.MenuItemInclude;
 
 export async function listCategories() {
-  return prisma.menuCategory.findMany({
+  const categories = await prisma.menuCategory.findMany({
     where: { isActive: true },
     include: { _count: { select: { items: { where: { isAvailable: true } } } } },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
   });
+  return categories.map(serializeCategory);
 }
 
 export async function listItems(query: ListItemsQuery) {

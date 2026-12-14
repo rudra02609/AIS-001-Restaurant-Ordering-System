@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 const moneyField = z.coerce.number().min(0).max(100000);
+const deltaField = z.coerce.number().min(-100000).max(100000);
 
 export const createCategorySchema = z.object({
   name: z.string().trim().min(2).max(60),
@@ -22,14 +23,14 @@ export const updateCategorySchema = z.object({
 
 export const variantInputSchema = z.object({
   name: z.string().trim().min(1).max(60),
-  priceDelta: moneyField.default(0),
+  priceDelta: deltaField.default(0),
   isDefault: z.boolean().default(false),
   isAvailable: z.boolean().default(true),
 });
 
 export const updateVariantSchema = z.object({
   name: z.string().trim().min(1).max(60).optional(),
-  priceDelta: moneyField.optional(),
+  priceDelta: deltaField.optional(),
   isDefault: z.boolean().optional(),
   isAvailable: z.boolean().optional(),
 });

@@ -2,7 +2,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "../../db/prisma";
 import { notFound } from "../../lib/errors";
 import { slugify } from "../../lib/tokens";
-import { itemInclude, } from "../menu/menu.service";
+import { itemInclude } from "../menu/menu.service";
 import { serializeMenuItem, type MenuItemWithDetails } from "../menu/menu.serializers";
 import type { AdminItemQuery, CreateItemInput, UpdateItemInput, VariantInput } from "./admin-menu.schemas";
 
@@ -35,11 +35,11 @@ export async function getAdminItem(id: string) {
   return serializeMenuItem(item as MenuItemWithDetails);
 }
 
-async function replaceVariants(itemId: string, variants: VariantInput[]) {
+async function replaceVariants(db: Prisma.TransactionClient, itemId: string, variants: VariantInput[]) {
   const keep = variants.map((variant) => variant.name);
-  await prisma.itemVariant.deleteMany({ where: { menuItemId: itemId, name: { notIn: keep } } });
+  await db.itemVariant.deleteMany({ where: { menuItemId: itemId, name: { notIn: keep } } });
   for (const variant of variants) {
-    await prisma.itemVariant.upsert({
+    await db.itemVariant.upsert({
       where: { menuItemId_name: { menuItemId: itemId, name: variant.name } },
       update: {
         priceDelta: variant.priceDelta,
@@ -51,10 +51,10 @@ async function replaceVariants(itemId: string, variants: VariantInput[]) {
   }
 }
 
-async function replaceAddOns(itemId: string, addOnIds: string[]) {
-  await prisma.menuItemAddOn.deleteMany({ where: { menuItemId: itemId } });
+async function replaceAddOns(db: Prisma.TransactionClient, itemId: string, addOnIds: string[]) {
+  await db.menuItemAddOn.deleteMany({ where: { menuItemId: itemId } });
   if (addOnIds.length === 0) return;
-  await prisma.menuItemAddOn.createMany({
+  await db.menuItemAddOn.createMany({
     data: [...new Set(addOnIds)].map((addOnId) => ({ menuItemId: itemId, addOnId })),
     skipDuplicates: true,
   });
@@ -62,11 +62,14 @@ async function replaceAddOns(itemId: string, addOnIds: string[]) {
 
 export async function createItem(input: CreateItemInput) {
   const { variants, addOnIds, ...rest } = input;
-  const item = await prisma.menuItem.create({
-    data: { ...rest, slug: input.slug ?? slugify(input.name) },
+  const item = await prisma.$transaction(async (tx) => {
+    const created = await tx.menuItem.create({
+      data: { ...rest, slug: input.slug ?? slugify(input.name) },
+    });
+    if (variants) await replaceVariants(tx, created.id, variants);
+    if (addOnIds) await replaceAddOns(tx, created.id, addOnIds);
+    return created;
   });
-  if (variants) await replaceVariants(item.id, variants);
-  if (addOnIds) await replaceAddOns(item.id, addOnIds);
   return getAdminItem(item.id);
 }
 
@@ -74,9 +77,11 @@ export async function updateItem(id: string, input: UpdateItemInput) {
   const exists = await prisma.menuItem.findUnique({ where: { id } });
   if (!exists) throw notFound("Menu item not found");
   const { variants, addOnIds, ...rest } = input;
-  await prisma.menuItem.update({ where: { id }, data: rest });
-  if (variants) await replaceVariants(id, variants);
-  if (addOnIds) await replaceAddOns(id, addOnIds);
+  await prisma.$transaction(async (tx) => {
+    await tx.menuItem.update({ where: { id }, data: rest });
+    if (variants) await replaceVariants(tx, id, variants);
+    if (addOnIds) await replaceAddOns(tx, id, addOnIds);
+  });
   return getAdminItem(id);
 }
 

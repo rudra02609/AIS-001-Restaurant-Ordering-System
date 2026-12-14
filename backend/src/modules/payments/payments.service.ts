@@ -14,17 +14,17 @@ export async function getSandboxPayment(paymentId: string, trackingToken: string
 
 export async function confirmSandboxPayment(input: ConfirmSandboxInput) {
   const found = await getSandboxPayment(input.paymentId, input.trackingToken);
-  const payment = await prisma.payment.findUnique({ where: { id: input.paymentId } });
-  if (!payment) throw notFound("Payment not found");
-  if (payment.method !== "SANDBOX_ONLINE") throw badRequest("Not a sandbox online payment");
-  if (payment.status !== "PENDING") throw badRequest(`Payment is already ${payment.status}`);
+  if (found.payment.method !== "SANDBOX_ONLINE") throw badRequest("Not a sandbox online payment");
+  if (found.payment.status !== "PENDING") throw badRequest(`Payment is already ${found.payment.status}`);
   const status = input.outcome === "SUCCESS" ? "PAID" : "FAILED";
-  const updated = await prisma.payment.update({
-    where: { id: payment.id },
+  const result = await prisma.payment.updateMany({
+    where: { id: input.paymentId, status: "PENDING" },
     data: {
       status,
       failureReason: status === "FAILED" ? input.failureReason ?? "Sandbox payment failed" : null,
     },
   });
+  if (result.count === 0) throw badRequest("Payment is no longer pending");
+  const updated = await prisma.payment.findUniqueOrThrow({ where: { id: input.paymentId } });
   return { ...found, payment: serializePayment(updated) };
 }

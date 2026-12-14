@@ -1,13 +1,15 @@
 import { prisma } from "../../db/prisma";
 import { conflict, notFound } from "../../lib/errors";
 import { slugify } from "../../lib/tokens";
+import { serializeCategory } from "../menu/menu.serializers";
 import type { CreateCategoryInput, UpdateCategoryInput } from "./admin-menu.schemas";
 
 export async function listAllCategories() {
-  return prisma.menuCategory.findMany({
+  const categories = await prisma.menuCategory.findMany({
     include: { _count: { select: { items: true } } },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
   });
+  return categories.map(serializeCategory);
 }
 
 export async function createCategory(input: CreateCategoryInput) {
