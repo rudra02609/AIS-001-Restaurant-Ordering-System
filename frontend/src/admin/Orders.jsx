@@ -1,76 +1,172 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import AdminDialog, { AdminBadge, AdminHeader } from './AdminDialog.jsx'
-import { adminOrders, formatINR } from '../data/menu'
+import { cancelOrder, listAdminOrders, updateOrderStatus } from '../api/admin'
+import { formatINR } from '../data/menu'
 
-const statusOptions = ['All statuses', 'Placed', 'Confirmed', 'Preparing', 'Completed', 'Cancelled']
-const toneByStatus = {
-  Placed: 'amber',
-  Confirmed: 'blue',
-  Preparing: 'amber',
-  Completed: 'green',
-  Cancelled: 'red',
+const statusOptions = [
+  { value: 'ALL', label: 'All statuses' },
+  { value: 'PLACED', label: 'Placed' },
+  { value: 'CONFIRMED', label: 'Confirmed' },
+  { value: 'PREPARING', label: 'Preparing' },
+  { value: 'READY_FOR_PICKUP', label: 'Ready' },
+  { value: 'OUT_FOR_DELIVERY', label: 'Out for delivery' },
+  { value: 'COMPLETED', label: 'Completed' },
+  { value: 'CANCELLED', label: 'Cancelled' },
+]
+
+const statusLabel = {
+  PLACED: 'Placed',
+  CONFIRMED: 'Confirmed',
+  PREPARING: 'Preparing',
+  READY_FOR_PICKUP: 'Ready for pickup',
+  OUT_FOR_DELIVERY: 'Out for delivery',
+  COMPLETED: 'Completed',
+  CANCELLED: 'Cancelled',
 }
+
+const toneByStatus = {
+  PLACED: 'amber',
+  CONFIRMED: 'blue',
+  PREPARING: 'amber',
+  READY_FOR_PICKUP: 'green',
+  OUT_FOR_DELIVERY: 'blue',
+  COMPLETED: 'green',
+  CANCELLED: 'red',
+}
+
+const paymentLabel = {
+  PENDING: 'Due',
+  PAID: 'Paid',
+  FAILED: 'Failed',
+  REFUNDED: 'Refunded',
+}
+
 const paymentTone = {
-  Paid: 'green',
-  Due: 'amber',
-  Refunded: 'red',
+  PAID: 'green',
+  PENDING: 'amber',
+  FAILED: 'red',
+  REFUNDED: 'red',
+}
+
+function nextStatusesFor(order) {
+  if (!order) return []
+  switch (order.status) {
+    case 'PLACED':
+      return ['CONFIRMED']
+    case 'CONFIRMED':
+      return ['PREPARING']
+    case 'PREPARING':
+      return [order.orderType === 'PICKUP' ? 'READY_FOR_PICKUP' : 'OUT_FOR_DELIVERY']
+    case 'READY_FOR_PICKUP':
+    case 'OUT_FOR_DELIVERY':
+      return ['COMPLETED']
+    default:
+      return []
+  }
+}
+
+function canCancelOrder(order) {
+  return Boolean(order && ['PLACED', 'CONFIRMED', 'PREPARING'].includes(order.status))
+}
+
+function formatTime(iso) {
+  if (!iso) return ''
+  try {
+    return new Date(iso).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+  } catch {
+    return ''
+  }
 }
 
 export default function Orders() {
-  const [orders, setOrders] = useState(adminOrders)
+  const [orders, setOrders] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState('')
   const [search, setSearch] = useState('')
-  const [statusFilter, setStatusFilter] = useState('All statuses')
-  const [channel, setChannel] = useState('All channels')
-  const [selectedId, setSelectedId] = useState(adminOrders[0].id)
+  const [statusFilter, setStatusFilter] = useState('ALL')
+  const [channel, setChannel] = useState('ALL')
+  const [selectedId, setSelectedId] = useState('')
   const [updateOpen, setUpdateOpen] = useState(false)
   const [cancelOpen, setCancelOpen] = useState(false)
-  const [savedOpen, setSavedOpen] = useState(false)
+  const [actionError, setActionError] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
+  const [savedMessage, setSavedMessage] = useState('')
+
+  const loadOrders = useCallback(async () => {
+    try {
+      setIsLoading(true)
+      setError('')
+      const data = await listAdminOrders({ limit: 50 })
+      const list = Array.isArray(data) ? data : data?.items || []
+      setOrders(list)
+      setSelectedId((prev) => (prev && list.some((o) => o.id === prev) ? prev : list[0]?.id || ''))
+    } catch (err) {
+      setError(err.message || 'Failed to load orders.')
+    } finally {
+      setIsLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    loadOrders()
+  }, [loadOrders])
 
   const visible = useMemo(() => {
+    const query = search.trim().toLowerCase()
     return orders.filter((order) => {
-      const matchesSearch = `${order.id} ${order.customer}`.toLowerCase().includes(search.trim().toLowerCase())
-      const matchesStatus = statusFilter === 'All statuses' || order.status === statusFilter
-      const matchesChannel = channel === 'All channels' || order.channel === channel
+      const matchesSearch =
+        !query ||
+        `${order.reference} ${order.customer?.name || ''} ${order.customer?.phone || ''}`
+          .toLowerCase()
+          .includes(query)
+      const matchesStatus = statusFilter === 'ALL' || order.status === statusFilter
+      const matchesChannel = channel === 'ALL' || order.orderType === channel
       return matchesSearch && matchesStatus && matchesChannel
     })
   }, [orders, search, statusFilter, channel])
 
-  const selected = orders.find((order) => order.id === selectedId) || orders[0]
+  const selected = orders.find((order) => order.id === selectedId) || visible[0] || null
+  const primaryPayment = selected?.payments?.[0] || null
+  const nextStatuses = nextStatusesFor(selected)
 
-  function setStatus(status) {
-    setOrders((prev) =>
-      prev.map((order) =>
-        order.id === selected.id
-          ? {
-              ...order,
-              status,
-              payment: status === 'Cancelled' ? 'Refunded' : order.payment,
-              paymentLabel:
-                status === 'Cancelled' ? 'Refunded · Sandbox online' : order.paymentLabel,
-            }
-          : order,
-      ),
-    )
-    setUpdateOpen(false)
-    setSavedOpen(true)
+  async function handleUpdateStatus(nextStatus) {
+    if (!selected) return
+    setActionError('')
+    setIsSaving(true)
+    try {
+      const updated = await updateOrderStatus(selected.id, nextStatus)
+      setOrders((prev) => prev.map((order) => (order.id === updated.id ? updated : order)))
+      setUpdateOpen(false)
+      setSavedMessage(`Order #${updated.reference} is now ${statusLabel[updated.status] || updated.status}.`)
+    } catch (err) {
+      setActionError(err.message || 'Failed to update status.')
+    } finally {
+      setIsSaving(false)
+    }
   }
 
-  function cancelOrder() {
-    setOrders((prev) =>
-      prev.map((order) =>
-        order.id === selected.id
-          ? { ...order, status: 'Cancelled', payment: 'Refunded', paymentLabel: 'Refunded · Sandbox online' }
-          : order,
-      ),
-    )
-    setCancelOpen(false)
-    setSavedOpen(true)
+  async function handleCancelOrder() {
+    if (!selected) return
+    setActionError('')
+    setIsSaving(true)
+    try {
+      const updated = await cancelOrder(selected.id, 'Cancelled from admin dashboard')
+      setOrders((prev) => prev.map((order) => (order.id === updated.id ? updated : order)))
+      setCancelOpen(false)
+      setSavedMessage(`Order #${updated.reference} has been cancelled.`)
+    } catch (err) {
+      setActionError(err.message || 'Failed to cancel order.')
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   return (
     <div className="admin-page">
       <AdminHeader title="Order management" subtitle="Track orders and manage the service queue." />
+
+      {error && <div className="admin-alert admin-alert--error">{error}</div>}
 
       <section className="admin-card admin-filter-card">
         <label className="admin-field admin-field--search">
@@ -89,21 +185,21 @@ export default function Orders() {
           <span className="admin-sr">Channel</span>
           <div className="admin-sort">
             <select value={channel} onChange={(event) => setChannel(event.target.value)} aria-label="Filter by channel">
-              <option>All channels</option>
-              <option>Delivery</option>
-              <option>Pickup</option>
+              <option value="ALL">All channels</option>
+              <option value="DELIVERY">Delivery</option>
+              <option value="PICKUP">Pickup</option>
             </select>
           </div>
         </label>
         <div className="admin-pills">
-          {statusOptions.map((status) => (
+          {statusOptions.map((opt) => (
             <button
-              key={status}
+              key={opt.value}
               type="button"
-              className={`admin-pill ${statusFilter === status ? 'admin-pill--active' : ''}`}
-              onClick={() => setStatusFilter(status)}
+              className={`admin-pill ${statusFilter === opt.value ? 'admin-pill--active' : ''}`}
+              onClick={() => setStatusFilter(opt.value)}
             >
-              {status}
+              {opt.label}
             </button>
           ))}
         </div>
@@ -114,7 +210,7 @@ export default function Orders() {
           <div className="admin-card__head">
             <div>
               <h2>Orders</h2>
-              <p>{visible.length} demo orders · 30 June 2026</p>
+              <p>{isLoading ? 'Loading…' : `${visible.length} orders`}</p>
             </div>
           </div>
           <div className="admin-table admin-table--orders">
@@ -127,74 +223,116 @@ export default function Orders() {
               <span>Payment</span>
               <span>Total</span>
             </div>
-            {visible.map((order) => (
-              <button
-                type="button"
-                className={`admin-table__row admin-table__row--orders admin-table__row--button ${selected.id === order.id ? 'is-selected' : ''}`}
-                key={order.id}
-                onClick={() => setSelectedId(order.id)}
-              >
-                <span className="admin-strong">#{order.id}</span>
-                <span>{order.customer}</span>
-                <span className="admin-muted">{order.time}</span>
-                <span>{order.channel}</span>
-                <span>
-                  <AdminBadge tone={toneByStatus[order.status]}>{order.status}</AdminBadge>
-                </span>
-                <span>
-                  <AdminBadge tone={paymentTone[order.payment]}>{order.payment}</AdminBadge>
-                </span>
-                <span className="admin-strong">{formatINR(order.total, true)}</span>
-              </button>
-            ))}
-            {visible.length === 0 && <div className="admin-empty">No orders match these filters.</div>}
+            {!isLoading &&
+              visible.map((order) => {
+                const pay = order.payments?.[0]
+                const payStatus = pay?.status || 'PENDING'
+                return (
+                  <button
+                    type="button"
+                    className={`admin-table__row admin-table__row--orders admin-table__row--button ${selected?.id === order.id ? 'is-selected' : ''}`}
+                    key={order.id}
+                    onClick={() => setSelectedId(order.id)}
+                  >
+                    <span className="admin-strong">#{order.reference}</span>
+                    <span>{order.customer?.name || 'Guest'}</span>
+                    <span className="admin-muted">{formatTime(order.createdAt)}</span>
+                    <span>{order.orderType === 'PICKUP' ? 'Pickup' : 'Delivery'}</span>
+                    <span>
+                      <AdminBadge tone={toneByStatus[order.status] || 'amber'}>
+                        {statusLabel[order.status] || order.status}
+                      </AdminBadge>
+                    </span>
+                    <span>
+                      <AdminBadge tone={paymentTone[payStatus] || 'amber'}>
+                        {paymentLabel[payStatus] || payStatus}
+                      </AdminBadge>
+                    </span>
+                    <span className="admin-strong">{formatINR(order.total, true)}</span>
+                  </button>
+                )
+              })}
+            {!isLoading && visible.length === 0 && <div className="admin-empty">No orders match these filters.</div>}
           </div>
         </section>
 
         <aside className="admin-card admin-order-detail">
-          <div className="admin-order-detail__head">
-            <h2>#{selected.id}</h2>
-            <p>
-              {selected.customer} · {selected.channel} · {selected.time}
-            </p>
-            <div className="admin-order-detail__badges">
-              <AdminBadge tone={toneByStatus[selected.status]}>{selected.status}</AdminBadge>
-              <AdminBadge tone={paymentTone[selected.payment]}>{selected.payment}</AdminBadge>
-            </div>
-          </div>
-          <hr className="admin-rule" />
-          <h3 className="admin-subhead">Items</h3>
-          <ul className="admin-order-items">
-            {selected.items.map((item) => (
-              <li key={item.name}>
-                <span>
-                  {item.name} × {item.qty}
-                </span>
-                <span>{formatINR(item.price * item.qty, true)}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="admin-order-items admin-order-items--fees">
-            <span>Tax and delivery</span>
-            <span>{formatINR(selected.fees, true)}</span>
-          </div>
-          <div className="admin-order-detail__total">
-            <span>Total</span>
-            <strong>{formatINR(selected.total, true)}</strong>
-          </div>
-          <hr className="admin-rule" />
-          <span className="admin-label">Status update</span>
-          <input className="admin-input" value={selected.status} readOnly />
-          <span className="admin-label">Payment status</span>
-          <input className="admin-input" value={selected.paymentLabel} readOnly />
-          <div className="admin-order-detail__actions">
-            <button type="button" className="admin-btn admin-btn--primary" onClick={() => setUpdateOpen(true)}>
-              Update status
-            </button>
-            <button type="button" className="admin-btn admin-btn--danger" onClick={() => setCancelOpen(true)}>
-              Cancel order
-            </button>
-          </div>
+          {!selected ? (
+            <div className="admin-empty">{isLoading ? 'Loading…' : 'Select an order to view details.'}</div>
+          ) : (
+            <>
+              <div className="admin-order-detail__head">
+                <h2>#{selected.reference}</h2>
+                <p>
+                  {selected.customer?.name || 'Guest'} · {selected.orderType === 'PICKUP' ? 'Pickup' : 'Delivery'} ·{' '}
+                  {formatTime(selected.createdAt)}
+                </p>
+                <div className="admin-order-detail__badges">
+                  <AdminBadge tone={toneByStatus[selected.status] || 'amber'}>
+                    {statusLabel[selected.status] || selected.status}
+                  </AdminBadge>
+                  <AdminBadge tone={paymentTone[primaryPayment?.status || 'PENDING'] || 'amber'}>
+                    {paymentLabel[primaryPayment?.status || 'PENDING'] || 'Due'}
+                  </AdminBadge>
+                </div>
+              </div>
+              <hr className="admin-rule" />
+              <h3 className="admin-subhead">Items</h3>
+              <ul className="admin-order-items">
+                {(selected.items || []).map((item) => (
+                  <li key={item.id}>
+                    <span>
+                      {item.variantName ? `${item.name} (${item.variantName})` : item.name} × {item.quantity}
+                    </span>
+                    <span>{formatINR(item.lineTotal, true)}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="admin-order-items admin-order-items--fees">
+                <span>Tax and delivery</span>
+                <span>{formatINR((selected.taxAmount || 0) + (selected.deliveryFee || 0), true)}</span>
+              </div>
+              <div className="admin-order-detail__total">
+                <span>Total</span>
+                <strong>{formatINR(selected.total, true)}</strong>
+              </div>
+              <hr className="admin-rule" />
+              <span className="admin-label">Status update</span>
+              <input className="admin-input" value={statusLabel[selected.status] || selected.status} readOnly />
+              <span className="admin-label">Payment status</span>
+              <input
+                className="admin-input"
+                value={`${paymentLabel[primaryPayment?.status || 'PENDING'] || 'Due'} · ${
+                  primaryPayment?.method === 'SANDBOX_ONLINE' ? 'Sandbox online' : 'Cash on delivery'
+                }`}
+                readOnly
+              />
+              <div className="admin-order-detail__actions">
+                <button
+                  type="button"
+                  className="admin-btn admin-btn--primary"
+                  disabled={nextStatuses.length === 0}
+                  onClick={() => {
+                    setActionError('')
+                    setUpdateOpen(true)
+                  }}
+                >
+                  Update status
+                </button>
+                <button
+                  type="button"
+                  className="admin-btn admin-btn--danger"
+                  disabled={!canCancelOrder(selected)}
+                  onClick={() => {
+                    setActionError('')
+                    setCancelOpen(true)
+                  }}
+                >
+                  Cancel order
+                </button>
+              </div>
+            </>
+          )}
         </aside>
       </div>
 
@@ -202,16 +340,23 @@ export default function Orders() {
         open={updateOpen}
         onClose={() => setUpdateOpen(false)}
         title="Update status"
-        subtitle={`Set the next fulfilment stage for #${selected.id}.`}
+        subtitle={selected ? `Set the next fulfilment stage for #${selected.reference}.` : ''}
       >
+        {actionError && <div className="admin-alert admin-alert--error">{actionError}</div>}
         <label className="admin-field">
           <span>Current status</span>
-          <input value={selected.status} readOnly />
+          <input value={selected ? statusLabel[selected.status] || selected.status : ''} readOnly />
         </label>
         <div className="admin-status-grid">
-          {['Confirmed', 'Preparing', 'Out for delivery', 'Completed'].map((status) => (
-            <button key={status} type="button" className="admin-btn admin-btn--ghost" onClick={() => setStatus(status)}>
-              {status}
+          {nextStatuses.map((status) => (
+            <button
+              key={status}
+              type="button"
+              className="admin-btn admin-btn--ghost"
+              disabled={isSaving}
+              onClick={() => handleUpdateStatus(status)}
+            >
+              {statusLabel[status] || status}
             </button>
           ))}
         </div>
@@ -220,26 +365,27 @@ export default function Orders() {
       <AdminDialog
         open={cancelOpen}
         onClose={() => setCancelOpen(false)}
-        title={`Cancel #${selected.id}?`}
+        title={selected ? `Cancel #${selected.reference}?` : 'Cancel order?'}
         subtitle="This stops fulfilment. Payment refunds are handled separately."
       >
+        {actionError && <div className="admin-alert admin-alert--error">{actionError}</div>}
         <div className="admin-dialog__actions">
-          <button type="button" className="admin-btn admin-btn--ghost" onClick={() => setCancelOpen(false)}>
+          <button type="button" className="admin-btn admin-btn--ghost" onClick={() => setCancelOpen(false)} disabled={isSaving}>
             Keep order
           </button>
-          <button type="button" className="admin-btn admin-btn--danger" onClick={cancelOrder}>
-            Cancel in demo
+          <button type="button" className="admin-btn admin-btn--danger" onClick={handleCancelOrder} disabled={isSaving}>
+            {isSaving ? 'Cancelling…' : 'Cancel order'}
           </button>
         </div>
       </AdminDialog>
 
       <AdminDialog
-        open={savedOpen}
-        onClose={() => setSavedOpen(false)}
+        open={Boolean(savedMessage)}
+        onClose={() => setSavedMessage('')}
         title="Changes saved"
-        subtitle="Your updates were accepted in this demo. No restaurant records or payments were changed."
+        subtitle={savedMessage}
       >
-        <button type="button" className="admin-btn admin-btn--primary" onClick={() => setSavedOpen(false)}>
+        <button type="button" className="admin-btn admin-btn--primary" onClick={() => setSavedMessage('')}>
           Done
         </button>
       </AdminDialog>

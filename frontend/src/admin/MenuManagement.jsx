@@ -1,35 +1,82 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Plus, Search } from 'lucide-react'
 import AdminDialog, { AdminBadge, AdminHeader } from './AdminDialog.jsx'
-import { adminCategories, formatINR, menuAdminItems } from '../data/menu'
+import {
+  createMenuItem,
+  deleteMenuItem,
+  listAdminCategories,
+  listAdminMenuItems,
+  toggleItemAvailability,
+  updateMenuItem,
+} from '../api/admin'
+import { useMenu } from '../context/MenuContext.jsx'
+import { formatINR } from '../data/menu'
 
-const filters = ['All items', ...adminCategories]
+function makeBlankDraft(categories) {
+  return {
+    name: '',
+    categoryId: categories[0]?.id || '',
+    price: '',
+    description: '',
+    imageUrl: '',
+    isAvailable: true,
+    isPopular: false,
+  }
+}
 
-const blankDraft = {
-  name: 'Seasonal Gujarati Thali',
-  category: 'Meals',
-  price: '349',
-  description: 'Rotli, seasonal shaak, dal, rice and sweet',
-  variants: 'Regular · Family (+₹120)',
-  addOns: 'Extra rotli (+₹20)',
-  available: true,
+function formatOptionsSummary(item) {
+  const vCount = item.variants?.length || 0
+  const aCount = item.addOns?.length || 0
+  return `${vCount} ${vCount === 1 ? 'variant' : 'variants'} · ${aCount} ${aCount === 1 ? 'add-on' : 'add-ons'}`
 }
 
 export default function MenuManagement() {
-  const [items, setItems] = useState(menuAdminItems)
+  const { reload: reloadPublicMenu } = useMenu()
+  const [items, setItems] = useState([])
+  const [categories, setCategories] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState('')
   const [search, setSearch] = useState('')
-  const [filter, setFilter] = useState('All items')
+  const [filter, setFilter] = useState('ALL')
   const [sort, setSort] = useState('name')
+
   const [addOpen, setAddOpen] = useState(false)
-  const [draft, setDraft] = useState(blankDraft)
+  const [draft, setDraft] = useState(() => makeBlankDraft([]))
   const [editItem, setEditItem] = useState(null)
   const [editDraft, setEditDraft] = useState(null)
-  const [deleteItem, setDeleteItem] = useState(null)
-  const [savedOpen, setSavedOpen] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState(null)
+  const [formError, setFormError] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
+  const [savedMessage, setSavedMessage] = useState('')
+
+  const loadData = useCallback(async () => {
+    try {
+      setIsLoading(true)
+      setError('')
+      const [cats, menuItems] = await Promise.all([
+        listAdminCategories(),
+        listAdminMenuItems({ limit: 100 }),
+      ])
+      setCategories(cats || [])
+      setItems(menuItems || [])
+    } catch (err) {
+      setError(err.message || 'Failed to load menu.')
+    } finally {
+      setIsLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    loadData()
+  }, [loadData])
 
   const visible = useMemo(() => {
-    let list = items.filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase()))
-    if (filter !== 'All items') list = list.filter((item) => item.category === filter)
+    const query = search.trim().toLowerCase()
+    let list = items.filter((item) => {
+      const matchesSearch = !query || item.name.toLowerCase().includes(query)
+      const matchesCategory = filter === 'ALL' || item.category?.id === filter
+      return matchesSearch && matchesCategory
+    })
     if (sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name))
     if (sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price)
     if (sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price)
@@ -37,61 +84,141 @@ export default function MenuManagement() {
   }, [items, search, filter, sort])
 
   function openAdd() {
-    setDraft(blankDraft)
+    setFormError('')
+    setDraft(makeBlankDraft(categories))
     setAddOpen(true)
   }
 
-  function saveDraft() {
-    setItems((prev) => [
-      ...prev,
-      {
-        id: `m-${Date.now()}`,
-        name: draft.name || 'Untitled dish',
-        category: draft.category,
-        price: Number(draft.price) || 0,
-        options: '1 variant · 0 add-ons',
-        available: draft.available,
-      },
-    ])
-    setAddOpen(false)
-    setSavedOpen(true)
+  async function saveDraft(event) {
+    event.preventDefault()
+    setFormError('')
+    const name = draft.name.trim()
+    const description = draft.description.trim()
+    const price = Number(draft.price)
+    if (name.length < 2) {
+      setFormError('Item name must be at least 2 characters.')
+      return
+    }
+    if (!draft.categoryId) {
+      setFormError('Please select a category.')
+      return
+    }
+    if (!Number.isFinite(price) || price < 0) {
+      setFormError('Please enter a valid non-negative price.')
+      return
+    }
+    if (!description) {
+      setFormError('Description is required.')
+      return
+    }
+
+    setIsSaving(true)
+    try {
+      const created = await createMenuItem({
+        categoryId: draft.categoryId,
+        name,
+        description,
+        price,
+        ...(draft.imageUrl.trim() ? { imageUrl: draft.imageUrl.trim() } : {}),
+        isAvailable: draft.isAvailable,
+        isPopular: draft.isPopular,
+      })
+      setItems((prev) => [...prev, created])
+      setAddOpen(false)
+      setSavedMessage(`"${created.name}" has been added to the menu.`)
+      reloadPublicMenu()
+    } catch (err) {
+      setFormError(err.message || 'Failed to create menu item.')
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   function openEdit(item) {
+    setFormError('')
     setEditItem(item)
     setEditDraft({
-      ...item,
+      name: item.name,
+      categoryId: item.category?.id || '',
       price: String(item.price),
-      currentOptions: item.options,
-      variants: 'View or set size and price modifiers',
-      addOns: 'View or set add-on prices',
+      description: item.description || '',
+      imageUrl: item.imageUrl || '',
+      isAvailable: item.isAvailable !== false,
+      isPopular: Boolean(item.isPopular),
+      currentOptions: formatOptionsSummary(item),
     })
   }
 
-  function saveEdit() {
-    if (!editDraft) return
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === editItem.id
-          ? {
-              ...item,
-              name: editDraft.name || item.name,
-              category: editDraft.category,
-              price: Number(editDraft.price) || 0,
-            }
-          : item,
-      ),
-    )
-    setEditItem(null)
-    setEditDraft(null)
-    setSavedOpen(true)
+  async function saveEdit(event) {
+    event.preventDefault()
+    if (!editDraft || !editItem) return
+    setFormError('')
+    const name = editDraft.name.trim()
+    const description = editDraft.description.trim()
+    const price = Number(editDraft.price)
+    if (name.length < 2) {
+      setFormError('Item name must be at least 2 characters.')
+      return
+    }
+    if (!Number.isFinite(price) || price < 0) {
+      setFormError('Please enter a valid non-negative price.')
+      return
+    }
+    if (!description) {
+      setFormError('Description is required.')
+      return
+    }
+
+    setIsSaving(true)
+    try {
+      const updated = await updateMenuItem(editItem.id, {
+        categoryId: editDraft.categoryId,
+        name,
+        description,
+        price,
+        imageUrl: editDraft.imageUrl.trim() || null,
+        isAvailable: editDraft.isAvailable,
+        isPopular: editDraft.isPopular,
+      })
+      setItems((prev) => prev.map((item) => (item.id === updated.id ? updated : item)))
+      setEditItem(null)
+      setEditDraft(null)
+      setSavedMessage(`"${updated.name}" has been updated.`)
+      reloadPublicMenu()
+    } catch (err) {
+      setFormError(err.message || 'Failed to update menu item.')
+    } finally {
+      setIsSaving(false)
+    }
   }
 
-  function confirmDelete() {
-    if (!deleteItem) return
-    setItems((prev) => prev.filter((item) => item.id !== deleteItem.id))
-    setDeleteItem(null)
-    setSavedOpen(true)
+  async function handleToggleAvailability(item) {
+    try {
+      setError('')
+      const updated = await toggleItemAvailability(item.id, !item.isAvailable)
+      setItems((prev) => prev.map((entry) => (entry.id === updated.id ? updated : entry)))
+      reloadPublicMenu()
+    } catch (err) {
+      setError(err.message || 'Failed to update availability.')
+    }
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget) return
+    setFormError('')
+    setIsSaving(true)
+    try {
+      await deleteMenuItem(deleteTarget.id)
+      setItems((prev) => prev.filter((item) => item.id !== deleteTarget.id))
+      const deletedName = deleteTarget.name
+      setDeleteTarget(null)
+      setSavedMessage(`"${deletedName}" was removed from the menu.`)
+      reloadPublicMenu()
+    } catch (err) {
+      setFormError(err.message || 'Failed to delete item.')
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   return (
@@ -105,6 +232,8 @@ export default function MenuManagement() {
           </button>
         }
       />
+
+      {error && <div className="admin-alert admin-alert--error">{error}</div>}
 
       <section className="admin-card admin-filter-card">
         <label className="admin-field admin-field--search">
@@ -131,14 +260,21 @@ export default function MenuManagement() {
           </div>
         </label>
         <div className="admin-pills">
-          {filters.map((entry) => (
+          <button
+            type="button"
+            className={`admin-pill ${filter === 'ALL' ? 'admin-pill--active' : ''}`}
+            onClick={() => setFilter('ALL')}
+          >
+            All items
+          </button>
+          {categories.map((category) => (
             <button
-              key={entry}
+              key={category.id}
               type="button"
-              className={`admin-pill ${filter === entry ? 'admin-pill--active' : ''}`}
-              onClick={() => setFilter(entry)}
+              className={`admin-pill ${filter === category.id ? 'admin-pill--active' : ''}`}
+              onClick={() => setFilter(category.id)}
             >
-              {entry}
+              {category.name}
             </button>
           ))}
         </div>
@@ -149,7 +285,7 @@ export default function MenuManagement() {
           <div>
             <h2>Menu items</h2>
             <p>
-              {visible.length} featured rows · {adminCategories.length} categories
+              {isLoading ? 'Loading…' : `${visible.length} dishes · ${categories.length} categories`}
             </p>
           </div>
         </div>
@@ -161,30 +297,45 @@ export default function MenuManagement() {
             <span>Availability</span>
             <span>Actions</span>
           </div>
-          {visible.map((item) => (
-            <div className="admin-table__row admin-table__row--menu" key={item.id}>
-              <div className="admin-item-cell">
-                <strong>{item.name}</strong>
-                <span>{item.category}</span>
+          {!isLoading &&
+            visible.map((item) => (
+              <div className="admin-table__row admin-table__row--menu" key={item.id}>
+                <div className="admin-item-cell">
+                  <strong>{item.name}</strong>
+                  <span>{item.category?.name || 'Uncategorized'}</span>
+                </div>
+                <span className="admin-strong">{formatINR(item.price)}</span>
+                <span className="admin-muted">{formatOptionsSummary(item)}</span>
+                <span>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--ghost admin-btn--xs"
+                    onClick={() => handleToggleAvailability(item)}
+                    title="Click to toggle availability"
+                  >
+                    <AdminBadge tone={item.isAvailable ? 'green' : 'amber'} dot>
+                      {item.isAvailable ? 'Available' : 'Hidden'}
+                    </AdminBadge>
+                  </button>
+                </span>
+                <span className="admin-actions">
+                  <button type="button" className="admin-btn admin-btn--ghost admin-btn--xs" onClick={() => openEdit(item)}>
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--danger admin-btn--xs"
+                    onClick={() => {
+                      setFormError('')
+                      setDeleteTarget(item)
+                    }}
+                  >
+                    Delete
+                  </button>
+                </span>
               </div>
-              <span className="admin-strong">{formatINR(item.price)}</span>
-              <span className="admin-muted">{item.options}</span>
-              <span>
-                <AdminBadge tone={item.available ? 'green' : 'amber'} dot>
-                  {item.available ? 'Available' : 'Hidden'}
-                </AdminBadge>
-              </span>
-              <span className="admin-actions">
-                <button type="button" className="admin-btn admin-btn--ghost admin-btn--xs" onClick={() => openEdit(item)}>
-                  Edit
-                </button>
-                <button type="button" className="admin-btn admin-btn--danger admin-btn--xs" onClick={() => setDeleteItem(item)}>
-                  Delete
-                </button>
-              </span>
-            </div>
-          ))}
-          {visible.length === 0 && <div className="admin-empty">No dishes match this search.</div>}
+            ))}
+          {!isLoading && visible.length === 0 && <div className="admin-empty">No dishes match this search.</div>}
         </div>
       </section>
 
@@ -192,52 +343,80 @@ export default function MenuManagement() {
         open={addOpen}
         onClose={() => setAddOpen(false)}
         title="Add new item"
-        subtitle="Create a draft dish for the menu. The values below are prototype examples."
+        subtitle="Create a new dish in the restaurant menu."
         drawer
       >
-        <div className="admin-form">
+        <form className="admin-form" onSubmit={saveDraft}>
+          {formError && <div className="admin-alert admin-alert--error">{formError}</div>}
           <label className="admin-field">
             <span>Item name</span>
-            <input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
+            <input
+              value={draft.name}
+              onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+              placeholder="e.g. Seasonal Gujarati Thali"
+              disabled={isSaving}
+            />
           </label>
           <label className="admin-field">
             <span>Category</span>
-            <select value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })}>
-              {adminCategories.map((category) => (
-                <option key={category}>{category}</option>
+            <select
+              value={draft.categoryId}
+              onChange={(event) => setDraft({ ...draft, categoryId: event.target.value })}
+              disabled={isSaving}
+            >
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                </option>
               ))}
             </select>
           </label>
           <label className="admin-field">
             <span>Price in INR</span>
-            <input value={draft.price} onChange={(event) => setDraft({ ...draft, price: event.target.value })} />
+            <input
+              type="number"
+              min="0"
+              step="1"
+              value={draft.price}
+              onChange={(event) => setDraft({ ...draft, price: event.target.value })}
+              placeholder="250"
+              disabled={isSaving}
+            />
           </label>
           <label className="admin-field">
             <span>Description</span>
-            <textarea rows={2} value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} />
+            <textarea
+              rows={2}
+              value={draft.description}
+              onChange={(event) => setDraft({ ...draft, description: event.target.value })}
+              placeholder="Rotli, seasonal shaak, dal, rice and sweet"
+              disabled={isSaving}
+            />
           </label>
           <label className="admin-field">
-            <span>Variants</span>
-            <input value={draft.variants} onChange={(event) => setDraft({ ...draft, variants: event.target.value })} />
-          </label>
-          <label className="admin-field">
-            <span>Add-ons</span>
-            <input value={draft.addOns} onChange={(event) => setDraft({ ...draft, addOns: event.target.value })} />
+            <span>Image URL (optional)</span>
+            <input
+              value={draft.imageUrl}
+              onChange={(event) => setDraft({ ...draft, imageUrl: event.target.value })}
+              placeholder="/images/dish-gujarati-thali.jpg"
+              disabled={isSaving}
+            />
           </label>
           <label className="admin-field">
             <span>Availability</span>
             <select
-              value={draft.available ? 'available' : 'hidden'}
-              onChange={(event) => setDraft({ ...draft, available: event.target.value === 'available' })}
+              value={draft.isAvailable ? 'available' : 'hidden'}
+              onChange={(event) => setDraft({ ...draft, isAvailable: event.target.value === 'available' })}
+              disabled={isSaving}
             >
               <option value="available">Available</option>
               <option value="hidden">Hidden</option>
             </select>
           </label>
-          <button type="button" className="admin-btn admin-btn--primary admin-form__submit" onClick={saveDraft}>
-            Save draft
+          <button type="submit" className="admin-btn admin-btn--primary admin-form__submit" disabled={isSaving}>
+            {isSaving ? 'Saving…' : 'Save item'}
           </button>
-        </div>
+        </form>
       </AdminDialog>
 
       <AdminDialog
@@ -247,69 +426,104 @@ export default function MenuManagement() {
           setEditDraft(null)
         }}
         title="Edit item"
-        subtitle="Review item details, pricing and options."
+        subtitle="Update item details, pricing and availability."
         drawer
       >
         {editDraft && (
-          <div className="admin-form">
+          <form className="admin-form" onSubmit={saveEdit}>
+            {formError && <div className="admin-alert admin-alert--error">{formError}</div>}
             <label className="admin-field">
               <span>Item name</span>
-              <input value={editDraft.name} onChange={(event) => setEditDraft({ ...editDraft, name: event.target.value })} />
+              <input
+                value={editDraft.name}
+                onChange={(event) => setEditDraft({ ...editDraft, name: event.target.value })}
+                disabled={isSaving}
+              />
             </label>
             <label className="admin-field">
               <span>Category</span>
-              <input value={editDraft.category} onChange={(event) => setEditDraft({ ...editDraft, category: event.target.value })} />
+              <select
+                value={editDraft.categoryId}
+                onChange={(event) => setEditDraft({ ...editDraft, categoryId: event.target.value })}
+                disabled={isSaving}
+              >
+                {categories.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
             </label>
             <label className="admin-field">
               <span>Price in INR</span>
-              <input value={editDraft.price} onChange={(event) => setEditDraft({ ...editDraft, price: event.target.value })} />
+              <input
+                type="number"
+                min="0"
+                step="1"
+                value={editDraft.price}
+                onChange={(event) => setEditDraft({ ...editDraft, price: event.target.value })}
+                disabled={isSaving}
+              />
+            </label>
+            <label className="admin-field">
+              <span>Description</span>
+              <textarea
+                rows={2}
+                value={editDraft.description}
+                onChange={(event) => setEditDraft({ ...editDraft, description: event.target.value })}
+                disabled={isSaving}
+              />
             </label>
             <label className="admin-field">
               <span>Current options</span>
               <input value={editDraft.currentOptions} readOnly />
             </label>
             <label className="admin-field">
-              <span>Variants</span>
-              <input value={editDraft.variants} onChange={(event) => setEditDraft({ ...editDraft, variants: event.target.value })} />
+              <span>Availability</span>
+              <select
+                value={editDraft.isAvailable ? 'available' : 'hidden'}
+                onChange={(event) => setEditDraft({ ...editDraft, isAvailable: event.target.value === 'available' })}
+                disabled={isSaving}
+              >
+                <option value="available">Available</option>
+                <option value="hidden">Hidden</option>
+              </select>
             </label>
-            <label className="admin-field">
-              <span>Add-ons</span>
-              <input value={editDraft.addOns} onChange={(event) => setEditDraft({ ...editDraft, addOns: event.target.value })} />
-            </label>
-            <button type="button" className="admin-btn admin-btn--primary admin-form__submit" onClick={saveEdit}>
-              Save changes
+            <button type="submit" className="admin-btn admin-btn--primary admin-form__submit" disabled={isSaving}>
+              {isSaving ? 'Saving…' : 'Save changes'}
             </button>
-          </div>
+          </form>
         )}
       </AdminDialog>
 
       <AdminDialog
-        open={Boolean(deleteItem)}
-        onClose={() => setDeleteItem(null)}
+        open={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
         title="Delete item?"
         subtitle="Deleting removes the item from the published menu. Review the selected dish before confirming."
       >
+        {formError && <div className="admin-alert admin-alert--error">{formError}</div>}
         <label className="admin-field">
           <span>Selected item</span>
-          <input value={deleteItem?.name || ''} readOnly />
+          <input value={deleteTarget?.name || ''} readOnly />
         </label>
         <div className="admin-dialog__actions">
-          <button type="button" className="admin-btn admin-btn--ghost" onClick={() => setDeleteItem(null)}>
+          <button type="button" className="admin-btn admin-btn--ghost" onClick={() => setDeleteTarget(null)} disabled={isSaving}>
             Keep item
           </button>
-          <button type="button" className="admin-btn admin-btn--danger" onClick={confirmDelete}>
-            Delete in demo
+          <button type="button" className="admin-btn admin-btn--danger" onClick={confirmDelete} disabled={isSaving}>
+            {isSaving ? 'Deleting…' : 'Delete item'}
           </button>
         </div>
       </AdminDialog>
 
       <AdminDialog
-        open={savedOpen}
-        onClose={() => setSavedOpen(false)}
+        open={Boolean(savedMessage)}
+        onClose={() => setSavedMessage('')}
         title="Changes saved"
-        subtitle="Your updates were accepted in this demo. No restaurant records or payments were changed."
+        subtitle={savedMessage}
       >
-        <button type="button" className="admin-btn admin-btn--primary" onClick={() => setSavedOpen(false)}>
+        <button type="button" className="admin-btn admin-btn--primary" onClick={() => setSavedMessage('')}>
           Done
         </button>
       </AdminDialog>
