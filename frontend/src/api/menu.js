@@ -25,7 +25,7 @@ export function normalizeItem(item) {
     slug: item.slug,
     name: item.name,
     description: item.description,
-    image: item.imageUrl,
+    image: item.slug === 'gujarati-thali' ? '/images/gujarati-thali.jpg' : item.imageUrl,
     price: item.price,
     popular: Boolean(item.isPopular),
     available: item.isAvailable !== false,

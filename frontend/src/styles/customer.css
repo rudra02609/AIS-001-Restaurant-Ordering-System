@@ -1176,6 +1176,10 @@
   transition: transform 400ms ease;
 }
 
+.dish-card__media img[src="/images/gujarati-thali.jpg"] {
+  object-position: center 66%;
+}
+
 .dish-card:hover .dish-card__media img {
   transform: scale(1.04);
 }
