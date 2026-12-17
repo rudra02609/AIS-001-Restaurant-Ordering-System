@@ -2,7 +2,7 @@
 
 A production-minded restaurant ordering backend and infrastructure project for **Ace Intelligence Systems**.
 
-> **Current milestone:** Backend, PostgreSQL schema, seed data, Docker infrastructure, tests, CI and API documentation are implemented. The customer-facing frontend and admin dashboard UI are intentionally **not** part of this milestone. All APIs are ready for a separately developed frontend to consume.
+> **Current milestone:** Backend API, PostgreSQL schema, seed data, Docker infrastructure, tests, CI, customer storefront, and JWT-protected admin dashboard (`frontend/`) are implemented and integrated. Visual polish against `design-reference/home.png` is deferred to the final visual review pass.
 
 ---
 
@@ -40,7 +40,7 @@ Demo menu prices are fictional INR values and must be treated as demo data only.
 | Tests | Vitest + Supertest |
 | Quality gates | ESLint, `tsc --noEmit`, custom 150-line checker |
 | Infrastructure | Docker, Docker Compose, GitHub Actions |
-| Frontend | **Not built in this milestone** |
+| Frontend | React 19 + Vite 8 + React Router 7 (`frontend/`) |
 
 The stack was chosen for a small, maintainable, well-documented REST service that a frontend team can integrate against without needing to understand Prisma internals.
 
@@ -533,8 +533,7 @@ The workflow does not deploy or push anywhere.
 
 ## 17. Known Limitations
 
-- **No frontend/UI** — intentionally out of scope for this milestone.
-- **Payments are simulated only** — there is no Razorpay/Stripe/real gateway, webhook, settlement or automated refund.
+- **No real payment gateway** — payments are simulated only (COD and `SANDBOX_ONLINE`); there is no Razorpay/Stripe, webhook, settlement or automated refund.
 - **No refresh tokens or admin login rate limiting** — tokens expire per `JWT_EXPIRES_IN`; production should add rate limiting and token rotation.
 - **No admin user management endpoints** — a seeded super admin exists; roles are enforced on destructive operations only.
 - **No cart expiry/cleanup job** — abandoned carts remain in the database until manually cleaned.
@@ -551,7 +550,8 @@ The workflow does not deploy or push anywhere.
 ## 18. Project Status
 
 **Backend & infrastructure:** Implemented and verified.
-**Customer frontend / admin UI:** Not started (explicitly out of scope for this milestone).
+**Customer frontend & admin dashboard:** Implemented and integrated with the `/api/v1` backend (`frontend/`).
+**Visual polish:** Pending final review against `design-reference/home.png`.
 **Real payment gateway:** Not integrated (sandbox workflow only).
 
 **Project ID:** AIS-001
