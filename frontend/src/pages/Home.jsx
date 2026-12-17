@@ -19,7 +19,7 @@ export default function Home() {
       <main>
         <section className="hero">
           <div className="hero__media">
-            <img src="/images/hero-thali.jpg" alt="A generous Gujarati thali spread on a brass platter" />
+            <img src="/images/homefinal.png" alt="A generous Gujarati thali spread on a brass platter" />
           </div>
           <div className="hero__blur" aria-hidden="true" />
           <div className="hero__scrim" aria-hidden="true" />
