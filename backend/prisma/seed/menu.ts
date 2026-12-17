@@ -25,7 +25,7 @@ async function syncVariants(prisma: PrismaClient, itemId: string, item: SeedItem
     });
   }
   // Exactly one default variant per item.
-  const defaultName = declared.find((variant) => variant.isDefault)?.name ?? names[0];
+  const defaultName = declared.find((variant) => variant.isDefault)?.name ?? names[0]!;
   await prisma.itemVariant.updateMany({ where: { menuItemId: itemId }, data: { isDefault: false } });
   await prisma.itemVariant.update({
     where: { menuItemId_name: { menuItemId: itemId, name: defaultName } },

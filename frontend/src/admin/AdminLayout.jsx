@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { ClipboardList, LayoutDashboard, Menu, Settings as SettingsIcon, UtensilsCrossed, X } from 'lucide-react'
+import { ClipboardList, LayoutDashboard, LogOut, Menu, Settings as SettingsIcon, UtensilsCrossed, X } from 'lucide-react'
 import Logo from '../components/Logo.jsx'
+import { useAdmin } from '../context/AdminContext.jsx'
+import AdminLoginDialog from './AdminLoginDialog.jsx'
 
 const navItems = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -12,6 +14,36 @@ const navItems = [
 
 export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(false)
+  const { admin, isAuthenticated, logout, isLoading } = useAdmin()
+
+  if (!isAuthenticated && !isLoading) {
+    return (
+      <div className="admin">
+        <div className="admin-login-page">
+          <div className="admin-login-card">
+            <Logo dark className="admin-logo--login" />
+            <h1>Admin Access</h1>
+            <p>Sign in to manage menu, orders and settings</p>
+            <button type="button" className="btn btn--forest" onClick={() => setLoginOpen(true)}>
+              Sign in
+            </button>
+          </div>
+        </div>
+        <AdminLoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
+      </div>
+    )
+  }
+
+  if (isLoading) {
+    return (
+      <div className="admin">
+        <div className="admin-login-page">
+          <p>Loading...</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="admin">
@@ -42,9 +74,13 @@ export default function AdminLayout() {
           })}
         </nav>
         <div className="admin-workspace">
-          <strong>AIS-001</strong>
-          <span>Demo workspace</span>
+          <strong>{admin?.name || 'Admin'}</strong>
+          <span>{admin?.role || 'Administrator'}</span>
         </div>
+        <button type="button" className="admin-sidebar__logout" onClick={logout}>
+          <LogOut size={15} />
+          Sign out
+        </button>
       </aside>
 
       <div className="admin-main">

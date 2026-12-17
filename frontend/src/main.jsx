@@ -8,13 +8,16 @@ import './styles/admin.css'
 import App from './App.jsx'
 import { ShopProvider } from './context/ShopContext.jsx'
 import { MenuProvider } from './context/MenuContext.jsx'
+import { AdminProvider } from './context/AdminContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <MenuProvider>
         <ShopProvider>
-          <App />
+          <AdminProvider>
+            <App />
+          </AdminProvider>
         </ShopProvider>
       </MenuProvider>
     </BrowserRouter>
