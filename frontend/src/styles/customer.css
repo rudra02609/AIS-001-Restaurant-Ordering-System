@@ -173,75 +173,21 @@
 
 .hero__media {
   position: absolute;
-  top: 20px;
-  right: 0;
-  bottom: 0;
-  width: 840px;
-  height: auto;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.18) 6%,
-    rgba(0, 0, 0, 0.55) 14%,
-    rgba(0, 0, 0, 0.86) 22%,
-    #000 28%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.18) 6%,
-    rgba(0, 0, 0, 0.55) 14%,
-    rgba(0, 0, 0, 0.86) 22%,
-    #000 28%
-  );
-}
-
-.hero__media::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 36px;
-  background: linear-gradient(180deg, rgba(9, 43, 31, 0.96) 0%, rgba(9, 43, 31, 0.55) 46%, rgba(9, 43, 31, 0) 100%);
-  pointer-events: none;
-  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .hero__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: 60% 42%;
+  filter: contrast(1.05) saturate(1.08) brightness(0.98);
 }
 
 .hero__blur {
-  position: absolute;
-  top: -28px;
-  right: -28px;
-  bottom: -28px;
-  left: -28px;
-  background: url('/images/hero-thali.jpg') left top / cover no-repeat;
-  filter: blur(10px) saturate(1.05);
-  opacity: 0.5;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    #000 0%,
-    rgba(0, 0, 0, 0.9) 18%,
-    rgba(0, 0, 0, 0.62) 32%,
-    rgba(0, 0, 0, 0.26) 44%,
-    rgba(0, 0, 0, 0.06) 52%,
-    transparent 60%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    #000 0%,
-    rgba(0, 0, 0, 0.9) 18%,
-    rgba(0, 0, 0, 0.62) 32%,
-    rgba(0, 0, 0, 0.26) 44%,
-    rgba(0, 0, 0, 0.06) 52%,
-    transparent 60%
-  );
+  display: none;
 }
 
 .hero__scrim {
@@ -250,17 +196,14 @@
   background:
     linear-gradient(
       90deg,
-      rgba(9, 42, 30, 0.9) 0%,
-      rgba(9, 43, 31, 0.82) 15%,
-      rgba(9, 43, 31, 0.72) 27%,
-      rgba(9, 43, 31, 0.58) 37%,
-      rgba(9, 43, 31, 0.4) 47%,
-      rgba(9, 43, 31, 0.24) 58%,
-      rgba(9, 43, 31, 0.1) 69%,
-      rgba(9, 43, 31, 0.02) 80%,
-      rgba(9, 43, 31, 0) 91%
+      rgba(10, 40, 29, 0.94) 0%,
+      rgba(10, 40, 29, 0.88) 18%,
+      rgba(10, 40, 29, 0.72) 32%,
+      rgba(10, 40, 29, 0.44) 46%,
+      rgba(10, 40, 29, 0.16) 60%,
+      rgba(10, 40, 29, 0) 74%
     ),
-    linear-gradient(180deg, rgba(3, 22, 15, 0.04) 0%, rgba(3, 22, 15, 0) 34%, rgba(2, 20, 13, 0.18) 100%);
+    linear-gradient(180deg, rgba(6, 26, 18, 0.12) 0%, rgba(6, 26, 18, 0) 22%, rgba(6, 26, 18, 0) 82%, rgba(6, 26, 18, 0.28) 100%);
 }
 
 .hero__content {
@@ -2967,8 +2910,8 @@
   }
 
   .hero__media {
-    width: 70%;
-    min-width: 400px;
+    width: 100%;
+    min-width: 0;
   }
 
   .hero__content {
