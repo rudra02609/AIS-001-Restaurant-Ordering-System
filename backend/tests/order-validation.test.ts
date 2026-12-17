@@ -17,7 +17,7 @@ describe("order validation and tracking security", () => {
   });
 
   it("requires a delivery address for delivery orders", async () => {
-    const item = await getItemBySlug("khaman");
+    const item = await getItemBySlug("tea");
     const response = await request(app)
       .post("/api/v1/orders")
       .send({ ...customer, orderType: "DELIVERY", items: [{ menuItemId: item.id, quantity: 1 }] });
@@ -25,7 +25,7 @@ describe("order validation and tracking security", () => {
   });
 
   it("rejects invalid phone numbers and empty item lists", async () => {
-    const item = await getItemBySlug("khaman");
+    const item = await getItemBySlug("tea");
     const phone = await request(app)
       .post("/api/v1/orders")
       .send({ ...customer, customerPhone: "abc", items: [{ menuItemId: item.id, quantity: 1 }] });
@@ -53,9 +53,9 @@ describe("order validation and tracking security", () => {
         ],
       });
     expect(response.status).toBe(201);
-    expect(response.body.data.subtotal).toBe(240);
-    expect(response.body.data.total).toBe(252);
-    expect(response.body.data.items[0].unitPrice).toBe(120);
+    expect(response.body.data.subtotal).toBe(338);
+    expect(response.body.data.total).toBe(354.9);
+    expect(response.body.data.items[0].unitPrice).toBe(169);
   });
 
   it("rejects unavailable menu items", async () => {
@@ -72,7 +72,7 @@ describe("order validation and tracking security", () => {
   });
 
   it("does not allow tracking by order id or reference", async () => {
-    const item = await getItemBySlug("khaman");
+    const item = await getItemBySlug("tea");
     const created = await request(app)
       .post("/api/v1/orders")
       .send({ ...customer, items: [{ menuItemId: item.id, quantity: 1 }] });

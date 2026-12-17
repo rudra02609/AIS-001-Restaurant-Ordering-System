@@ -40,13 +40,18 @@ export async function seedMenu(prisma: PrismaClient) {
   for (const category of menuSeed) {
     const savedCategory = await prisma.menuCategory.upsert({
       where: { slug: category.slug },
-      update: { name: category.name, description: category.description, sortOrder: category.sortOrder },
+      update: {
+        name: category.name,
+        description: category.description,
+        sortOrder: category.sortOrder,
+        imageUrl: category.image,
+      },
       create: {
         name: category.name,
         slug: category.slug,
         description: category.description,
         sortOrder: category.sortOrder,
-        imageUrl: `/images/categories/${category.slug}.jpg`,
+        imageUrl: category.image,
       },
     });
     for (const item of category.items) {
@@ -59,7 +64,7 @@ export async function seedMenu(prisma: PrismaClient) {
           price: item.price,
           isPopular: item.popular ?? false,
           isAvailable: true,
-          imageUrl: `/images/menu/${item.slug}.jpg`,
+          imageUrl: item.image,
         },
         create: {
           categoryId: savedCategory.id,
@@ -68,7 +73,7 @@ export async function seedMenu(prisma: PrismaClient) {
           description: item.description,
           price: item.price,
           isPopular: item.popular ?? false,
-          imageUrl: `/images/menu/${item.slug}.jpg`,
+          imageUrl: item.image,
         },
       });
       await syncVariants(prisma, saved.id, item);

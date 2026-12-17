@@ -52,7 +52,7 @@ describe("restaurant settings", () => {
       .set(auth())
       .send({ pickupEnabled: false });
     expect(disabled.status).toBe(200);
-    const item = await getItemBySlug("khaman");
+    const item = await getItemBySlug("tea");
     const response = await request(app).post("/api/v1/orders").send({
       customerName: "Settings Customer",
       customerPhone: "9876501111",

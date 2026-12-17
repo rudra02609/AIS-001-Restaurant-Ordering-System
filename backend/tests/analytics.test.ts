@@ -58,7 +58,7 @@ describe("database-driven analytics", () => {
     expect(data.pendingOrders).toBe(1);
     expect(data.completedOrders).toBe(1);
     expect(data.cancelledOrders).toBe(1);
-    expect(data.recordedRevenue).toBe(252);
+    expect(data.recordedRevenue).toBe(354.9);
     expect(data.recentOrders).toHaveLength(3);
     const references = data.recentOrders.map((order: { reference: string }) => order.reference);
     expect(references).toContain(completed.reference);
@@ -69,7 +69,7 @@ describe("database-driven analytics", () => {
     expect(popular.status).toBe(200);
     const top = popular.body.data.find((entry: { name: string }) => entry.name === "Fafda-Jalebi");
     expect(top.quantitySold).toBe(3);
-    expect(top.revenue).toBe(360);
+    expect(top.revenue).toBe(507);
   });
 
   it("returns zeroed analytics when no orders exist", async () => {

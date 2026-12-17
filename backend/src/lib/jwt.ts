@@ -7,6 +7,7 @@ export type AdminTokenPayload = {
   sub: string;
   email: string;
   role: AdminRole;
+  ver: number;
 };
 
 export function signAdminToken(payload: AdminTokenPayload): string {
@@ -23,6 +24,7 @@ export function verifyAdminToken(token: string): AdminTokenPayload {
       sub: String(decoded.sub),
       email: String((decoded as jwt.JwtPayload).email ?? ""),
       role: (decoded as jwt.JwtPayload).role as AdminRole,
+      ver: Number((decoded as jwt.JwtPayload).ver ?? 0),
     };
   } catch {
     throw unauthorized("Invalid or expired access token");

@@ -496,7 +496,18 @@
           "pendingOrders": { "type": "integer" },
           "completedOrders": { "type": "integer" },
           "cancelledOrders": { "type": "integer" },
+          "ordersToday": { "type": "integer", "description": "Orders created since local midnight" },
           "recordedRevenue": { "type": "number", "description": "Sum of payments with status PAID" },
+          "menuStats": {
+            "type": "object",
+            "description": "Menu item statistics for the dashboard",
+            "properties": {
+              "totalItems": { "type": "integer" },
+              "availableItems": { "type": "integer" },
+              "hiddenItems": { "type": "integer" },
+              "totalCategories": { "type": "integer" }
+            }
+          },
           "recentOrders": {
             "type": "array",
             "items": {
@@ -722,6 +733,15 @@
         "summary": "Get the authenticated administrator",
         "security": [{ "bearerAuth": [] }],
         "responses": { "200": { "description": "Admin profile" }, "401": { "$ref": "#/components/responses/Unauthorized" } }
+      }
+    },
+    "/admin/auth/logout": {
+      "post": {
+        "tags": ["Admin Auth"],
+        "summary": "Revoke every outstanding token for the administrator",
+        "description": "Increments the admin token version, invalidating all previously issued JWTs including the one presented. The client must also discard its copy.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Session revoked" }, "401": { "$ref": "#/components/responses/Unauthorized" } }
       }
     },
     "/admin/menu/categories": {

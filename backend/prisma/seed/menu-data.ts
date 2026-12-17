@@ -1,73 +1,88 @@
 import type { SeedCategory } from "./types";
 
+/** Add-ons offered by the kitchen. Names are unique and referenced by items below. */
 export const demoAddOns = [
-  { name: "Extra Chutney", price: 15 },
-  { name: "Extra Fafda", price: 30 },
-  { name: "Extra Jalebi", price: 30 },
-  { name: "Extra Rotli", price: 15 },
-  { name: "Extra Rice", price: 40 },
-  { name: "Raita", price: 30 },
-  { name: "Papad", price: 15 },
-  { name: "Extra Butter", price: 20 },
+  { name: "Extra rotli", price: 25 },
+  { name: "Masala Chaas", price: 59 },
 ];
 
+/**
+ * The restaurant menu as presented by the storefront design.
+ * Names, slugs, prices, descriptions and images mirror `frontend/src/data/menu.js`
+ * so that the API, the storefront and the design reference all agree.
+ */
 export const menuSeed: SeedCategory[] = [
   {
     name: "Gujarati Nasta", slug: "gujarati-nasta", sortOrder: 1,
-    description: "Classic Gujarati farsan and breakfast favourites.",
+    description: "Crisp, steamed and always shared.",
+    image: "/images/cat-gujarati-nasta.jpg",
     items: [
-      { name: "Fafda-Jalebi", slug: "fafda-jalebi", price: 120, popular: true, description: "Crisp fafda served with sweet jalebi and chutney.", variants: [{ name: "Half", priceDelta: -50 }, { name: "Full", priceDelta: 0, isDefault: true }], addOns: ["Extra Fafda", "Extra Jalebi", "Extra Chutney"] },
-      { name: "Khaman", slug: "khaman", price: 60, popular: true, description: "Soft steamed gram flour dhokla with mustard tempering.", addOns: ["Extra Chutney"] },
-      { name: "Nylon Khaman", slug: "nylon-khaman", price: 70, description: "Extra soft nylon khaman with green chutney.", addOns: ["Extra Chutney"] },
-      { name: "Khandvi", slug: "khandvi", price: 80, description: "Delicate rolled gram flour bites with coconut and coriander." },
+      { name: "Fafda-Jalebi", slug: "fafda-jalebi", price: 169, popular: true, description: "Crisp gram-flour ribbons with warm jalebi.", image: "/images/dish-fafda-jalebi.jpg" },
+      { name: "White Dhokla", slug: "white-dhokla", price: 129, description: "Steamed gram-flour squares with a tangy tempering.", image: "/images/dish-white-dhokla.jpg" },
+      { name: "Nylon Khaman", slug: "nylon-khaman", price: 139, description: "Extra-light, airy khaman with a hint of lemon.", image: "/images/dish-nylon-khaman.jpg" },
+      { name: "Khandvi", slug: "khandvi", price: 149, popular: true, description: "Silky gram-flour rolls with mustard and coconut.", image: "/images/dish-khandvi.jpg" },
     ],
   },
   {
     name: "Breakfast", slug: "breakfast", sortOrder: 2,
-    description: "Fresh morning plates made to order.",
+    description: "Griddle-fresh and made to order.",
+    image: "/images/cat-breakfast.jpg",
     items: [
-      { name: "Thepla", slug: "thepla", price: 50, description: "Soft fenugreek flatbread served with curd and pickle.", variants: [{ name: "Half", priceDelta: -20 }, { name: "Full", priceDelta: 0, isDefault: true }] },
-      { name: "Methi Thepla", slug: "methi-thepla", price: 60, description: "Fenugreek-rich thepla with a hint of spice." },
-      { name: "Poha", slug: "poha", price: 45, description: "Flattened rice with peanuts, curry leaves and lemon." },
-      { name: "Masala Puri", slug: "masala-puri", price: 70, description: "Spiced deep-fried puris served hot.", addOns: ["Extra Chutney"] },
+      { name: "Masala Thepla", slug: "masala-thepla", price: 109, description: "Soft whole-wheat flatbread with pickle.", image: "/images/dish-masala-thepla.jpg" },
+      { name: "Methi Thepla", slug: "methi-thepla", price: 129, popular: true, description: "Fenugreek flatbreads with cool curd.", image: "/images/dish-methi-thepla.jpg" },
+      { name: "Poha", slug: "poha", price: 99, description: "Lemon-bright flattened rice with peanuts.", image: "/images/dish-poha.jpg" },
+      { name: "Masala Puri", slug: "masala-puri", price: 139, description: "Spiced wheat puris with a side of potato shaak.", image: "/images/dish-masala-puri.jpg" },
     ],
   },
   {
     name: "Snacks", slug: "snacks", sortOrder: 3,
-    description: "Evening snacks and street-food classics.",
+    description: "The in-between bites worth waiting for.",
+    image: "/images/cat-snacks.jpg",
     items: [
-      { name: "Samosa", slug: "samosa", price: 25, popular: true, description: "Crisp pastry filled with spiced potato and peas.", addOns: ["Extra Chutney", "Raita"] },
-      { name: "Kachori", slug: "kachori", price: 30, description: "Flaky kachori with a savoury lentil filling.", addOns: ["Raita"] },
-      { name: "Dabeli", slug: "dabeli", price: 40, popular: true, description: "Kutchi dabeli with potato, chutney and pomegranate.", variants: [{ name: "Single", priceDelta: 0, isDefault: true }, { name: "Double", priceDelta: 35 }], addOns: ["Extra Chutney", "Extra Butter"] },
-      { name: "Vada Pav", slug: "vada-pav", price: 35, description: "Mumbai-style vada pav with spicy chutney.", variants: [{ name: "Single", priceDelta: 0, isDefault: true }, { name: "Double", priceDelta: 30 }], addOns: ["Extra Chutney", "Extra Butter"] },
+      { name: "Samosa", slug: "samosa", price: 99, description: "Golden pastry with spiced potato and peas.", image: "/images/dish-samosa.jpg" },
+      { name: "Kachori", slug: "kachori", price: 109, description: "Flaky pastry filled with spiced lentils.", image: "/images/dish-kachori.jpg" },
+      { name: "Dabeli", slug: "dabeli", price: 99, popular: true, description: "Kutchi-style potato bun with peanuts and chutney.", image: "/images/dish-dabeli.jpg" },
+      { name: "Vada Pav", slug: "vada-pav", price: 99, description: "Potato fritter in a soft bun with garlic chutney.", image: "/images/dish-vada-pav.jpg" },
     ],
   },
   {
     name: "Meals", slug: "meals", sortOrder: 4,
-    description: "Complete Gujarati thali meals.",
+    description: "Thalis built around the season.",
+    image: "/images/cat-meals.jpg",
     items: [
-      { name: "Gujarati Thali", slug: "gujarati-thali", price: 280, popular: true, description: "Rotli, rice, dal, sabzi, farsan, salad, pickle and sweet.", variants: [{ name: "Regular", priceDelta: 0, isDefault: true }, { name: "Large", priceDelta: 60 }], addOns: ["Extra Rotli", "Extra Rice", "Raita", "Papad"] },
-      { name: "Mini Gujarati Thali", slug: "mini-gujarati-thali", price: 180, description: "A smaller thali with the essential Gujarati favourites." },
-      { name: "Kathiyawadi Thali", slug: "kathiyawadi-thali", price: 320, description: "Spicy Kathiyawadi thali with bajra rotlo and sev tameta.", variants: [{ name: "Regular", priceDelta: 0, isDefault: true }, { name: "Large", priceDelta: 60 }], addOns: ["Extra Rotli", "Extra Rice", "Raita"] },
+      {
+        name: "Gujarati Thali", slug: "gujarati-thali", price: 349, popular: true,
+        description: "Dal, shaak, rotli, rice and a little something sweet.",
+        image: "/images/dish-gujarati-thali.jpg",
+        variants: [
+          { name: "Classic thali", priceDelta: 0, isDefault: true },
+          { name: "Kathiyawadi style", priceDelta: 80 },
+        ],
+        addOns: ["Extra rotli", "Masala Chaas"],
+      },
+      { name: "Mini Gujarati Thali", slug: "mini-gujarati-thali", price: 249, description: "A smaller plate of everyday Gujarati favourites.", image: "/images/dish-mini-gujarati-thali.jpg" },
+      { name: "Kathiyawadi Thali", slug: "kathiyawadi-thali", price: 389, popular: true, description: "Bold, spicy shaak with bajra rotla and garlic chutney.", image: "/images/dish-kathiyawadi-thali.jpg" },
     ],
   },
   {
     name: "Drinks", slug: "drinks", sortOrder: 5,
-    description: "Cooling Gujarat-style beverages.",
+    description: "Churned, chilled and poured with care.",
+    image: "/images/cat-drinks.jpg",
     items: [
-      { name: "Chaas", slug: "chaas", price: 30, description: "Light spiced buttermilk.", variants: [{ name: "Glass", priceDelta: 0, isDefault: true }, { name: "Large", priceDelta: 15 }] },
-      { name: "Masala Chaas", slug: "masala-chaas", price: 40, description: "Buttermilk with roasted cumin and mint.", variants: [{ name: "Glass", priceDelta: 0, isDefault: true }, { name: "Large", priceDelta: 15 }] },
-      { name: "Lassi", slug: "lassi", price: 60, popular: true, description: "Thick sweet lassi topped with a little butter.", variants: [{ name: "Regular", priceDelta: 0, isDefault: true }, { name: "Large", priceDelta: 30 }], addOns: ["Extra Butter"] },
-      { name: "Tea", slug: "tea", price: 20, description: "Fresh Indian masala tea." },
+      { name: "Chaas", slug: "chaas", price: 59, description: "Chilled, lightly salted buttermilk.", image: "/images/dish-chaas.jpg" },
+      { name: "Masala Chaas", slug: "masala-chaas", price: 79, popular: true, description: "Buttermilk with roasted cumin and coriander.", image: "/images/dish-masala-chaas.jpg" },
+      { name: "Lassi", slug: "lassi", price: 99, description: "Thick, sweet yogurt with a touch of cardamom.", image: "/images/dish-lassi.jpg" },
+      { name: "Tea", slug: "tea", price: 49, description: "Mildly Indian chai with ginger and cardamom.", image: "/images/dish-tea.jpg" },
     ],
   },
   {
     name: "Sweets", slug: "sweets", sortOrder: 6,
-    description: "Traditional Gujarati mithai.",
+    description: "A sweet finish, Gujarati style.",
+    image: "/images/cat-sweets.jpg",
     items: [
-      { name: "Shrikhand", slug: "shrikhand", price: 80, description: "Saffron-cardamom sweetened hung curd.", variants: [{ name: "250g", priceDelta: 0, isDefault: true }, { name: "500g", priceDelta: 70 }] },
-      { name: "Gulab Jamun", slug: "gulab-jamun", price: 60, description: "Soft milk dumplings in warm sugar syrup.", variants: [{ name: "4 pcs", priceDelta: 0, isDefault: true }, { name: "8 pcs", priceDelta: 50 }] },
-      { name: "Mohanthal", slug: "mohanthal", price: 90, description: "Rich gram flour and ghee mithai.", variants: [{ name: "250g", priceDelta: 0, isDefault: true }, { name: "500g", priceDelta: 80 }] },
+      { name: "Shrikhand", slug: "shrikhand", price: 119, popular: true, description: "Strained yogurt with saffron and pistachio.", image: "/images/dish-shrikhand.jpg" },
+      { name: "Gulab Jamun", slug: "gulab-jamun", price: 109, description: "Soft milk dumplings in fragrant syrup.", image: "/images/dish-gulab-jamun.jpg" },
+      { name: "Mohanthal", slug: "mohanthal", price: 129, description: "Gujarati gram-flour fudge with ghee and nuts.", image: "/images/dish-mohanthal.jpg" },
     ],
   },
 ];

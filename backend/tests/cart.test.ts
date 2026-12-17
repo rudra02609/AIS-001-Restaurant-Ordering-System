@@ -10,9 +10,9 @@ describe("guest cart and server-side pricing", () => {
   });
 
   it("creates a cart, adds a variant and add-on, and prices it server-side", async () => {
-    const item = await getItemBySlug("fafda-jalebi");
-    const half = item.variants.find((variant) => variant.name === "Half");
-    const chutney = item.addOns.find((link) => link.addOn.name === "Extra Chutney");
+    const item = await getItemBySlug("gujarati-thali");
+    const premium = item.variants.find((variant) => variant.name === "Kathiyawadi style");
+    const rotli = item.addOns.find((link) => link.addOn.name === "Extra rotli");
     const cart = await request(app).post("/api/v1/cart");
     expect(cart.status).toBe(201);
     const token = cart.body.data.token;
@@ -22,24 +22,24 @@ describe("guest cart and server-side pricing", () => {
       .set("x-cart-token", token)
       .send({
         menuItemId: item.id,
-        variantId: half?.id,
+        variantId: premium?.id,
         quantity: 2,
-        addOnIds: [chutney?.addOn.id],
+        addOnIds: [rotli?.addOn.id],
         instructions: "Less spicy",
       });
     expect(added.status).toBe(201);
     expect(added.body.data.items).toHaveLength(1);
-    expect(added.body.data.items[0].unitPrice).toBe(85);
-    expect(added.body.data.items[0].lineTotal).toBe(170);
-    expect(added.body.data.pricing.subtotal).toBe(170);
-    expect(added.body.data.pricing.taxAmount).toBe(8.5);
-    expect(added.body.data.pricing.deliveryFee).toBe(30);
-    expect(added.body.data.pricing.total).toBe(208.5);
+    expect(added.body.data.items[0].unitPrice).toBe(454);
+    expect(added.body.data.items[0].lineTotal).toBe(908);
+    expect(added.body.data.pricing.subtotal).toBe(908);
+    expect(added.body.data.pricing.taxAmount).toBe(45.4);
+    expect(added.body.data.pricing.deliveryFee).toBe(45);
+    expect(added.body.data.pricing.total).toBe(998.4);
     return token;
   });
 
   it("recalculates pickup totals, updates quantity and removes items", async () => {
-    const item = await getItemBySlug("khaman");
+    const item = await getItemBySlug("tea");
     const cart = await request(app).post("/api/v1/cart");
     const token = cart.body.data.token;
     const added = await request(app)
@@ -51,14 +51,14 @@ describe("guest cart and server-side pricing", () => {
       .get("/api/v1/cart?orderType=PICKUP")
       .set("x-cart-token", token);
     expect(pickup.body.data.pricing.deliveryFee).toBe(0);
-    expect(pickup.body.data.pricing.total).toBe(63);
+    expect(pickup.body.data.pricing.total).toBe(51.45);
     const updated = await request(app)
       .patch(`/api/v1/cart/items/${itemId}`)
       .set("x-cart-token", token)
       .send({ quantity: 3, instructions: "No chutney" });
     expect(updated.status).toBe(200);
     expect(updated.body.data.items[0].quantity).toBe(3);
-    expect(updated.body.data.items[0].lineTotal).toBe(180);
+    expect(updated.body.data.items[0].lineTotal).toBe(147);
     const removed = await request(app)
       .delete(`/api/v1/cart/items/${itemId}`)
       .set("x-cart-token", token);

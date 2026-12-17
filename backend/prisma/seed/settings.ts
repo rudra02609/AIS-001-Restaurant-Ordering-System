@@ -17,7 +17,7 @@ export async function seedSettings(prisma: PrismaClient) {
       deliveryEnabled: true,
       pickupEnabled: true,
       taxPercent: 5,
-      deliveryFee: 30,
+      deliveryFee: 45,
       currency: "INR",
       paymentMethods: ["COD", "SANDBOX_ONLINE"],
     },

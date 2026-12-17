@@ -11,33 +11,56 @@ const PENDING_STATUSES: OrderStatus[] = [
 ];
 
 export async function getOverview() {
-  const [totalOrders, pendingOrders, completedOrders, cancelledOrders, paid, recent] =
-    await prisma.$transaction([
-      prisma.order.count(),
-      prisma.order.count({ where: { status: { in: PENDING_STATUSES } } }),
-      prisma.order.count({ where: { status: "COMPLETED" } }),
-      prisma.order.count({ where: { status: "CANCELLED" } }),
-      prisma.payment.aggregate({ _sum: { amount: true }, where: { status: "PAID" } }),
-      prisma.order.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 10,
-        select: {
-          id: true,
-          reference: true,
-          customerName: true,
-          status: true,
-          orderType: true,
-          total: true,
-          createdAt: true,
-        },
-      }),
-    ]);
+  const startOfDay = new Date();
+  startOfDay.setHours(0, 0, 0, 0);
+  const [
+    totalOrders,
+    pendingOrders,
+    completedOrders,
+    cancelledOrders,
+    ordersToday,
+    paid,
+    totalItems,
+    availableItems,
+    totalCategories,
+    recent,
+  ] = await prisma.$transaction([
+    prisma.order.count(),
+    prisma.order.count({ where: { status: { in: PENDING_STATUSES } } }),
+    prisma.order.count({ where: { status: "COMPLETED" } }),
+    prisma.order.count({ where: { status: "CANCELLED" } }),
+    prisma.order.count({ where: { createdAt: { gte: startOfDay } } }),
+    prisma.payment.aggregate({ _sum: { amount: true }, where: { status: "PAID" } }),
+    prisma.menuItem.count(),
+    prisma.menuItem.count({ where: { isAvailable: true } }),
+    prisma.menuCategory.count({ where: { isActive: true } }),
+    prisma.order.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 10,
+      select: {
+        id: true,
+        reference: true,
+        customerName: true,
+        status: true,
+        orderType: true,
+        total: true,
+        createdAt: true,
+      },
+    }),
+  ]);
   return {
     totalOrders,
     pendingOrders,
     completedOrders,
     cancelledOrders,
+    ordersToday,
     recordedRevenue: moneyNumber(paid._sum.amount ?? 0),
+    menuStats: {
+      totalItems,
+      availableItems,
+      hiddenItems: totalItems - availableItems,
+      totalCategories,
+    },
     recentOrders: recent.map((order) => ({
       id: order.id,
       reference: order.reference,

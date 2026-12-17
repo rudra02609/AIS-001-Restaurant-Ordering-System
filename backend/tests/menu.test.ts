@@ -54,16 +54,16 @@ describe("customer menu APIs", () => {
   });
 
   it("returns item details with variants and add-ons", async () => {
-    const response = await request(app).get("/api/v1/menu/items/fafda-jalebi");
+    const response = await request(app).get("/api/v1/menu/items/gujarati-thali");
     expect(response.status).toBe(200);
-    expect(response.body.data.name).toBe("Fafda-Jalebi");
+    expect(response.body.data.name).toBe("Gujarati Thali");
     expect(response.body.data.variants.length).toBeGreaterThan(0);
     expect(response.body.data.addOns.length).toBeGreaterThan(0);
     expect(typeof response.body.data.addOns[0].price).toBe("number");
   });
 
   it("reports availability for an item", async () => {
-    const response = await request(app).get("/api/v1/menu/items/khaman/availability");
+    const response = await request(app).get("/api/v1/menu/items/tea/availability");
     expect(response.status).toBe(200);
     expect(response.body.data.isAvailable).toBe(true);
   });
