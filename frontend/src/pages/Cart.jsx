@@ -7,7 +7,7 @@ import { useShop } from '../context/ShopContext.jsx'
 import { formatINR } from '../data/menu'
 
 export default function Cart() {
-  const { items, totals, updateQty, removeItem } = useShop()
+  const { items, totals, updateQty, removeItem, isLoadingCart } = useShop()
 
   return (
     <div className="page page--cart">
@@ -21,7 +21,13 @@ export default function Cart() {
           <h1 className="flow-title">Your bag</h1>
           <p className="flow-sub">Review your dishes, then choose delivery or pickup at checkout.</p>
 
-          {items.length === 0 ? (
+          {isLoadingCart ? (
+            <div className="empty-card">
+              <span className="eyebrow">Loading</span>
+              <h2>Fetching your bag…</h2>
+              <p>One moment while we check what you have chosen.</p>
+            </div>
+          ) : items.length === 0 ? (
             <div className="empty-card">
               <span className="eyebrow">Your bag</span>
               <h2>Nothing in your bag yet</h2>

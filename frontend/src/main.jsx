@@ -7,13 +7,16 @@ import './styles/customer.css'
 import './styles/admin.css'
 import App from './App.jsx'
 import { ShopProvider } from './context/ShopContext.jsx'
+import { MenuProvider } from './context/MenuContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <ShopProvider>
-        <App />
-      </ShopProvider>
+      <MenuProvider>
+        <ShopProvider>
+          <App />
+        </ShopProvider>
+      </MenuProvider>
     </BrowserRouter>
   </StrictMode>,
 )

@@ -3,18 +3,34 @@ import { demoAddOns, menuSeed } from "./menu-data";
 import type { SeedItem } from "./types";
 
 async function syncVariants(prisma: PrismaClient, itemId: string, item: SeedItem) {
-  for (const variant of item.variants ?? []) {
+  const declared = item.variants ?? [];
+  if (declared.length === 0) {
+    await prisma.itemVariant.deleteMany({ where: { menuItemId: itemId } });
+    return;
+  }
+  const names = declared.map((variant) => variant.name);
+  await prisma.itemVariant.deleteMany({
+    where: { menuItemId: itemId, name: { notIn: names } },
+  });
+  for (const variant of declared) {
     await prisma.itemVariant.upsert({
       where: { menuItemId_name: { menuItemId: itemId, name: variant.name } },
-      update: { priceDelta: variant.priceDelta, isDefault: variant.isDefault ?? false },
+      update: { priceDelta: variant.priceDelta, isAvailable: true },
       create: {
         menuItemId: itemId,
         name: variant.name,
         priceDelta: variant.priceDelta,
-        isDefault: variant.isDefault ?? false,
+        isAvailable: true,
       },
     });
   }
+  // Exactly one default variant per item.
+  const defaultName = declared.find((variant) => variant.isDefault)?.name ?? names[0];
+  await prisma.itemVariant.updateMany({ where: { menuItemId: itemId }, data: { isDefault: false } });
+  await prisma.itemVariant.update({
+    where: { menuItemId_name: { menuItemId: itemId, name: defaultName } },
+    data: { isDefault: true },
+  });
 }
 
 async function syncAddOns(prisma: PrismaClient, itemId: string, names: string[]) {

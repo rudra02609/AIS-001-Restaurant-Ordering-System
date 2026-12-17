@@ -35,31 +35,16 @@ export function OrderTimeline({ current }) {
   )
 }
 
-export const demoOrder = {
-  ref: '#SS-1042',
-  customer: 'Anaya Patel',
-  fulfillment: 'delivery',
-  payment: 'cod',
-  items: [
-    { name: 'Gujarati Thali', qty: 1, price: 349 },
-    { name: 'Khandvi', qty: 1, price: 149 },
-  ],
-  subtotal: 498,
-  tax: 24.9,
-  delivery: 45,
-  total: 567.9,
-  address: '24 Banyan Lane, Navrangpura, Ahmedabad 380009',
-}
-
 export function OrderDetails({ order }) {
-  const data = order || demoOrder
+  const data = order
+  if (!data) return null
   const isPickup = data.fulfillment === 'pickup'
   return (
     <section className="details-card">
       <h2 className="details-card__title">Order details</h2>
       <ul className="details-card__items">
-        {data.items.map((item) => (
-          <li key={item.name}>
+        {data.items.map((item, index) => (
+          <li key={`${item.name}-${index}`}>
             <span>
               {item.name}
               {item.qty > 1 ? ` × ${item.qty}` : ''}

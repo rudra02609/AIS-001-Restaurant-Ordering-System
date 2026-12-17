@@ -1,13 +1,18 @@
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import { SlimFooter } from '../components/Footer.jsx'
-import { OrderDetails, OrderTimeline, demoOrder } from '../components/OrderBlocks.jsx'
+import { OrderDetails, OrderTimeline } from '../components/OrderBlocks.jsx'
+import { STATUS_STEP, statusHeadline, statusLabel } from '../api/orders'
 import { useShop } from '../context/ShopContext.jsx'
 
 export default function OrderPlaced() {
   const { order } = useShop()
-  const data = order || demoOrder
+
+  if (!order) return <Navigate to="/menu" replace />
+
+  const data = order
+  const isPlaced = data.status === 'PLACED'
 
   return (
     <div className="page page--order">
@@ -23,12 +28,18 @@ export default function OrderPlaced() {
               <section className="status-banner">
                 <div className="status-banner__top">
                   <span className="eyebrow eyebrow--cream">Order {data.ref}</span>
-                  <span className="status-pill">Placed</span>
+                  <span className="status-pill">{statusLabel(data.status)}</span>
                 </div>
-                <h2 className="status-banner__title">Order received.</h2>
-                <p className="status-banner__text">The kitchen will confirm your order shortly.</p>
+                <h2 className="status-banner__title">
+                  {isPlaced ? 'Order received.' : statusHeadline(data.status)}
+                </h2>
+                <p className="status-banner__text">
+                  {isPlaced
+                    ? 'The kitchen will confirm your order shortly.'
+                    : 'Follow your order below for live updates.'}
+                </p>
               </section>
-              <OrderTimeline current={0} />
+              <OrderTimeline current={STATUS_STEP[data.status] ?? 0} />
             </div>
             <div className="order-aside">
               <OrderDetails order={data} />

@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar.jsx'
 import { MenuFooter } from '../components/Footer.jsx'
 import DishCard from '../components/DishCard.jsx'
 import { SearchPanel, SortPanel } from '../components/Panels.jsx'
-import { categories } from '../data/menu'
+import { useMenu } from '../context/MenuContext.jsx'
 import { useShop } from '../context/ShopContext.jsx'
 
 const sortLabels = {
@@ -16,6 +16,7 @@ const sortLabels = {
 
 export default function MenuPage() {
   const { addItem } = useShop()
+  const { categories, isLoading, isError, error, reload } = useMenu()
   const [searchParams] = useSearchParams()
   const paramCategory = searchParams.get('category') || 'all'
   const [activeCategory, setActiveCategory] = useState(
@@ -26,8 +27,10 @@ export default function MenuPage() {
   const [sortOpen, setSortOpen] = useState(false)
 
   useEffect(() => {
-    setActiveCategory(categories.some((category) => category.slug === paramCategory) ? paramCategory : 'all')
-  }, [paramCategory])
+    setActiveCategory(
+      categories.some((category) => category.slug === paramCategory) ? paramCategory : 'all',
+    )
+  }, [paramCategory, categories])
 
   const visibleCategories = useMemo(() => {
     const list = activeCategory === 'all' ? categories : categories.filter((category) => category.slug === activeCategory)
@@ -38,7 +41,7 @@ export default function MenuPage() {
       )
       return { ...category, items }
     })
-  }, [activeCategory, sort])
+  }, [activeCategory, sort, categories])
 
   function handleAdd(dish) {
     addItem(dish, 1, { quick: false })
@@ -89,26 +92,45 @@ export default function MenuPage() {
         </div>
 
         <div className="container menu-body">
-          {visibleCategories.map((category) => {
-            const categoryIndex = categories.findIndex((entry) => entry.slug === category.slug) + 1
-            return (
-              <section className="menu-category" id={category.slug} key={category.slug}>
-                <div className="menu-category__head">
-                  <span className="eyebrow">
-                    {String(categoryIndex).padStart(2, '0')} / {category.items.length} dishes
-                  </span>
-                  <h2 className="menu-category__title">{category.name}</h2>
-                  <p className="menu-category__sub">{category.tagline}</p>
-                </div>
-                <div className="dish-grid">
-                  {category.items.map((dish) => (
-                    <DishCard key={dish.slug} dish={dish} onAdd={handleAdd} />
-                  ))}
-                </div>
-              </section>
-            )
-          })}
-          {visibleCategories.length === 0 && (
+          {isLoading && (
+            <div className="menu-empty">
+              <span className="eyebrow">Loading</span>
+              <h2>Setting the table…</h2>
+              <p>Fetching the latest menu from the kitchen.</p>
+            </div>
+          )}
+          {isError && (
+            <div className="menu-empty">
+              <span className="eyebrow">Menu unavailable</span>
+              <h2>We couldn’t reach the kitchen.</h2>
+              <p>{error}</p>
+              <button type="button" className="btn btn--forest" onClick={reload}>
+                Try again
+              </button>
+            </div>
+          )}
+          {!isLoading &&
+            !isError &&
+            visibleCategories.map((category) => {
+              const categoryIndex = categories.findIndex((entry) => entry.slug === category.slug) + 1
+              return (
+                <section className="menu-category" id={category.slug} key={category.slug}>
+                  <div className="menu-category__head">
+                    <span className="eyebrow">
+                      {String(categoryIndex).padStart(2, '0')} / {category.items.length} dishes
+                    </span>
+                    <h2 className="menu-category__title">{category.name}</h2>
+                    <p className="menu-category__sub">{category.tagline}</p>
+                  </div>
+                  <div className="dish-grid">
+                    {category.items.map((dish) => (
+                      <DishCard key={dish.slug} dish={dish} onAdd={handleAdd} />
+                    ))}
+                  </div>
+                </section>
+              )
+            })}
+          {!isLoading && !isError && visibleCategories.length === 0 && (
             <div className="menu-empty">
               <span className="eyebrow">Nothing here yet</span>
               <h2>This section is still warming up.</h2>

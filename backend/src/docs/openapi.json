@@ -165,6 +165,8 @@
         "type": "object",
         "properties": {
           "id": { "type": "string" },
+          "slug": { "type": "string", "description": "Menu item slug, for product links" },
+          "imageUrl": { "type": "string", "nullable": true },
           "menuItemId": { "type": "string" },
           "name": { "type": "string" },
           "variantId": { "type": "string", "nullable": true },

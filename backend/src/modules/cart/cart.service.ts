@@ -57,7 +57,12 @@ export async function getCart(token: string, orderType: OrderType) {
   const items = cart.items.map((cartItem, index) => {
     const line = serialized[index];
     if (!line) throw new Error("Cart pricing mismatch");
-    return { id: cartItem.id, ...line };
+    return {
+      id: cartItem.id,
+      slug: cartItem.menuItem.slug,
+      imageUrl: cartItem.menuItem.imageUrl,
+      ...line,
+    };
   });
   return { token: cart.token, items, pricing };
 }

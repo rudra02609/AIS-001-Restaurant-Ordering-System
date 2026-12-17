@@ -1,23 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import { SlimFooter } from '../components/Footer.jsx'
 import Modal from '../components/Modal.jsx'
+import { PICKUP_POINT } from '../api/orders'
 import { useShop } from '../context/ShopContext.jsx'
-import { DELIVERY_FEE, formatINR } from '../data/menu'
+import { formatINR } from '../data/menu'
 
 const DEMO_NAME = 'Anaya Patel'
 const DEMO_PHONE = '+91 90000 00000'
 const DEMO_ADDRESS = '24 Banyan Lane, Navrangpura, Ahmedabad 380009'
-const PICKUP_POINT = {
-  title: 'Sona & Sons · Ahmedabad',
-  detail: '12 Sona Lane, Navrangpura · Demo location',
-}
 
 export default function Checkout() {
   const navigate = useNavigate()
-  const { items, totals, placeOrder } = useShop()
+  const { items, totals, placeOrder, setOrderType } = useShop()
 
   const [name, setName] = useState(DEMO_NAME)
   const [phone, setPhone] = useState(DEMO_PHONE)
@@ -26,23 +23,27 @@ export default function Checkout() {
   const [instructions, setInstructions] = useState('')
   const [payment, setPayment] = useState('cod')
   const [errors, setErrors] = useState({})
-  const [submitError, setSubmitError] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const [placing, setPlacing] = useState(false)
 
-  const delivery = fulfillment === 'delivery' ? DELIVERY_FEE : 0
-  const total = Math.round((totals.subtotal + totals.tax + delivery) * 100) / 100
+  useEffect(() => {
+    setOrderType(fulfillment === 'delivery' ? 'DELIVERY' : 'PICKUP')
+  }, [fulfillment, setOrderType])
+
+  const delivery = fulfillment === 'delivery' ? totals.delivery : 0
+  const total = totals.total
 
   function resetDemo() {
     if (name || phone) {
       setName('')
       setPhone('')
       setErrors({})
-      setSubmitError(false)
+      setSubmitError('')
     } else {
       setName(DEMO_NAME)
       setPhone(DEMO_PHONE)
       setErrors({})
-      setSubmitError(false)
+      setSubmitError('')
     }
   }
 
@@ -57,35 +58,32 @@ export default function Checkout() {
     return Object.keys(nextErrors).length === 0
   }
 
-  function handlePlaceOrder() {
-    if (items.length === 0) return
+  async function handlePlaceOrder() {
+    if (items.length === 0 || placing) return
     if (!validate()) {
-      setSubmitError(true)
+      setSubmitError('Check the highlighted fields and try again.')
       return
     }
-    setSubmitError(false)
+    setSubmitError('')
     setPlacing(true)
-    const order = {
-      amount: total,
-      subtotal: totals.subtotal,
-      tax: totals.tax,
-      delivery,
-      fulfillment,
-      payment,
-      customer: name.trim(),
-      phone,
-      address: fulfillment === 'delivery' ? address : PICKUP_POINT.detail,
-      instructions,
-      items: items.map((item) => ({ name: item.name, qty: item.qty, price: item.price })),
-    }
-    window.setTimeout(() => {
-      placeOrder(order)
-      setPlacing(false)
+    try {
+      await placeOrder({
+        customerName: name.trim(),
+        customerPhone: phone.trim(),
+        orderType: fulfillment,
+        deliveryAddress: fulfillment === 'delivery' ? address.trim() : undefined,
+        notes: instructions.trim() || undefined,
+        paymentMethod: payment === 'online' ? 'SANDBOX_ONLINE' : 'COD',
+      })
       navigate('/order/placed')
-    }, 1100)
+    } catch (error) {
+      setSubmitError(error.message || 'We could not place your order. Please try again.')
+    } finally {
+      setPlacing(false)
+    }
   }
 
-  if (items.length === 0) {
+  if (items.length === 0 && !placing) {
     return (
       <div className="page page--checkout">
         <Navbar />
@@ -289,7 +287,7 @@ export default function Checkout() {
             </aside>
               <div className={`demo-note ${submitError ? 'demo-note--error' : ''}`}>
                 {submitError ? (
-                  'Check the highlighted fields and try again.'
+                  submitError
                 ) : (
                   <>
                     <strong>Demo order</strong> · No live payment or delivery.

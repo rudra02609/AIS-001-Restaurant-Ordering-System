@@ -237,6 +237,28 @@ export const allDishes = categories.flatMap((category) =>
   category.items.map((item) => ({ ...item, category: category.name, categorySlug: category.slug })),
 )
 
+// Presentation copy that the API does not carry. Kept here so the storefront,
+// the seed data and the approved design stay in step.
+export const categoryTaglines = {
+  'gujarati-nasta': 'The little bites Gujarat wakes up for.',
+  breakfast: 'A warm start, Gujarati style.',
+  snacks: 'Something crisp, tangy or tucked into a bun.',
+  meals: 'The generous, sit-down side of the menu.',
+  drinks: 'Cool down, or sit a little longer.',
+  sweets: 'Always leave a little room.',
+}
+
+export const dishMeta = {
+  'gujarati-thali': 'Classic thali · Made to order',
+  'mini-gujarati-thali': 'Smaller plate · Made to order',
+  'kathiyawadi-thali': 'Bold & spicy · Made to order',
+}
+
+export const variantNotes = {
+  'gujarati-thali|Classic thali': 'Seasonal Gujarati sides',
+  'gujarati-thali|Kathiyawadi style': 'Bolder sides, a little more heat',
+}
+
 export function getDish(slug) {
   return allDishes.find((dish) => dish.slug === slug)
 }
