@@ -37,6 +37,7 @@
 .logo img {
   height: 40px;
   width: auto;
+  object-fit: contain;
 }
 
 .site-nav__links {
@@ -1010,6 +1011,20 @@
 }
 
 /* ---------- Menu page ---------- */
+
+.page--menu .menu-hero {
+  border-bottom: 1px solid rgba(226, 186, 118, 0.28);
+}
+
+.page--menu .menu-searchbar {
+  border: 1px solid rgba(226, 186, 118, 0.35);
+}
+
+.page--menu .menu-filter--active {
+  background: #021811;
+  border-color: #021811;
+  color: #e2ba76;
+}
 
 .menu-hero {
   height: 434px;

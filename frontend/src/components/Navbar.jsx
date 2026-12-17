@@ -9,6 +9,7 @@ export default function Navbar() {
   const { openBag } = useShop()
   const [mobileOpen, setMobileOpen] = useState(false)
   const isHome = pathname === '/'
+  const useHomeHeader = isHome || pathname === '/menu'
 
   const links = isHome
     ? [
@@ -23,9 +24,9 @@ export default function Navbar() {
       ]
 
   return (
-    <header className={`site-nav ${isHome ? 'site-nav--home' : 'site-nav--inner'}`}>
+    <header className={`site-nav ${useHomeHeader ? 'site-nav--home' : 'site-nav--inner'}`}>
       <div className="site-nav__inner">
-        <Logo trim={isHome} />
+        <Logo trim={useHomeHeader} />
         <nav className="site-nav__links" aria-label="Primary">
           {links.map((link) =>
             link.to ? (
@@ -42,7 +43,7 @@ export default function Navbar() {
         <div className="site-nav__actions">
           <button type="button" className="btn btn--cream btn--small site-nav__bag" onClick={openBag}>
             View bag
-            {isHome && <ArrowUpRight size={12} />}
+            {useHomeHeader && <ArrowUpRight size={12} />}
           </button>
           <button
             type="button"
