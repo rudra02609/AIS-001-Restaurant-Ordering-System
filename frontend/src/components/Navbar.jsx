@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Menu, ShoppingBag, X } from 'lucide-react'
+import { Fragment, useEffect, useState } from 'react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { Menu, Search, ShoppingBag, X } from 'lucide-react'
 import Logo from './Logo.jsx'
 import { useShop } from '../context/ShopContext.jsx'
 
 export default function Navbar() {
   const { pathname, hash } = useLocation()
+  const navigate = useNavigate()
   const { openBag, itemCount } = useShop()
   const [mobileOpen, setMobileOpen] = useState(false)
   const isHome = pathname === '/'
@@ -15,64 +16,111 @@ export default function Navbar() {
     setMobileOpen(false)
   }, [pathname, hash])
 
-  const links = isHome
-    ? [
-        { label: 'Our menu', to: '/menu' },
-        { label: 'Our story', href: '#story' },
-        { label: 'Visit us', href: '#visit' },
-      ]
-    : [
-        { label: 'Home', to: '/', end: true },
-        { label: 'Menu', to: '/menu' },
-        { label: 'Track order', to: '/order/tracking', activeOn: isOrderSection },
-      ]
+  const links = [
+    { label: 'Home', to: '/', end: true },
+    { label: 'Our Menu', to: '/menu' },
+    { label: 'Our Story', href: '#story' },
+    { label: 'Visit Us', href: '#visit' },
+    ...(isOrderSection
+      ? [{ label: 'Track Order', to: '/order/tracking', activeOn: true }]
+      : []),
+  ]
 
-  const linkClass = (link) => ({ isActive }) =>
-    `site-nav__link${isActive || link.activeOn ? ' is-active' : ''}`
-  const mobileLinkClass = (link) => ({ isActive }) =>
-    `site-nav__mobile-link${isActive || link.activeOn ? ' is-active' : ''}`
+  const isHashActive = (href) => pathname === '/' && hash === href
+
+  const isLinkActive = (link) => {
+    if (link.href) return isHashActive(link.href)
+    if (link.to === '/') return pathname === '/' && hash !== '#story' && hash !== '#visit'
+    if (link.to === '/menu') return pathname === '/menu' || pathname.startsWith('/menu/')
+    return Boolean(link.activeOn)
+  }
+
+  const linkClass = (link) => `site-nav__link${isLinkActive(link) ? ' is-active' : ''}`
+  const mobileLinkClass = (link) =>
+    `site-nav__mobile-link${isLinkActive(link) ? ' is-active' : ''}`
 
   const bagLabel = `View Bag, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`
 
+  const openSearch = () => {
+    setMobileOpen(false)
+    const triggerSearch = () => {
+      document.querySelector('.menu-searchbar__main')?.click()
+    }
+    if (document.querySelector('.menu-searchbar__main')) {
+      triggerSearch()
+      return
+    }
+    navigate('/menu')
+    window.setTimeout(triggerSearch, 160)
+  }
+
   return (
-    <header className="site-nav">
+    <header
+      className={`site-nav site-nav--heritage${isHome ? ' site-nav--heritage--home' : ''}${isOrderSection ? ' site-nav--heritage--order' : ''}`}
+    >
       <div className="site-nav__surface" aria-hidden="true" />
-      <span className="site-nav__silk" aria-hidden="true" />
-      <img className="site-nav__wave" src="/header/golden-wave.svg" alt="" aria-hidden="true" />
+      <img
+        className="site-nav__wave"
+        src="/header/ivory-gold-wave.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        className="site-nav__corner"
+        src="/header/ivory-corner-ribbon.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        className="site-nav__ornament"
+        src="/header/golden-lotus-ornament.svg"
+        alt=""
+        aria-hidden="true"
+      />
       <div className="site-nav__inner">
-        <Logo heritage />
+        <Logo heritage header />
         <nav className="site-nav__links" aria-label="Primary">
-          {links.map((link) =>
-            link.to ? (
-              <NavLink
-                key={link.label}
-                to={link.to}
-                end={link.end}
-                className={linkClass(link)}
-                aria-current={link.activeOn ? 'page' : undefined}
-              >
-                {link.label}
-              </NavLink>
-            ) : (
-              <a
-                key={link.label}
-                href={isHome ? link.href : `/${link.href}`}
-                className={`site-nav__link${isHome && hash === link.href ? ' is-active' : ''}`}
-                aria-current={isHome && hash === link.href ? 'location' : undefined}
-              >
-                {link.label}
-              </a>
-            ),
-          )}
+          {links.map((link, index) => (
+            <Fragment key={link.label}>
+              {index > 0 && <span className="site-nav__sep" aria-hidden="true" />}
+              {link.to ? (
+                <NavLink
+                  to={link.to}
+                  end={link.end}
+                  className={linkClass(link)}
+                  aria-current={isLinkActive(link) ? 'page' : false}
+                >
+                  {link.label}
+                </NavLink>
+              ) : (
+                <a
+                  href={isHome ? link.href : `/${link.href}`}
+                  className={linkClass(link)}
+                  aria-current={isLinkActive(link) ? 'location' : undefined}
+                >
+                  {link.label}
+                </a>
+              )}
+            </Fragment>
+          ))}
         </nav>
         <div className="site-nav__actions">
+          <button
+            type="button"
+            className="site-nav__search"
+            onClick={openSearch}
+            aria-label="Search dishes"
+          >
+            <Search size={24} strokeWidth={1.75} />
+          </button>
           <button type="button" className="site-nav__bag" onClick={openBag} aria-label={bagLabel}>
-            <ShoppingBag size={15} strokeWidth={1.8} aria-hidden="true" />
-            <span>View Bag</span>
-            <span className="site-nav__bag-count" aria-hidden="true">
-              {itemCount}
+            <ShoppingBag size={22} strokeWidth={1.7} aria-hidden="true" />
+            <span className="site-nav__bag-label">
+              View Bag
+              <span className="site-nav__bag-count" aria-hidden="true">
+                {' '}({itemCount})
+              </span>
             </span>
-            <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -94,7 +142,7 @@ export default function Navbar() {
                 to={link.to}
                 end={link.end}
                 className={mobileLinkClass(link)}
-                aria-current={link.activeOn ? 'page' : undefined}
+                aria-current={isLinkActive(link) ? 'page' : false}
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -103,8 +151,8 @@ export default function Navbar() {
               <a
                 key={link.label}
                 href={isHome ? link.href : `/${link.href}`}
-                className={`site-nav__mobile-link${isHome && hash === link.href ? ' is-active' : ''}`}
-                aria-current={isHome && hash === link.href ? 'location' : undefined}
+                className={mobileLinkClass(link)}
+                aria-current={isLinkActive(link) ? 'location' : undefined}
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -120,12 +168,13 @@ export default function Navbar() {
             }}
             aria-label={bagLabel}
           >
-            <ShoppingBag size={15} strokeWidth={1.8} aria-hidden="true" />
-            <span>View Bag</span>
-            <span className="site-nav__bag-count" aria-hidden="true">
-              {itemCount}
+            <ShoppingBag size={22} strokeWidth={1.7} aria-hidden="true" />
+            <span className="site-nav__bag-label">
+              View Bag
+              <span className="site-nav__bag-count" aria-hidden="true">
+                {' '}({itemCount})
+              </span>
             </span>
-            <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
           </button>
         </div>
       )}
