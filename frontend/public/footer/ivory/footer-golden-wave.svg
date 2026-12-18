@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 96" preserveAspectRatio="none" focusable="false">
+  <defs>
+    <linearGradient id="footerWaveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF9EF"/>
+      <stop offset=".55" stop-color="#FFF7E8"/>
+      <stop offset="1" stop-color="#FFF6E5"/>
+    </linearGradient>
+    <linearGradient id="footerWaveGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B89145"/>
+      <stop offset=".18" stop-color="#D4AF37"/>
+      <stop offset=".42" stop-color="#E5C77D"/>
+      <stop offset=".68" stop-color="#D4AF37"/>
+      <stop offset=".86" stop-color="#E5C77D"/>
+      <stop offset="1" stop-color="#B89145"/>
+    </linearGradient>
+    <linearGradient id="footerWaveSoft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B89145" stop-opacity=".4"/>
+      <stop offset=".3" stop-color="#E5C77D" stop-opacity=".8"/>
+      <stop offset=".56" stop-color="#D4AF37" stop-opacity=".52"/>
+      <stop offset=".82" stop-color="#E5C77D" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#B89145" stop-opacity=".36"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 58C86 44 160 20 272 18C396 16 480 46 610 54C730 62 810 34 928 20C1046 6 1140 12 1244 30C1318 42 1380 46 1440 38V96H0Z" fill="url(#footerWaveFill)"/>
+  <path d="M0 58C86 44 160 20 272 18C396 16 480 46 610 54C730 62 810 34 928 20C1046 6 1140 12 1244 30C1318 42 1380 46 1440 38" fill="none" stroke="url(#footerWaveGold)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M0 66C88 52 164 28 274 26C396 24 480 54 608 62C728 70 812 42 928 28C1044 14 1138 20 1242 38C1316 50 1380 54 1440 46" fill="none" stroke="url(#footerWaveSoft)" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M0 52C88 38 160 14 272 12C396 10 482 40 612 48C732 56 814 28 930 14C1048 0 1142 6 1246 24C1318 36 1380 40 1440 32" fill="none" stroke="#D4AF37" stroke-width=".8" stroke-opacity=".28" stroke-linecap="round" stroke-dasharray="1 8"/>
+  <g fill="#D4AF37" opacity=".55">
+    <circle cx="118" cy="40" r="1.5"/>
+    <circle cx="430" cy="26" r="1.4"/>
+    <circle cx="754" cy="42" r="1.5"/>
+    <circle cx="1084" cy="20" r="1.5"/>
+    <circle cx="1350" cy="42" r="1.4"/>
+  </g>
+</svg>

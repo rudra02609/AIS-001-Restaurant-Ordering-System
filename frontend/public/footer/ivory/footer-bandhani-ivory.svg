@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 480" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="bandGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAD5A4"/>
+      <stop offset=".5" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#A9843C"/>
+    </linearGradient>
+    <linearGradient id="bandCloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF9EC"/>
+      <stop offset=".5" stop-color="#F3E2C1"/>
+      <stop offset="1" stop-color="#E3C88F"/>
+    </linearGradient>
+    <linearGradient id="bandFold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF9EC" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#F0DDB7" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#C7A252" stop-opacity=".32"/>
+    </linearGradient>
+    <radialGradient id="bandGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F2DFB6" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#F2DFB6" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="bandhaniDots" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">
+      <g fill="#B89145" fill-opacity=".7">
+        <circle cx="21" cy="21" r="1.8"/>
+        <circle cx="21" cy="11" r="1.25"/><circle cx="21" cy="31" r="1.25"/>
+        <circle cx="11" cy="21" r="1.25"/><circle cx="31" cy="21" r="1.25"/>
+        <circle cx="14" cy="14" r="1.05"/><circle cx="28" cy="14" r="1.05"/>
+        <circle cx="14" cy="28" r="1.05"/><circle cx="28" cy="28" r="1.05"/>
+        <circle cx="0" cy="0" r=".9"/><circle cx="42" cy="0" r=".9"/><circle cx="0" cy="42" r=".9"/><circle cx="42" cy="42" r=".9"/>
+      </g>
+      <g fill="#D4AF37" fill-opacity=".52">
+        <circle cx="21" cy="6" r=".8"/><circle cx="21" cy="36" r=".8"/><circle cx="6" cy="21" r=".8"/><circle cx="36" cy="21" r=".8"/>
+        <circle cx="8" cy="8" r=".7"/><circle cx="34" cy="8" r=".7"/><circle cx="8" cy="34" r=".7"/><circle cx="34" cy="34" r=".7"/>
+      </g>
+    </pattern>
+    <pattern id="bandhaniFine" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+      <g fill="#C39D50" fill-opacity=".6">
+        <circle cx="12" cy="12" r="1.3"/>
+        <circle cx="12" cy="5" r=".85"/><circle cx="12" cy="19" r=".85"/>
+        <circle cx="5" cy="12" r=".85"/><circle cx="19" cy="12" r=".85"/>
+        <circle cx="12" cy="0" r=".75"/><circle cx="0" cy="12" r=".75"/><circle cx="24" cy="12" r=".75"/><circle cx="12" cy="24" r=".75"/>
+      </g>
+    </pattern>
+
+    <g id="bandCluster">
+      <circle cx="0" cy="0" r="2.3" fill="#B89145"/>
+      <circle cx="0" cy="0" r="5.2" stroke="#C7A252" stroke-width=".85"/>
+      <g fill="#B89145" fill-opacity=".82">
+        <circle cx="0" cy="-12" r="1.35"/><circle cx="8.5" cy="-8.5" r="1.35"/><circle cx="12" cy="0" r="1.35"/><circle cx="8.5" cy="8.5" r="1.35"/>
+        <circle cx="0" cy="12" r="1.35"/><circle cx="-8.5" cy="8.5" r="1.35"/><circle cx="-12" cy="0" r="1.35"/><circle cx="-8.5" cy="-8.5" r="1.35"/>
+      </g>
+      <g fill="#D4AF37" fill-opacity=".6">
+        <circle cx="0" cy="-19" r=".9"/><circle cx="13.4" cy="-13.4" r=".9"/><circle cx="19" cy="0" r=".9"/><circle cx="13.4" cy="13.4" r=".9"/>
+        <circle cx="0" cy="19" r=".9"/><circle cx="-13.4" cy="13.4" r=".9"/><circle cx="-19" cy="0" r=".9"/><circle cx="-13.4" cy="-13.4" r=".9"/>
+      </g>
+    </g>
+    <g id="bandMoti">
+      <path d="M0-8L6 0L0 8L-6 0Z" fill="#F2E1BD" stroke="#B89145" stroke-width="1"/>
+      <path d="M0-4L3 0L0 4L-3 0Z" fill="#D4AF37" fill-opacity=".6"/>
+      <circle cx="0" cy="-11" r=".9" fill="#B89145"/><circle cx="0" cy="11" r=".9" fill="#B89145"/>
+    </g>
+  </defs>
+
+  <circle cx="1066" cy="244" r="240" fill="url(#bandGlow)"/>
+
+  <!-- Main swirling bandhani drape -->
+  <g>
+    <path d="M1400 54C1254 36 1096 66 972 142C858 212 802 302 680 368C606 408 524 430 432 432C558 464 702 440 812 382C926 322 992 240 1112 176C1220 118 1324 102 1400 112Z" fill="url(#bandCloth)" fill-opacity=".72"/>
+    <path d="M1400 54C1254 36 1096 66 972 142C858 212 802 302 680 368C606 408 524 430 432 432C558 464 702 440 812 382C926 322 992 240 1112 176C1220 118 1324 102 1400 112Z" fill="url(#bandhaniDots)" opacity=".9"/>
+    <path d="M1400 54C1254 36 1096 66 972 142C858 212 802 302 680 368C606 408 524 430 432 432" stroke="url(#bandGold)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M1400 112C1324 102 1220 118 1112 176C992 240 926 322 812 382C702 440 558 464 432 432" stroke="url(#bandGold)" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+    <path d="M1388 72C1244 58 1108 88 986 160C870 228 808 314 692 380" stroke="#D4AF37" stroke-width="1.7" stroke-opacity=".78" stroke-linecap="round" stroke-dasharray="1 8"/>
+    <path d="M1388 93C1292 88 1188 112 1084 168C972 228 904 308 788 370C698 418 604 440 514 440" stroke="#B89145" stroke-width="1.5" stroke-opacity=".65" stroke-linecap="round" stroke-dasharray="1 8"/>
+  </g>
+
+  <!-- Second fold sweeping out from under -->
+  <g>
+    <path d="M1400 208C1290 202 1182 234 1094 288C992 350 916 416 796 444C724 460 654 464 580 458C676 480 770 472 858 440C970 398 1038 322 1142 270C1226 228 1312 220 1400 230Z" fill="url(#bandCloth)" fill-opacity=".6"/>
+    <path d="M1400 208C1290 202 1182 234 1094 288C992 350 916 416 796 444C724 460 654 464 580 458C676 480 770 472 858 440C970 398 1038 322 1142 270C1226 228 1312 220 1400 230Z" fill="url(#bandhaniFine)" opacity=".9"/>
+    <path d="M1400 208C1290 202 1182 234 1094 288C992 350 916 416 796 444C724 460 654 464 580 458" stroke="url(#bandGold)" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+    <path d="M1400 230C1312 220 1226 228 1142 270C1038 322 970 398 858 440C770 472 676 480 580 458" stroke="url(#bandGold)" stroke-width="1.2" stroke-linecap="round" opacity=".72"/>
+    <path d="M1384 220C1286 218 1196 248 1110 298C1014 354 950 416 838 446" stroke="#D4AF37" stroke-width="1.5" stroke-opacity=".7" stroke-linecap="round" stroke-dasharray="1 7"/>
+  </g>
+
+  <!-- Upper swag -->
+  <g>
+    <path d="M1400 0C1288 6 1180 34 1092 82C1010 128 946 184 856 222C796 248 728 264 652 262C728 282 800 278 866 252C966 212 1036 150 1122 104C1206 58 1302 30 1400 26Z" fill="url(#bandCloth)" fill-opacity=".5"/>
+    <path d="M1400 0C1288 6 1180 34 1092 82C1010 128 946 184 856 222C796 248 728 264 652 262C728 282 800 278 866 252C966 212 1036 150 1122 104C1206 58 1302 30 1400 26Z" fill="url(#bandhaniFine)" opacity=".84"/>
+    <path d="M1400 0C1288 6 1180 34 1092 82C1010 128 946 184 856 222C796 248 728 264 652 262" stroke="url(#bandGold)" stroke-width="1.25" opacity=".74" stroke-linecap="round"/>
+    <path d="M1400 26C1302 30 1206 58 1122 104C1036 150 966 212 866 252C800 278 728 282 652 262" stroke="url(#bandGold)" stroke-width="1.1" opacity=".62" stroke-linecap="round"/>
+    <path d="M1394 12C1290 20 1190 48 1106 94C1024 140 956 198 862 236" stroke="#D4AF37" stroke-width="1.4" stroke-opacity=".64" stroke-linecap="round" stroke-dasharray="1 7"/>
+  </g>
+
+  <!-- Satin fold highlights and shadow troughs -->
+  <g stroke="url(#bandGold)" stroke-linecap="round">
+    <path d="M1328 126C1228 134 1138 174 1054 232C966 294 906 356 808 400" stroke-width=".8" opacity=".38"/>
+    <path d="M1296 246C1214 258 1138 298 1072 346C1006 394 948 428 874 446" stroke-width=".8" opacity=".34"/>
+    <path d="M1326 58C1226 66 1138 98 1062 142C984 186 924 234 842 262" stroke-width=".75" opacity=".34"/>
+  </g>
+  <path d="M1344 156C1262 162 1188 198 1120 242C1044 290 984 344 900 380C1000 330 1070 266 1138 218C1202 174 1276 148 1344 144Z" fill="url(#bandFold)" opacity=".38"/>
+
+  <!-- Bandhani knot clusters placed along the folds -->
+  <g stroke-linecap="round">
+    <use href="#bandCluster" transform="translate(1260 112) scale(1.12)"/>
+    <use href="#bandCluster" transform="translate(1094 174) rotate(8) scale(1.06)"/>
+    <use href="#bandCluster" transform="translate(958 264) rotate(18) scale(1)"/>
+    <use href="#bandCluster" transform="translate(856 348) rotate(24) scale(.96)"/>
+    <use href="#bandCluster" transform="translate(736 408) rotate(28) scale(.9)"/>
+    <use href="#bandCluster" transform="translate(1288 264) scale(1.05)"/>
+    <use href="#bandCluster" transform="translate(1132 318) rotate(12) scale(.98)"/>
+    <use href="#bandCluster" transform="translate(1002 398) rotate(22) scale(.94)"/>
+    <use href="#bandCluster" transform="translate(1216 84) scale(.88)"/>
+    <use href="#bandCluster" transform="translate(1024 130) rotate(-6) scale(.9)"/>
+    <use href="#bandCluster" transform="translate(886 222) scale(.84)"/>
+    <use href="#bandCluster" transform="translate(1348 192) scale(.9)"/>
+    <use href="#bandCluster" transform="translate(1206 390) rotate(14) scale(.92)"/>
+  </g>
+
+  <!-- Moti (bead) borders along drape edges -->
+  <g stroke="url(#bandGold)" stroke-width=".9">
+    <use href="#bandMoti" transform="translate(1152 110) rotate(26)"/>
+    <use href="#bandMoti" transform="translate(1058 148) rotate(24)"/>
+    <use href="#bandMoti" transform="translate(980 198) rotate(22)"/>
+    <use href="#bandMoti" transform="translate(910 256) rotate(20)"/>
+    <use href="#bandMoti" transform="translate(1284 166) rotate(-8)"/>
+    <use href="#bandMoti" transform="translate(1194 214) rotate(-4)"/>
+    <use href="#bandMoti" transform="translate(1118 262) rotate(4)"/>
+    <use href="#bandMoti" transform="translate(1240 348) rotate(-10)"/>
+    <use href="#bandMoti" transform="translate(1142 398) rotate(-14)"/>
+    <use href="#bandMoti" transform="translate(1042 442) rotate(-12)"/>
+  </g>
+
+  <!-- Lower left folded bandhani swatch -->
+  <g>
+    <path d="M0 420C108 394 244 388 362 408C478 428 584 458 696 466C536 480 356 472 214 456C126 446 54 446 0 458Z" fill="url(#bandCloth)" fill-opacity=".56"/>
+    <path d="M0 420C108 394 244 388 362 408C478 428 584 458 696 466C536 480 356 472 214 456C126 446 54 446 0 458Z" fill="url(#bandhaniDots)" opacity=".88"/>
+    <path d="M0 420C108 394 244 388 362 408C478 428 584 458 696 466" stroke="url(#bandGold)" stroke-width="1.35" stroke-linecap="round"/>
+    <path d="M0 458C54 446 126 446 214 456C356 472 536 480 696 466" stroke="url(#bandGold)" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+    <path d="M0 433C110 410 236 404 352 422C462 439 552 462 646 470" stroke="#D4AF37" stroke-width="1.5" stroke-opacity=".72" stroke-dasharray="1 8" stroke-linecap="round"/>
+    <path d="M0 447C108 426 232 420 348 438C446 453 522 470 596 474" stroke="#B89145" stroke-width="1.3" stroke-opacity=".58" stroke-dasharray="1 7" stroke-linecap="round"/>
+    <path d="M24 430C92 416 172 412 252 422C316 430 378 444 442 454" stroke="url(#bandGold)" stroke-width=".8" opacity=".4" stroke-linecap="round"/>
+    <use href="#bandCluster" transform="translate(96 430) rotate(8) scale(.82)"/>
+    <use href="#bandCluster" transform="translate(228 430) rotate(14) scale(.86)"/>
+    <use href="#bandCluster" transform="translate(376 446) rotate(20) scale(.82)"/>
+    <use href="#bandCluster" transform="translate(512 462) rotate(22) scale(.74)"/>
+    <use href="#bandMoti" transform="translate(164 408) rotate(4) scale(.82)"/>
+    <use href="#bandMoti" transform="translate(308 414) rotate(8) scale(.82)"/>
+    <use href="#bandMoti" transform="translate(446 438) rotate(12) scale(.82)"/>
+    <use href="#bandMoti" transform="translate(576 456) rotate(12) scale(.82)"/>
+  </g>
+
+  <!-- Airborne tie-dye knots and fine tassel ends -->
+  <g fill="#B89145" fill-opacity=".58">
+    <circle cx="696" cy="300" r="1.8"/><circle cx="748" cy="310" r="1.2"/><circle cx="660" cy="392" r="1.4"/><circle cx="534" cy="430" r="1.6"/>
+    <circle cx="1118" cy="52" r="1.5"/><circle cx="1174" cy="70" r="1.1"/><circle cx="1004" cy="96" r="1.3"/><circle cx="1380" cy="146" r="1.4"/>
+    <circle cx="744" cy="454" r="1.6"/><circle cx="672" cy="466" r="1.2"/>
+  </g>
+  <g stroke="url(#bandGold)" stroke-width="1" stroke-linecap="round" opacity=".66">
+    <path d="M414 422L404 438M426 426L420 444M440 430L434 446M672 400L658 416M684 406L672 424M696 412L686 428"/>
+    <path d="M1330 106L1342 122M1340 100L1352 116M628 278L616 292M640 284L630 300"/>
+  </g>
+</svg>

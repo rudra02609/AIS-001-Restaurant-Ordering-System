@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" focusable="false">
+  <defs>
+    <linearGradient id="textureGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D4AF37"/>
+      <stop offset=".5" stop-color="#E5C77D"/>
+      <stop offset="1" stop-color="#B89145"/>
+    </linearGradient>
+    <pattern id="textureWeave" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 8H32M0 24H32M8 0V32M24 0V32" stroke="#C8A76A" stroke-width=".45" stroke-opacity=".28"/>
+      <path d="M0 0L32 32M32 0L0 32" stroke="#D9BE88" stroke-width=".35" stroke-opacity=".2"/>
+      <circle cx="16" cy="16" r=".8" fill="#B89145" fill-opacity=".26"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="320" fill="url(#textureWeave)"/>
+  <g fill="none" stroke="url(#textureGold)" stroke-linecap="round">
+    <path d="M36 54C62 42 88 42 114 54M36 66C62 54 88 54 114 66" stroke-width=".65" stroke-opacity=".23"/>
+    <path d="M212 236C238 224 264 224 290 236M212 248C238 236 264 236 290 248" stroke-width=".65" stroke-opacity=".2"/>
+    <path d="M188 88C202 74 218 74 232 88C218 102 202 102 188 88Z" stroke-width=".7" stroke-opacity=".22"/>
+    <path d="M78 244C92 230 108 230 122 244C108 258 92 258 78 244Z" stroke-width=".7" stroke-opacity=".19"/>
+    <path d="M142 176C156 162 172 162 186 176M164 154C178 168 178 184 164 198" stroke-width=".55" stroke-opacity=".17"/>
+    <path d="M252 128C266 114 280 114 294 128" stroke-width=".6" stroke-opacity=".2"/>
+    <path d="M24 168C38 154 52 154 66 168M45 147C59 161 59 175 45 189" stroke-width=".55" stroke-opacity=".16"/>
+  </g>
+  <g fill="#B89145" opacity=".3">
+    <circle cx="46" cy="112" r="1.1"/>
+    <circle cx="104" cy="208" r="1.2"/>
+    <circle cx="242" cy="72" r="1"/>
+    <circle cx="278" cy="190" r="1.2"/>
+    <circle cx="148" cy="292" r="1"/>
+    <circle cx="296" cy="52" r=".9"/>
+  </g>
+</svg>

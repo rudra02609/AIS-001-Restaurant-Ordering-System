@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 480" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="culGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD7A8"/>
+      <stop offset=".48" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#A27C34"/>
+    </linearGradient>
+    <linearGradient id="culBrass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8E8"/>
+      <stop offset=".45" stop-color="#EDD9AC"/>
+      <stop offset="1" stop-color="#C7A252"/>
+    </linearGradient>
+    <radialGradient id="culPlate" cx=".42" cy=".36" r=".72">
+      <stop offset="0" stop-color="#FFFBF0"/>
+      <stop offset=".56" stop-color="#F7E9CD"/>
+      <stop offset="1" stop-color="#E3C688"/>
+    </radialGradient>
+    <radialGradient id="culFood" cx=".4" cy=".34" r=".74">
+      <stop offset="0" stop-color="#FFF5DD"/>
+      <stop offset=".62" stop-color="#EED6A5"/>
+      <stop offset="1" stop-color="#D1AC64"/>
+    </radialGradient>
+    <radialGradient id="culGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F2DFB6" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#F2DFB6" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="culRiceClip"><ellipse cx="1030" cy="289" rx="38" ry="34"/></clipPath>
+    <clipPath id="culDalClip"><circle cx="970" cy="235" r="29"/></clipPath>
+    <clipPath id="culSweetClip"><circle cx="965" cy="314" r="29"/></clipPath>
+    <clipPath id="culVegClip"><circle cx="1097" cy="326" r="29"/></clipPath>
+    <clipPath id="culKadhiClip"><circle cx="1031" cy="364" r="25"/></clipPath>
+  </defs>
+
+  <circle cx="1032" cy="286" r="232" fill="url(#culGlow)"/>
+  <circle cx="1032" cy="286" r="208" stroke="url(#culGold)" stroke-width="1" opacity=".32" stroke-dasharray="2 8"/>
+  <circle cx="1032" cy="286" r="198" stroke="url(#culGold)" stroke-width=".8" opacity=".24"/>
+
+  <!-- Rising steam -->
+  <g stroke="url(#culGold)" stroke-linecap="round" opacity=".42">
+    <path d="M950 112C934 92 948 74 962 62C976 50 974 34 960 22" stroke-width="1.4"/>
+    <path d="M1002 98C984 78 998 62 1012 48C1026 34 1024 22 1012 10" stroke-width="1.2" opacity=".8"/>
+    <path d="M1060 86C1044 68 1058 52 1070 40C1082 28 1080 16 1070 6" stroke-width="1.1" opacity=".65"/>
+    <path d="M1102 124C1090 106 1102 92 1114 82C1126 72 1124 58 1114 48" stroke-width="1" opacity=".5"/>
+  </g>
+
+  <!-- Decorative leaf sprays under the thali -->
+  <g stroke="url(#culGold)" stroke-width="1.1" stroke-linecap="round" opacity=".62">
+    <path d="M846 406C884 416 928 420 966 412M1222 400C1184 412 1140 416 1104 410"/>
+  </g>
+  <g fill="url(#culPlate)" fill-opacity=".66" stroke="url(#culGold)" stroke-width="1">
+    <path d="M872 410C860 394 866 378 882 368C888 384 882 400 872 410ZM906 416C898 400 904 384 920 376C926 392 920 408 906 416ZM1192 402C1202 386 1198 370 1182 360C1176 376 1182 392 1192 402ZM1160 410C1168 394 1162 378 1146 370C1140 386 1146 402 1160 410Z"/>
+  </g>
+  <g stroke="url(#culGold)" stroke-width=".8" opacity=".5">
+    <path d="M882 368L870 408M920 376L908 414M1182 360L1194 400M1146 370L1162 408"/>
+  </g>
+
+  <!-- Thali outline and rim -->
+  <ellipse cx="1034" cy="298" rx="170" ry="166" fill="url(#culBrass)" opacity=".26"/>
+  <circle cx="1032" cy="286" r="174" fill="url(#culBrass)" stroke="url(#culGold)" stroke-width="1.8"/>
+  <circle cx="1032" cy="286" r="164" fill="url(#culPlate)" stroke="url(#culGold)" stroke-width="1.2"/>
+  <circle cx="1032" cy="286" r="152" stroke="url(#culGold)" stroke-width="1" opacity=".55" stroke-dasharray="2 9"/>
+  <circle cx="1032" cy="286" r="143" stroke="url(#culGold)" stroke-width="1" opacity=".64"/>
+  <circle cx="1032" cy="286" r="138" stroke="url(#culGold)" stroke-width=".8" opacity=".4"/>
+
+  <!-- Engraved lotus petal rim -->
+  <g stroke="url(#culGold)" stroke-width=".85" fill="url(#culPlate)" fill-opacity=".5" opacity=".76">
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(15 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(45 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(75 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(105 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(135 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(165 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(195 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(225 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(255 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(285 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(315 1032 286)"/>
+    <path d="M1032 111C1040 122 1040 135 1032 147C1024 135 1024 122 1032 111Z" transform="rotate(345 1032 286)"/>
+  </g>
+  <g fill="#D4AF37" opacity=".62">
+    <circle cx="1032" cy="155" r="1.6"/><circle cx="1118" cy="184" r="1.6"/><circle cx="1152" cy="274" r="1.6"/><circle cx="1100" cy="366" r="1.6"/><circle cx="1012" cy="408" r="1.6"/><circle cx="922" cy="378" r="1.6"/><circle cx="902" cy="294" r="1.6"/><circle cx="940" cy="204" r="1.6"/>
+  </g>
+
+  <!-- Roti stack (upper right) -->
+  <g stroke="url(#culGold)" stroke-width="1.1">
+    <circle cx="1100" cy="211" r="35" fill="url(#culBrass)" fill-opacity=".88"/>
+    <circle cx="1094" cy="217" r="35" fill="url(#culBrass)" fill-opacity=".92"/>
+    <circle cx="1100" cy="223" r="35" fill="url(#culBrass)"/>
+    <g stroke-width=".8" opacity=".45">
+      <path d="M1100 223C1094 208 1102 194 1116 190M1100 223C1114 218 1128 208 1130 194M1082 208C1088 204 1090 198 1088 190M1112 238C1116 230 1124 228 1132 230"/>
+    </g>
+    <g fill="url(#culGold)" opacity=".42">
+      <circle cx="1088" cy="210" r="1.3"/><circle cx="1106" cy="206" r="1"/><circle cx="1118" cy="222" r="1.4"/><circle cx="1092" cy="232" r="1.1"/><circle cx="1110" cy="238" r=".9"/><circle cx="1082" cy="222" r=".9"/>
+    </g>
+    <g stroke-width=".75" opacity=".38">
+      <path d="M1078 226C1094 242 1118 244 1132 230M1076 232C1092 248 1118 250 1134 236"/>
+    </g>
+  </g>
+
+  <!-- Saffron rice mound (centre) -->
+  <g>
+    <ellipse cx="1030" cy="289" rx="38" ry="34" fill="url(#culFood)" stroke="url(#culGold)" stroke-width="1.3"/>
+    <g clip-path="url(#culRiceClip)" stroke="url(#culGold)" stroke-width=".9" opacity=".66" stroke-linecap="round">
+      <path d="M998 274L1008 270M1012 262L1022 258M1030 258L1040 254M1048 262L1058 258M1000 288L1010 284M1018 276L1028 272M1038 274L1048 270M1054 282L1062 276M1002 302L1012 298M1020 290L1030 286M1036 292L1046 288M1050 300L1060 296M1010 314L1020 310M1028 306L1038 302M1042 314L1052 310M1018 322L1028 318"/>
+    </g>
+    <g fill="#D4AF37" opacity=".62">
+      <circle cx="1022" cy="278" r="1.4"/><circle cx="1042" cy="270" r="1.1"/><circle cx="1014" cy="298" r="1.2"/><circle cx="1044" cy="300" r="1.4"/><circle cx="1028" cy="312" r="1"/>
+    </g>
+    <path d="M1024 266C1030 252 1042 248 1050 252C1044 262 1036 268 1026 272Z" fill="url(#culPlate)" fill-opacity=".7" stroke="url(#culGold)" stroke-width=".9"/>
+  </g>
+
+  <!-- Katori: dal (top left) -->
+  <g>
+    <circle cx="970" cy="235" r="38" fill="url(#culBrass)" stroke="url(#culGold)" stroke-width="1.5"/>
+    <circle cx="970" cy="235" r="32" fill="url(#culPlate)" stroke="url(#culGold)" stroke-width="1"/>
+    <circle cx="970" cy="235" r="29" fill="url(#culFood)" stroke="url(#culGold)" stroke-width=".8"/>
+    <g clip-path="url(#culDalClip)" stroke="url(#culGold)" stroke-width="1" opacity=".62">
+      <path d="M950 232C958 220 980 220 988 232C994 244 976 252 964 246C956 242 958 230 970 228C980 226 984 236 976 240"/>
+      <path d="M948 246C958 254 980 254 992 242" stroke-width=".8" opacity=".7"/>
+    </g>
+    <g fill="#D4AF37" opacity=".56">
+      <circle cx="956" cy="240" r="1.6"/><circle cx="984" cy="240" r="1.4"/><circle cx="966" cy="250" r="1.2"/><circle cx="980" cy="226" r="1.1"/>
+    </g>
+    <path d="M978 218C984 208 994 206 1002 212C996 220 986 224 978 224Z" fill="url(#culPlate)" fill-opacity=".74" stroke="url(#culGold)" stroke-width=".85"/>
+  </g>
+
+  <!-- Katori: shrikhand (mid left) -->
+  <g>
+    <circle cx="965" cy="314" r="38" fill="url(#culBrass)" stroke="url(#culGold)" stroke-width="1.5"/>
+    <circle cx="965" cy="314" r="32" fill="url(#culPlate)" stroke="url(#culGold)" stroke-width="1"/>
+    <circle cx="965" cy="314" r="29" fill="url(#culFood)" stroke="url(#culGold)" stroke-width="1"/>
+    <g clip-path="url(#culSweetClip)" stroke="url(#culGold)" stroke-width="1.05" opacity=".68">
+      <path d="M946 318C956 304 978 306 984 318C990 330 972 338 960 332C952 328 956 316 966 314C974 312 978 320 972 324"/>
+      <path d="M948 302C958 294 974 294 984 302M946 308C958 300 976 300 986 308"/>
+    </g>
+    <g fill="#D4AF37" opacity=".58">
+      <path d="M954 300L960 304M974 302L982 300M958 328L964 326M980 328L986 324"/>
+    </g>
+    <g stroke="url(#culGold)" stroke-width=".8" opacity=".58">
+      <path d="M946 310L954 313M988 308L980 312M950 322L958 318M982 320L974 318"/>
+    </g>
+  </g>
+
+  <!-- Katori: vegetable (bottom right) -->
+  <g>
+    <circle cx="1097" cy="326" r="38" fill="url(#culBrass)" stroke="url(#culGold)" stroke-width="1.5"/>
+    <circle cx="1097" cy="326" r="32" fill="url(#culPlate)" stroke="url(#culGold)" stroke-width="1"/>
+    <circle cx="1097" cy="326" r="29" fill="url(#culFood)" stroke="url(#culGold)" stroke-width=".9"/>
+    <g clip-path="url(#culVegClip)">
+      <g fill="url(#culPlate)" fill-opacity=".88" stroke="url(#culGold)" stroke-width=".9">
+        <ellipse cx="1089" cy="318" rx="10" ry="8" transform="rotate(-18 1089 318)"/>
+        <ellipse cx="1108" cy="321" rx="11" ry="8" transform="rotate(24 1108 321)"/>
+        <circle cx="1096" cy="336" r="8"/>
+        <ellipse cx="1083" cy="333" rx="7" ry="5" transform="rotate(-30 1083 333)"/>
+      </g>
+      <g stroke="url(#culGold)" stroke-width=".8" opacity=".55">
+        <path d="M1082 316C1088 318 1094 320 1096 326M1100 324C1106 322 1110 326 1114 328M1090 338C1096 342 1102 340 1106 336"/>
+      </g>
+      <g fill="#D4AF37" opacity=".64">
+        <circle cx="1102" cy="312" r="1.6"/><circle cx="1088" cy="326" r="1.5"/><circle cx="1112" cy="334" r="1.3"/><circle cx="1098" cy="342" r="1.2"/>
+      </g>
+    </g>
+    <path d="M1106 302C1114 294 1124 296 1128 304C1118 310 1110 310 1106 306Z" fill="url(#culPlate)" fill-opacity=".72" stroke="url(#culGold)" stroke-width=".85"/>
+  </g>
+
+  <!-- Katori: kadhi (bottom) -->
+  <g>
+    <circle cx="1031" cy="364" r="34" fill="url(#culBrass)" stroke="url(#culGold)" stroke-width="1.4"/>
+    <circle cx="1031" cy="364" r="28" fill="url(#culPlate)" stroke="url(#culGold)" stroke-width="1"/>
+    <circle cx="1031" cy="364" r="25" fill="url(#culFood)" stroke="url(#culGold)" stroke-width=".8"/>
+    <g clip-path="url(#culKadhiClip)" stroke="url(#culGold)" stroke-width="1" opacity=".62">
+      <path d="M1012 362C1020 350 1040 350 1050 362C1056 372 1040 382 1026 378C1016 374 1020 360 1034 360C1044 360 1046 370 1038 372"/>
+      <path d="M1012 374C1024 384 1042 384 1052 374" stroke-width=".8"/>
+    </g>
+    <g fill="#D4AF37" opacity=".6">
+      <circle cx="1020" cy="354" r="1.4"/><circle cx="1042" cy="356" r="1.2"/><circle cx="1030" cy="378" r="1.2"/><circle cx="1048" cy="372" r="1"/>
+    </g>
+    <path d="M1018 344C1024 334 1036 334 1042 342C1036 348 1026 350 1018 348Z" fill="url(#culPlate)" fill-opacity=".7" stroke="url(#culGold)" stroke-width=".8"/>
+  </g>
+
+  <!-- Brass spoon beside the thali -->
+  <g stroke="url(#culGold)" stroke-linecap="round">
+    <path d="M1218 178C1240 146 1262 108 1288 70" stroke-width="4.4" opacity=".5"/>
+    <path d="M1218 178C1240 146 1262 108 1288 70" stroke-width="2" opacity=".9"/>
+    <path d="M1194 198C1200 176 1220 164 1236 172C1244 176 1246 184 1242 190C1234 204 1212 216 1198 212C1192 210 1192 204 1194 198Z" fill="url(#culBrass)" fill-opacity=".62" stroke-width="1.4"/>
+    <path d="M1202 200C1208 186 1220 178 1232 180" stroke-width=".85" opacity=".64"/>
+    <path d="M1278 84C1284 76 1292 72 1300 74" stroke-width="1.2" opacity=".6"/>
+  </g>
+
+  <!-- Low left corner: masala dabba, lid and whole spices -->
+  <g transform="translate(44 324)" stroke="url(#culGold)" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="108" cy="142" rx="112" ry="8" opacity=".28" stroke="none" fill="#D4AF37"/>
+    <g opacity=".55">
+      <circle cx="64" cy="32" r="44" fill="url(#culBrass)" fill-opacity=".58" stroke-width="1.3"/>
+      <circle cx="64" cy="32" r="34" fill="none" stroke-width=".9" stroke-dasharray="2 6"/>
+      <circle cx="64" cy="32" r="12" fill="url(#culBrass)" fill-opacity=".7" stroke-width="1.1"/>
+      <path d="M30 30H98M64 0V18M64 46V62M38 6L52 18M90 6L76 18" stroke-width=".8"/>
+    </g>
+    <path d="M-6 80C-6 70 14 62 48 62H120C152 62 170 70 170 80V128C170 138 148 146 116 146H48C16 146-6 138-6 128Z" fill="url(#culBrass)" fill-opacity=".56" stroke-width="1.6"/>
+    <ellipse cx="82" cy="78" rx="88" ry="27" fill="#FFF9EB" fill-opacity=".72" stroke-width="1.4"/>
+    <ellipse cx="82" cy="78" rx="78" ry="21" fill="url(#culPlate)" fill-opacity=".88" stroke-width="1"/>
+    <g stroke-width="1">
+      <circle cx="40" cy="76" r="17" fill="url(#culFood)" fill-opacity=".8"/>
+      <circle cx="78" cy="74" r="17" fill="url(#culFood)" fill-opacity=".8"/>
+      <circle cx="116" cy="78" r="17" fill="url(#culFood)" fill-opacity=".8"/>
+      <circle cx="58" cy="88" r="14" fill="url(#culFood)" fill-opacity=".82"/>
+      <circle cx="96" cy="88" r="14" fill="url(#culFood)" fill-opacity=".82"/>
+    </g>
+    <g stroke-width=".75" opacity=".62">
+      <path d="M32 72L48 74M34 80L46 82M70 70L86 72M72 78L84 80M108 74L124 76M110 82L122 84M52 86L64 88M90 86L102 88"/>
+    </g>
+    <path d="M-6 108C28 118 136 118 170 108M-6 116C28 126 136 126 170 116" stroke-width=".9" opacity=".48"/>
+    <g fill="url(#culPlate)" fill-opacity=".72" stroke-width="1.1">
+      <ellipse cx="166" cy="48" rx="8" ry="18" transform="rotate(22 166 48)"/>
+      <ellipse cx="188" cy="94" rx="5" ry="11" transform="rotate(-26 188 94)"/>
+      <path d="M148 128L156 120L164 128L156 136Z"/>
+      <path d="M180 56L188 48L196 56L188 64Z"/>
+    </g>
+    <g stroke-width="1.2" opacity=".72">
+      <path d="M158 40L176 58M146 46L162 60M184 88L194 100M204 44L216 52M210 36L222 44" stroke-width="1"/>
+    </g>
+    <path d="M128 4C90-4 52 12 30 42" stroke-width="1.1" opacity=".46" stroke-dasharray="2 6"/>
+  </g>
+
+  <!-- Scattered whole spices and curry leaves -->
+  <g stroke="url(#culGold)" stroke-width="1" opacity=".62" stroke-linecap="round">
+    <path d="M268 452C292 436 316 430 340 434M278 448C286 436 296 426 310 420M288 458C304 452 322 452 338 458"/>
+  </g>
+  <g fill="url(#culPlate)" fill-opacity=".64" stroke="url(#culGold)" stroke-width=".9">
+    <path d="M340 434C346 420 358 410 370 408C366 422 354 432 340 434ZM310 420C308 404 316 392 330 386C332 400 326 414 310 420ZM296 440C280 434 268 420 268 406C284 412 296 424 296 440Z"/>
+    <ellipse cx="384" cy="454" rx="7" ry="4" transform="rotate(-18 384 454)"/>
+    <ellipse cx="408" cy="442" rx="5" ry="3" transform="rotate(28 408 442)"/>
+    <path d="M370 462L378 452L388 460L380 470Z"/>
+  </g>
+  <g stroke="url(#culGold)" stroke-width=".8" opacity=".52">
+    <path d="M263 452L342 433M326 388L314 416M274 411L294 436"/>
+  </g>
+  <g fill="#D4AF37" opacity=".48">
+    <circle cx="376" cy="470" r="1.8"/><circle cx="420" cy="460" r="1.4"/><circle cx="404" cy="474" r="1.2"/><circle cx="352" cy="472" r="1.3"/>
+  </g>
+</svg>

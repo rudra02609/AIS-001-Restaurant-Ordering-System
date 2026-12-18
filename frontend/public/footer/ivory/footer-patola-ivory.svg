@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 480" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="patolaGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD7A8"/>
+      <stop offset=".5" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#A27C34"/>
+    </linearGradient>
+    <linearGradient id="patolaCloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF9EC"/>
+      <stop offset=".52" stop-color="#F4E5C5"/>
+      <stop offset="1" stop-color="#E4C992"/>
+    </linearGradient>
+    <linearGradient id="patolaShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B89145" stop-opacity=".2"/>
+      <stop offset=".35" stop-color="#FFF9EC" stop-opacity=".22"/>
+      <stop offset=".72" stop-color="#C7A252" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8E6B2B" stop-opacity=".18"/>
+    </linearGradient>
+    <radialGradient id="patolaGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F2DFB6" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#F2DFB6" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="patolaTile" width="92" height="92" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <rect width="92" height="92" fill="url(#patolaCloth)" fill-opacity=".42"/>
+      <g stroke="#B89145" stroke-width="1.05" opacity=".76">
+        <path d="M46 8L84 46L46 84L8 46Z"/>
+        <path d="M46 20L72 46L46 72L20 46Z" stroke="#D4AF37" stroke-width="1.2"/>
+        <path d="M46 30L62 46L46 62L30 46Z"/>
+        <path d="M46 36L56 46L46 56L36 46Z" fill="#E4CD9E" fill-opacity=".62"/>
+        <path d="M0 0L18 0L18 18L0 18ZM74 0L92 0L92 18L74 18ZM0 74L18 74L18 92L0 92ZM74 74L92 74L92 92L74 92Z" opacity=".6"/>
+        <path d="M9 9L14 4L19 9L14 14ZM73 9L78 4L83 9L78 14ZM9 83L14 78L19 83L14 88ZM73 83L78 78L83 83L78 88Z" fill="#F7E8CB" fill-opacity=".7" stroke-width=".85"/>
+        <path d="M46 0V8M46 84V92M0 46H8M84 46H92" stroke-width=".9" stroke-dasharray="2 3"/>
+      </g>
+      <g fill="#B89145" fill-opacity=".62">
+        <circle cx="46" cy="14" r="1.3"/><circle cx="46" cy="78" r="1.3"/><circle cx="14" cy="46" r="1.3"/><circle cx="78" cy="46" r="1.3"/>
+        <circle cx="26" cy="26" r="1.1"/><circle cx="66" cy="26" r="1.1"/><circle cx="26" cy="66" r="1.1"/><circle cx="66" cy="66" r="1.1"/>
+      </g>
+      <g fill="none" stroke="#D4AF37" stroke-width=".8" opacity=".68">
+        <path d="M0 26C8 22 12 16 14 8M92 26C84 22 80 16 78 8M0 66C8 70 12 76 14 84M92 66C84 70 80 76 78 84"/>
+        <path d="M30 0C34 6 38 8 46 8M62 0C58 6 54 8 46 8M30 92C34 86 38 84 46 84M62 92C58 86 54 84 46 84"/>
+      </g>
+    </pattern>
+
+    <pattern id="patolaFine" width="54" height="54" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <rect width="54" height="54" fill="#F8ECD5" fill-opacity=".36"/>
+      <g stroke="#B89145" stroke-width=".9" opacity=".7">
+        <path d="M27 5L49 27L27 49L5 27Z"/>
+        <path d="M27 15L39 27L27 39L15 27Z" stroke="#D4AF37"/>
+        <path d="M27 21L33 27L27 33L21 27Z" fill="#E0C48C" fill-opacity=".6"/>
+        <path d="M0 0L11 0L11 11L0 11ZM43 0L54 0L54 11L43 11ZM0 43L11 43L11 54L0 54ZM43 43L54 43L54 54L43 54Z" opacity=".65"/>
+      </g>
+      <g fill="#B89145" fill-opacity=".56">
+        <circle cx="27" cy="9" r=".9"/><circle cx="27" cy="45" r=".9"/><circle cx="9" cy="27" r=".9"/><circle cx="45" cy="27" r=".9"/>
+      </g>
+    </pattern>
+
+    <g id="patolaStar">
+      <path d="M0-18L5-5L18 0L5 5L0 18L-5 5L-18 0L-5-5Z" fill="#F4E4C4" fill-opacity=".74" stroke="#B89145" stroke-width=".95"/>
+      <circle cx="0" cy="0" r="2.8" fill="#D4AF37" fill-opacity=".7"/>
+    </g>
+  </defs>
+
+  <circle cx="1070" cy="238" r="246" fill="url(#patolaGlow)"/>
+
+  <!-- Flowing swaths of patola silk behind the hanging pallu -->
+  <g>
+    <path d="M1400 0C1282 10 1170 40 1080 90C994 138 924 200 828 244C764 274 694 288 612 284C692 310 774 302 844 276C924 246 978 186 1058 138C1142 88 1264 50 1400 44Z" fill="url(#patolaCloth)" fill-opacity=".7"/>
+    <path d="M1400 0C1282 10 1170 40 1080 90C994 138 924 200 828 244C764 274 694 288 612 284C692 310 774 302 844 276C924 246 978 186 1058 138C1142 88 1264 50 1400 44Z" fill="url(#patolaTile)" opacity=".9"/>
+    <path d="M1400 0C1282 10 1170 40 1080 90C994 138 924 200 828 244C764 274 694 288 612 284" stroke="url(#patolaGold)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M1400 44C1264 50 1142 88 1058 138C978 186 924 246 844 276C774 302 692 310 612 284" stroke="url(#patolaGold)" stroke-width="1.35" stroke-linecap="round" opacity=".82"/>
+    <path d="M1400 12C1282 22 1176 54 1090 102C1004 148 938 208 846 252" stroke="#D4AF37" stroke-width="1.5" stroke-opacity=".72" stroke-linecap="round" stroke-dasharray="7 3 1 3"/>
+    <path d="M1400 33C1272 40 1154 76 1070 126C990 172 936 236 858 266" stroke="#B89145" stroke-width="1.2" stroke-opacity=".58" stroke-linecap="round" stroke-dasharray="1 6"/>
+  </g>
+
+  <g>
+    <path d="M1400 196C1310 188 1218 214 1134 262C1040 316 980 384 880 420C790 452 694 462 594 450C686 482 782 482 866 458C974 426 1040 362 1134 302C1220 248 1314 228 1400 240Z" fill="url(#patolaCloth)" fill-opacity=".64"/>
+    <path d="M1400 196C1310 188 1218 214 1134 262C1040 316 980 384 880 420C790 452 694 462 594 450C686 482 782 482 866 458C974 426 1040 362 1134 302C1220 248 1314 228 1400 240Z" fill="url(#patolaTile)" opacity=".84"/>
+    <path d="M1400 196C1310 188 1218 214 1134 262C1040 316 980 384 880 420C790 452 694 462 594 450" stroke="url(#patolaGold)" stroke-width="1.4" stroke-linecap="round" opacity=".88"/>
+    <path d="M1400 240C1314 228 1220 248 1134 302C1040 362 974 426 866 458C782 482 686 482 594 450" stroke="url(#patolaGold)" stroke-width="1.3" stroke-linecap="round" opacity=".78"/>
+    <path d="M1400 222C1310 214 1222 238 1140 286C1050 336 990 402 890 436" stroke="#D4AF37" stroke-width="1.5" stroke-opacity=".66" stroke-linecap="round" stroke-dasharray="7 3 1 3"/>
+    <path d="M1400 206C1314 198 1224 222 1140 270C1046 324 984 392 882 428C796 458 718 464 640 456" stroke="#B89145" stroke-width="1.15" stroke-opacity=".52" stroke-linecap="round" stroke-dasharray="1 6"/>
+  </g>
+
+  <!-- Rear pleat peeking from behind the pallu -->
+  <g>
+    <path d="M1092 108C1122 84 1158 70 1186 64V408C1162 412 1138 404 1120 388C1100 370 1088 346 1088 320Z" fill="url(#patolaCloth)" fill-opacity=".58"/>
+    <path d="M1092 108C1122 84 1158 70 1186 64V408C1162 412 1138 404 1120 388C1100 370 1088 346 1088 320Z" fill="url(#patolaFine)" opacity=".9"/>
+    <path d="M1092 108C1122 84 1158 70 1186 64M1186 64V408C1162 412 1138 404 1120 388C1100 370 1088 346 1088 320" stroke="url(#patolaGold)" stroke-width="1.25" stroke-linecap="round" opacity=".8"/>
+    <path d="M1132 92V400M1156 80V406" stroke="#D4AF37" stroke-width="1.2" stroke-opacity=".62" stroke-dasharray="7 3 1 3"/>
+  </g>
+
+  <!-- Hanging patola pallu panel -->
+  <g>
+    <path d="M1182 46C1260 24 1332 16 1400 18V444C1366 454 1326 452 1290 440C1250 426 1220 396 1208 358C1188 292 1176 168 1182 46Z" fill="url(#patolaCloth)" fill-opacity=".74"/>
+    <path d="M1182 46C1260 24 1332 16 1400 18V444C1366 454 1326 452 1290 440C1250 426 1220 396 1208 358C1188 292 1176 168 1182 46Z" fill="url(#patolaTile)"/>
+    <path d="M1182 46C1260 24 1332 16 1400 18V444C1366 454 1326 452 1290 440C1250 426 1220 396 1208 358C1188 292 1176 168 1182 46Z" fill="url(#patolaShade)" opacity=".6"/>
+    <path d="M1182 46C1260 24 1332 16 1400 18" stroke="url(#patolaGold)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M1182 46C1176 168 1188 292 1208 358C1220 396 1250 426 1290 440C1326 452 1366 454 1400 444" stroke="url(#patolaGold)" stroke-width="1.55" stroke-linecap="round"/>
+    <path d="M1196 50C1190 170 1202 290 1221 352C1233 388 1260 414 1296 427C1330 439 1368 440 1400 432" stroke="#D4AF37" stroke-width="1.2" stroke-opacity=".72" stroke-linecap="round" stroke-dasharray="7 3 1 3"/>
+    <path d="M1189 48C1183 169 1195 292 1214 356C1226 392 1255 420 1292 434C1328 446 1368 447 1400 438" stroke="#B89145" stroke-width="1" stroke-opacity=".55" stroke-linecap="round" stroke-dasharray="1 6"/>
+    <g stroke="#B89145" stroke-width=".85" opacity=".42">
+      <path d="M1264 32C1256 148 1264 270 1282 350C1296 406 1336 434 1396 440"/>
+      <path d="M1334 24C1328 128 1334 246 1348 326C1358 382 1378 414 1400 426"/>
+      <path d="M1232 386C1254 416 1290 438 1330 444"/>
+    </g>
+
+    <!-- Large central medallion on the pallu -->
+    <g transform="translate(1296 248)">
+      <path d="M0-92L92 0L0 92L-92 0Z" fill="#FBF1DD" fill-opacity=".62" stroke="url(#patolaGold)" stroke-width="1.7"/>
+      <path d="M0-76L76 0L0 76L-76 0Z" stroke="#D4AF37" stroke-width="1.25" stroke-dasharray="6 3 1 3"/>
+      <path d="M0-54L18-18L54 0L18 18L0 54L-18 18L-54 0L-18-18Z" fill="#F5E6C8" fill-opacity=".74" stroke="url(#patolaGold)" stroke-width="1.2"/>
+      <path d="M0-54L0-76L18-54L76 0L54 18L76 0M54 18L54 54L18 54L0 76L-18 54L-54 54L-54 18L-76 0L-54-18M-0-54L-18-18" stroke="url(#patolaGold)" stroke-width="1" opacity=".74"/>
+      <path d="M0-39L12-12L39 0L12 12L0 39L-12 12L-39 0L-12-12Z" fill="url(#patolaCloth)" fill-opacity=".82" stroke="url(#patolaGold)" stroke-width="1.1"/>
+      <circle cx="0" cy="0" r="21" stroke="url(#patolaGold)" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="15" stroke="#D4AF37" stroke-width=".9" stroke-dasharray="2 4"/>
+      <path d="M0-13C6-8 6-3 0 2C-6-3-6-8 0-13ZM0 13C6 8 6 3 0-2C-6 3-6 8 0 13ZM-13 0C-8-6-3-6 2 0C-3 6-8 6-13 0ZM13 0C8-6 3-6-2 0C3 6 8 6 13 0Z" fill="url(#patolaCloth)" stroke="#B89145" stroke-width=".9"/>
+      <circle cx="0" cy="0" r="4" fill="#D4AF37" fill-opacity=".7"/>
+      <use href="#patolaStar" transform="translate(-64 0) scale(.72)"/>
+      <use href="#patolaStar" transform="translate(64 0) scale(.72)"/>
+      <use href="#patolaStar" transform="translate(0 -64) scale(.72)"/>
+      <use href="#patolaStar" transform="translate(0 64) scale(.72)"/>
+    </g>
+
+    <!-- Border stripe along the straight right edge -->
+    <g stroke="url(#patolaGold)" stroke-linecap="round">
+      <path d="M1390 20V442" stroke-width="1.1" opacity=".78"/>
+      <path d="M1382 24V440" stroke-width="1.8" opacity=".55" stroke-dasharray="7 3 1 3"/>
+      <path d="M1374 28V436" stroke-width=".85" opacity=".58" stroke-dasharray="1 6"/>
+    </g>
+
+    <!-- Fine pallu fringe -->
+    <g stroke="url(#patolaGold)" stroke-width="1" stroke-linecap="round" opacity=".62">
+      <path d="M1302 444L1298 466M1314 448L1311 470M1326 450L1324 472M1338 451L1338 474M1350 452L1351 474M1362 451L1364 473M1374 450L1377 470M1386 447L1390 466"/>
+      <path d="M1298 464L1296 470M1311 468L1310 474M1324 470L1324 476M1338 472L1338 478M1351 472L1352 478M1364 471L1366 477M1377 468L1379 474M1390 464L1392 470"/>
+    </g>
+  </g>
+
+  <!-- Low left corner: folded patola textile stack -->
+  <g>
+    <ellipse cx="190" cy="460" rx="172" ry="12" fill="#D4AF37" opacity=".2"/>
+    <path d="M30 422L168 388L334 418L200 458Z" fill="url(#patolaCloth)" fill-opacity=".74"/>
+    <path d="M30 422L168 388L334 418L200 458Z" fill="url(#patolaTile)"/>
+    <path d="M30 422L168 388L334 418L200 458Z" stroke="url(#patolaGold)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M30 438L200 458L334 418V436L200 474L30 456Z" fill="#F2E1BD" fill-opacity=".68"/>
+    <path d="M30 438L200 458L334 418V436L200 474L30 456Z" fill="url(#patolaFine)" opacity=".86"/>
+    <path d="M30 438L200 458L334 418M200 458V474M30 438V456L200 474L334 436V418" stroke="url(#patolaGold)" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M168 388L200 396L366 426L334 418" fill="#E6CB99" fill-opacity=".5" stroke="url(#patolaGold)" stroke-width="1.15" stroke-linejoin="round"/>
+    <path d="M44 427L168 396L318 422L198 453Z" stroke="#D4AF37" stroke-width="1.03" stroke-dasharray="6 3 1 3" opacity=".7"/>
+    <path d="M44 447L200 465L320 429" stroke="#B89145" stroke-width=".9" stroke-dasharray="1 5" opacity=".6"/>
+    <g stroke="url(#patolaGold)" stroke-width=".9" opacity=".62">
+      <path d="M352 412L360 404L372 410L364 420Z"/>
+      <path d="M378 446L386 438L398 444L390 454Z"/>
+      <path d="M260 480L264 474L270 480L264 486Z"/>
+    </g>
+    <g fill="#B89145" fill-opacity=".56">
+      <circle cx="408" cy="424" r="1.6"/><circle cx="420" cy="458" r="1.3"/><circle cx="318" cy="468" r="1.4"/>
+      <circle cx="700" cy="372" r="1.5"/><circle cx="536" cy="410" r="1.3"/><circle cx="640" cy="424" r="1.2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 480" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="haveliGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAD5A4"/>
+      <stop offset=".48" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#A9843C"/>
+    </linearGradient>
+    <linearGradient id="haveliWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF9EC"/>
+      <stop offset=".58" stop-color="#F5E7CB"/>
+      <stop offset="1" stop-color="#E4C896"/>
+    </linearGradient>
+    <linearGradient id="haveliDome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF9EC" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#F0DEB9" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#D7B569" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="haveliGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F5E7CB" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#F5E7CB" stop-opacity="0"/>
+    </radialGradient>
+    <path id="haveliMainArch" d="M972 420V344C972 326 984 314 1002 310C1008 292 1022 280 1040 276C1050 256 1062 244 1070 238C1078 244 1090 256 1100 276C1118 280 1132 292 1138 310C1156 314 1168 326 1168 344V420Z"/>
+    <clipPath id="haveliMainClip"><use href="#haveliMainArch"/></clipPath>
+    <path id="haveliSmallArch" d="M796 420V348C796 332 806 320 822 316C828 298 838 288 850 286C862 288 872 298 878 316C894 320 904 332 904 348V420Z"/>
+    <clipPath id="haveliSmallClip"><use href="#haveliSmallArch"/></clipPath>
+    <path id="haveliSmallArchR" d="M1252 420V352C1252 336 1262 324 1278 320C1284 302 1294 292 1306 290C1318 292 1328 302 1334 320C1350 324 1360 336 1360 352V420Z"/>
+    <clipPath id="haveliSmallClipR"><use href="#haveliSmallArchR"/></clipPath>
+    <path id="haveliLotus" d="M0 10C-10 2-12-10-4-20C0-26 4-28 6-34C8-28 12-26 16-20C24-10 22 2 12 10Z"/>
+  </defs>
+
+  <ellipse cx="1070" cy="280" rx="310" ry="224" fill="url(#haveliGlow)"/>
+
+  <!-- Ornamental backdrop arch and hanging bells -->
+  <g stroke="url(#haveliGold)" stroke-linecap="round" opacity=".5">
+    <path d="M918 272C918 188 982 126 1070 122C1158 126 1222 188 1222 272" stroke-width="1.2" stroke-dasharray="2 7"/>
+    <path d="M934 272C940 204 996 152 1070 148C1144 152 1200 204 1206 272" stroke-width=".9"/>
+    <path d="M764 292C758 252 770 218 796 196M1378 302C1384 262 1372 228 1346 206" stroke-width="1"/>
+  </g>
+  <g stroke="url(#haveliGold)" stroke-width="1.1">
+    <path d="M974 278V296M974 296C968 302 966 310 974 314C982 310 980 302 974 296ZM1166 278V296M1166 296C1160 302 1158 310 1166 314C1174 310 1172 302 1166 296Z" fill="url(#haveliWash)" fill-opacity=".5"/>
+    <path d="M974 278C964 288 990 288 974 278ZM1166 278C1156 288 1182 288 1166 278Z" stroke-width=".8" opacity=".6"/>
+  </g>
+
+  <!-- Connecting parapet and terrace wall -->
+  <g stroke="url(#haveliGold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M782 420H1368M794 434H1356M810 446H1340" stroke-width="1.6" opacity=".62"/>
+    <path d="M902 390H1250M902 398H1250" stroke-width="1" opacity=".38"/>
+    <g stroke-width="1" opacity=".48">
+      <path d="M910 398V420M926 398V420M942 398V420M1224 398V420M1240 398V420"/>
+      <path d="M902 424H1250" stroke-width="1.4"/>
+    </g>
+    <g stroke-width=".9" opacity=".38">
+      <path d="M914 330H950V382H914ZM1230 330H1246V382H1230Z"/>
+      <path d="M914 330C924 344 940 344 950 330M1230 330C1236 340 1240 340 1246 330M914 382C924 368 940 368 950 382M1230 382C1236 372 1240 372 1246 382"/>
+      <path d="M932 330V382M1238 330V382M914 356H950M1230 356H1246"/>
+    </g>
+  </g>
+
+  <!-- Left jharokha -->
+  <g>
+    <path d="M782 306H914V322H782Z" fill="url(#haveliWash)" fill-opacity=".72" stroke="url(#haveliGold)" stroke-width="1.3"/>
+    <path d="M790 306H906V313H790Z" fill="url(#haveliWash)" fill-opacity=".4" stroke="url(#haveliGold)" stroke-width=".8"/>
+    <g stroke="url(#haveliGold)" stroke-linecap="round">
+      <path d="M782 322V344M914 322V344" stroke-width="1.2" opacity=".55"/>
+      <path d="M800 306C802 294 806 280 816 270C824 262 838 258 850 258C862 258 876 262 884 270C894 280 898 294 900 306" stroke-width=".9" opacity=".45" stroke-dasharray="2 5"/>
+    </g>
+    <path d="M820 266C814 244 824 222 838 202C842 212 848 216 850 216C852 216 858 212 862 202C876 222 886 244 880 266Z" fill="url(#haveliDome)" fill-opacity=".56" stroke="url(#haveliGold)" stroke-width="1.1"/>
+    <path d="M850 202V174M846 184C834 178 832 168 840 160C848 166 854 176 850 184ZM850 184C860 178 866 170 864 160C856 166 848 176 850 184Z" stroke="url(#haveliGold)" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="850" cy="154" r="3" fill="#D4AF37" fill-opacity=".55" stroke="url(#haveliGold)" stroke-width=".9"/>
+    <use href="#haveliSmallArch" fill="url(#haveliWash)" fill-opacity=".62" stroke="url(#haveliGold)" stroke-width="1.3"/>
+    <g clip-path="url(#haveliSmallClip)" stroke="url(#haveliGold)" stroke-width=".75" opacity=".4">
+      <path d="M780 392L920 340M780 366L897 324M780 340L875 304M916 392L786 342M912 366L800 328"/>
+      <path d="M780 418H920M780 398H920M780 378H920M780 358H920M780 338H920"/>
+    </g>
+    <use href="#haveliSmallArch" fill="none" stroke="url(#haveliGold)" stroke-width="1.3"/>
+    <path d="M776 394H908M776 402H908" stroke="url(#haveliGold)" stroke-width="1.1" opacity=".66"/>
+    <g stroke="url(#haveliGold)" stroke-width=".9" opacity=".55">
+      <path d="M782 402V420M798 402V420M814 402V420M830 402V420M846 402V420M862 402V420M878 402V420M894 402V420M902 402V420"/>
+    </g>
+    <g stroke="url(#haveliGold)" stroke-width="1.2">
+      <path d="M786 314V392M910 314V392" opacity=".68"/>
+      <path d="M782 384H804V394H782ZM894 384H916V394H894Z" fill="url(#haveliWash)" fill-opacity=".5"/>
+    </g>
+    <use href="#haveliLotus" transform="translate(850 272) scale(.52)" fill="url(#haveliWash)" fill-opacity=".55" stroke="url(#haveliGold)" stroke-width=".9"/>
+  </g>
+
+  <!-- Right jharokha -->
+  <g>
+    <path d="M1238 311H1372V326H1238Z" fill="url(#haveliWash)" fill-opacity=".72" stroke="url(#haveliGold)" stroke-width="1.3"/>
+    <path d="M1246 311H1364V318H1246Z" fill="url(#haveliWash)" fill-opacity=".4" stroke="url(#haveliGold)" stroke-width=".8"/>
+    <path d="M1280 274C1274 250 1284 228 1298 210C1302 220 1308 224 1310 224C1312 224 1318 220 1322 210C1336 228 1346 250 1340 274Z" fill="url(#haveliDome)" fill-opacity=".52" stroke="url(#haveliGold)" stroke-width="1.1"/>
+    <path d="M1310 210V182M1306 192C1294 186 1292 176 1300 168C1308 174 1314 184 1310 192ZM1310 192C1320 186 1326 178 1324 168C1316 174 1308 184 1310 192Z" stroke="url(#haveliGold)" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="1310" cy="162" r="2.6" fill="#D4AF37" fill-opacity=".5" stroke="url(#haveliGold)" stroke-width=".9"/>
+    <use href="#haveliSmallArchR" fill="url(#haveliWash)" fill-opacity=".62" stroke="url(#haveliGold)" stroke-width="1.3"/>
+    <g clip-path="url(#haveliSmallClipR)" stroke="url(#haveliGold)" stroke-width=".75" opacity=".4">
+      <path d="M1234 396L1378 344M1234 370L1352 328M1234 344L1330 306M1378 396L1240 346M1372 370L1258 332"/>
+      <path d="M1234 420H1378M1234 402H1378M1234 382H1378M1234 362H1378M1234 342H1378"/>
+    </g>
+    <use href="#haveliSmallArchR" fill="none" stroke="url(#haveliGold)" stroke-width="1.3"/>
+    <path d="M1236 396H1372M1236 404H1372" stroke="url(#haveliGold)" stroke-width="1.1" opacity=".66"/>
+    <g stroke="url(#haveliGold)" stroke-width=".9" opacity=".52">
+      <path d="M1244 404V420M1260 404V420M1276 404V420M1292 404V420M1308 404V420M1324 404V420M1340 404V420M1356 404V420M1364 404V420"/>
+    </g>
+    <g stroke="url(#haveliGold)" stroke-width="1.2">
+      <path d="M1244 320V394M1370 320V394" opacity=".66"/>
+      <path d="M1238 386H1260V394H1238ZM1354 386H1376V394H1354Z" fill="url(#haveliWash)" fill-opacity=".5"/>
+    </g>
+    <use href="#haveliLotus" transform="translate(1306 280) scale(.48)" fill="url(#haveliWash)" fill-opacity=".55" stroke="url(#haveliGold)" stroke-width=".9"/>
+  </g>
+
+  <!-- Central grand jharokha -->
+  <g>
+    <!-- Onion dome and finial -->
+    <path d="M1004 250C976 228 980 192 1012 172C1038 156 1054 134 1070 104C1086 134 1102 156 1128 172C1160 192 1164 228 1136 250Z" fill="url(#haveliDome)" fill-opacity=".66" stroke="url(#haveliGold)" stroke-width="1.5"/>
+    <g stroke="url(#haveliGold)" stroke-width=".85" opacity=".55">
+      <path d="M1018 242C1000 220 1004 190 1032 170C1052 155 1064 136 1070 118M1122 242C1140 220 1136 190 1108 170C1088 155 1076 136 1070 118"/>
+      <path d="M1010 242C1006 218 1020 194 1044 176C1058 164 1066 146 1070 128M1130 242C1134 218 1120 194 1096 176C1082 164 1074 146 1070 128"/>
+      <path d="M984 220C1002 204 1024 196 1050 198M1156 220C1138 204 1116 196 1090 198" stroke-dasharray="2 5"/>
+      <path d="M1000 156C1012 158 1022 166 1028 178M1140 156C1128 158 1118 166 1112 178"/>
+    </g>
+    <path d="M1070 104V72M1066 90C1054 84 1052 72 1060 62C1068 70 1074 80 1070 90ZM1070 90C1082 84 1086 74 1082 62C1072 70 1064 80 1070 90Z" stroke="url(#haveliGold)" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="1070" cy="56" r="4.2" fill="url(#haveliWash)" fill-opacity=".8" stroke="url(#haveliGold)" stroke-width="1.1"/>
+    <path d="M1070 50V38M1070 38L1076 43L1070 48L1064 43Z" stroke="url(#haveliGold)" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M988 250H1152V264H988Z" fill="url(#haveliWash)" fill-opacity=".76" stroke="url(#haveliGold)" stroke-width="1.3"/>
+    <path d="M996 250H1144V256H996Z" fill="url(#haveliWash)" fill-opacity=".4" stroke="url(#haveliGold)" stroke-width=".8"/>
+    <path d="M1000 264V278M1018 264V274M1036 264V278M1054 264V274M1070 264V278M1086 264V274M1104 264V278M1122 264V274M1140 264V278" stroke="url(#haveliGold)" stroke-width=".9" opacity=".5"/>
+
+    <!-- Wall face, mouldings and brackets -->
+    <path d="M950 268H1190V282H950Z" fill="url(#haveliWash)" fill-opacity=".7" stroke="url(#haveliGold)" stroke-width="1.2"/>
+    <path d="M958 282C966 296 966 312 958 326V282ZM1182 282C1174 296 1174 312 1182 326V282Z" fill="url(#haveliWash)" fill-opacity=".35" stroke="url(#haveliGold)" stroke-width="1"/>
+    <g stroke="url(#haveliGold)" stroke-width="1" opacity=".48">
+      <path d="M984 282V296M1006 282V292M1028 282V296M1050 282V292M1070 282V296M1090 282V292M1112 282V296M1134 282V292M1156 282V296"/>
+      <path d="M950 398H1190M950 406H1190" stroke-width="1.1"/>
+    </g>
+
+    <!-- Main cusped arch opening -->
+    <use href="#haveliMainArch" fill="url(#haveliWash)" fill-opacity=".7" stroke="url(#haveliGold)" stroke-width="1.5"/>
+    <g clip-path="url(#haveliMainClip)">
+      <g stroke="url(#haveliGold)" stroke-width=".8" opacity=".4">
+        <path d="M960 438L1190 298M960 412L1178 288M960 386L1152 282M960 360L1126 270M960 334L1100 262M960 308L1074 248"/>
+        <path d="M960 292L1190 438M960 316L1180 426M960 342L1152 408M960 366L1118 388M960 390L1090 368"/>
+        <path d="M966 398H1176M966 380H1176M966 362H1176M966 344H1176M966 326H1176M966 308H1176M966 290H1176"/>
+      </g>
+      <g fill="url(#haveliWash)" fill-opacity=".66" stroke="url(#haveliGold)" stroke-width=".85">
+        <circle cx="1032" cy="356" r="10"/>
+        <circle cx="1070" cy="376" r="12"/>
+        <circle cx="1108" cy="356" r="10"/>
+        <circle cx="1070" cy="332" r="8"/>
+      </g>
+      <g stroke="url(#haveliGold)" stroke-width=".7" opacity=".56">
+        <path d="M1032 346V366M1022 356H1042M1108 346V366M1098 356H1118M1070 364V388M1058 376H1082M1070 324V340M1062 332H1078"/>
+      </g>
+    </g>
+    <use href="#haveliMainArch" fill="none" stroke="url(#haveliGold)" stroke-width="1.6"/>
+    <use href="#haveliMainArch" transform="translate(1070 338) scale(.84) translate(-1070 -338)" fill="none" stroke="url(#haveliGold)" stroke-width=".9" opacity=".55"/>
+
+    <!-- Pillars and carvings -->
+    <g stroke="url(#haveliGold)" stroke-width="1.1">
+      <path d="M946 282V404M1194 282V404" opacity=".72"/>
+      <path d="M936 278H960V288H936ZM1180 278H1204V288H1180ZM940 396H958V406H940ZM1182 396H1200V406H1182Z" fill="url(#haveliWash)" fill-opacity=".55"/>
+    </g>
+    <g stroke="url(#haveliGold)" stroke-width=".85" opacity=".48">
+      <path d="M946 306H954M1194 306H1202M946 330H954M1194 330H1202M946 354H954M1194 354H1202M946 378H954M1194 378H1202"/>
+    </g>
+
+    <!-- Projecting balcony and turned balustrade -->
+    <path d="M922 394H1218V408H922Z" fill="url(#haveliWash)" fill-opacity=".74" stroke="url(#haveliGold)" stroke-width="1.3"/>
+    <path d="M934 408H1206V420H934Z" fill="url(#haveliWash)" fill-opacity=".5" stroke="url(#haveliGold)" stroke-width="1"/>
+    <g stroke="url(#haveliGold)" stroke-width="1.05" opacity=".68">
+      <path d="M946 380V396M970 380V396M994 380V396M1018 380V396M1042 380V396M1066 380V396M1090 380V396M1114 380V396M1138 380V396M1162 380V396M1186 380V396M1202 380V396"/>
+      <path d="M940 372H1206" stroke-width="1.4"/>
+      <path d="M936 380C944 386 952 386 960 380C968 386 976 386 984 380C992 386 1000 386 1008 380C1016 386 1024 386 1032 380C1040 386 1048 386 1056 380C1064 386 1072 386 1080 380C1088 386 1096 386 1104 380C1112 386 1120 386 1128 380C1136 386 1144 386 1152 380C1160 386 1168 386 1176 380C1184 386 1192 386 1200 380" stroke-width=".9"/>
+    </g>
+    <g fill="url(#haveliWash)" fill-opacity=".6" stroke="url(#haveliGold)" stroke-width=".85">
+      <use href="#haveliLotus" transform="translate(958 349) scale(.48)"/>
+      <use href="#haveliLotus" transform="translate(1010 349) scale(.48)"/>
+      <use href="#haveliLotus" transform="translate(1070 349) scale(.48)"/>
+      <use href="#haveliLotus" transform="translate(1130 349) scale(.48)"/>
+      <use href="#haveliLotus" transform="translate(1182 349) scale(.48)"/>
+    </g>
+
+    <!-- Hanging lanterns -->
+    <g stroke="url(#haveliGold)" stroke-width="1">
+      <path d="M930 288V318M1210 288V318" opacity=".55"/>
+      <path d="M920 318H940L936 340H924ZM1200 318H1220L1216 340H1204Z" fill="url(#haveliWash)" fill-opacity=".65"/>
+      <path d="M924 340H936M1204 340H1216M930 344V352M1210 344V352" opacity=".7"/>
+      <circle cx="930" cy="354" r="2" fill="#D4AF37" fill-opacity=".62"/>
+      <circle cx="1210" cy="344" r="2" fill="#D4AF37" fill-opacity=".62"/>
+    </g>
+  </g>
+
+  <!-- Plinth and steps -->
+  <g stroke="url(#haveliGold)" stroke-linecap="round">
+    <path d="M904 420H1236V428H904Z" fill="url(#haveliWash)" fill-opacity=".52" stroke-width="1.2"/>
+    <path d="M880 428H1260V438H880ZM860 438H1280V448H860Z" fill="url(#haveliWash)" fill-opacity=".38" stroke-width="1.1"/>
+    <path d="M900 452H1240" stroke-width=".9" opacity=".38" stroke-dasharray="2 6"/>
+  </g>
+
+  <!-- Low left corner: tulsi planter and brass pot -->
+  <g transform="translate(72 352)" stroke="url(#haveliGold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-6 96H138" stroke-width="1.1" opacity=".45"/>
+    <path d="M29 46H79L85 58C92 70 88 90 74 98H34C20 90 16 70 23 58Z" fill="url(#haveliWash)" fill-opacity=".58" stroke-width="1.3"/>
+    <path d="M25 52H83M28 60H80M32 92H76M38 98V104H70V98" stroke-width=".9" opacity=".64"/>
+    <path d="M36 46C26 34 28 22 40 14M54 46V8M72 46C82 34 80 22 68 14M44 46C36 26 42 10 52 -2M62 46C72 26 66 10 56 0" stroke-width="1.2" opacity=".72"/>
+    <g fill="url(#haveliWash)" fill-opacity=".56" stroke-width="1">
+      <path d="M40 22C26 20 18 10 20 -2C32 0 42 8 44 18Z"/>
+      <path d="M42 10C34 2 34 -10 42 -20C50 -12 52 0 48 8Z"/>
+      <path d="M54 12C48 0 52-14 62 -22C68 -10 64 4 58 12Z"/>
+      <path d="M56 26C68 22 78 14 80 2C68 2 58 10 54 20Z"/>
+      <path d="M46 38C32 36 22 28 18 18C30 16 42 24 48 32Z"/>
+      <path d="M62 38C74 34 82 26 86 16C74 16 64 22 58 30Z"/>
+    </g>
+    <g stroke-width=".9" opacity=".55">
+      <path d="M36 18C32 10 24 6 16 6M46 20C42 10 36 2 28 -4M56 22C60 12 66 6 74 2M50 36C42 28 32 24 24 24M60 36C68 28 78 24 86 24"/>
+    </g>
+    <path d="M84 66C94 62 98 70 92 76C98 80 94 88 86 88" stroke-width="1.1" opacity=".62"/>
+  </g>
+
+  <!-- Trailing vine on the far right -->
+  <g stroke="url(#haveliGold)" stroke-width="1.1" stroke-linecap="round" opacity=".52">
+    <path d="M1388 160C1362 196 1374 238 1384 276C1392 312 1372 356 1356 396"/>
+    <path d="M1376 210C1392 202 1398 186 1394 172M1380 264C1362 258 1352 244 1348 230M1380 316C1396 308 1402 292 1398 278M1364 360C1348 352 1338 338 1334 324"/>
+  </g>
+  <g fill="url(#haveliWash)" fill-opacity=".55" stroke="url(#haveliGold)" stroke-width=".9">
+    <path d="M1382 220C1368 214 1360 202 1362 188C1378 194 1386 208 1382 220ZM1384 284C1368 278 1360 266 1362 252C1378 258 1386 272 1384 284ZM1372 348C1356 342 1348 330 1350 316C1366 322 1374 336 1372 348Z"/>
+  </g>
+  <g fill="#D4AF37" opacity=".46">
+    <circle cx="1338" cy="276" r="1.8"/>
+    <circle cx="1294" cy="216" r="1.5"/>
+    <circle cx="878" cy="238" r="1.6"/>
+    <circle cx="1202" cy="214" r="1.5"/>
+  </g>
+</svg>

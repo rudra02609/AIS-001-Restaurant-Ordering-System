@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 480" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="skyGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD7A8"/>
+      <stop offset=".5" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#A27C34"/>
+    </linearGradient>
+    <linearGradient id="skyDome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF9EC" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#F1DFBA" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#D8B66B" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="skyWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF9EC" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#F1E0BC" stop-opacity=".64"/>
+    </linearGradient>
+    <linearGradient id="skyArch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFCF5" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#FBF0DA" stop-opacity=".8"/>
+    </linearGradient>
+    <radialGradient id="skyGlow" cx=".5" cy=".46" r=".5">
+      <stop offset="0" stop-color="#F2DFB6" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#F2DFB6" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="skyTreeClip">
+      <path d="M1243 404V332C1243 320 1252 312 1266 308C1274 292 1282 284 1286 280C1290 284 1298 292 1306 308C1320 312 1329 320 1329 332V404Z"/>
+    </clipPath>
+    <clipPath id="skyJamaClip">
+      <path d="M1034 404V318C1034 306 1044 298 1058 294C1064 278 1072 270 1078 266C1084 270 1092 278 1098 294C1112 298 1122 306 1122 318V404Z"/>
+    </clipPath>
+
+    <pattern id="skyJali" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0H11V11H0Z" fill="none" stroke="#B89145" stroke-width=".65" stroke-opacity=".45"/>
+      <circle cx="5.5" cy="5.5" r="1" fill="#B89145" fill-opacity=".4"/>
+    </pattern>
+
+    <path id="skyLeaf" d="M0 0C-8-10-22-10-32 0C-22 10-8 10 0 0Z"/>
+  </defs>
+
+  <ellipse cx="1090" cy="272" rx="352" ry="220" fill="url(#skyGlow)"/>
+
+  <!-- Sun disc and birds -->
+  <g stroke="url(#skyGold)" opacity=".46">
+    <circle cx="914" cy="132" r="37" stroke-width="1.1"/>
+    <circle cx="914" cy="132" r="48" stroke-width=".9" stroke-dasharray="2 7"/>
+    <circle cx="914" cy="132" r="27" stroke-width=".8"/>
+    <g stroke-width="1" stroke-linecap="round">
+      <path d="M914 82V70M914 194V182M864 132H852M976 132H964M879 97L870 88M949 167L958 176M949 97L958 88M879 167L870 176"/>
+    </g>
+  </g>
+  <g stroke="url(#skyGold)" stroke-width="1.3" stroke-linecap="round" opacity=".62">
+    <path d="M790 142C796 134 804 134 810 140C816 134 824 134 830 142M826 118C830 112 836 112 840 116C844 112 850 112 854 118M1208 154C1213 147 1220 147 1225 152C1230 147 1237 147 1242 154M1344 206C1348 200 1354 200 1358 204C1362 200 1368 200 1372 206"/>
+  </g>
+
+  <!-- Teen Darwaza: triple gateway -->
+  <g>
+    <path d="M770 262H972V404H770Z" fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1.35"/>
+    <path d="M766 262H976M770 272H972M770 288H972M770 296H972" stroke="url(#skyGold)" stroke-width="1.05" opacity=".72"/>
+    <g fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1">
+      <path d="M772 252H788V262H772ZM796 252H812V262H796ZM820 252H836V262H820ZM844 252H860V262H844ZM868 252H884V262H868ZM892 252H908V262H892ZM916 252H932V262H916ZM940 252H956V262H940Z"/>
+    </g>
+    <g fill="#F8EBD1" stroke="url(#skyGold)" stroke-width=".9" opacity=".82">
+      <path d="M836 288L842 294L836 300L830 294Z"/>
+      <path d="M858 288L864 294L858 300L852 294Z"/>
+      <path d="M880 288L886 294L880 300L874 294Z"/>
+      <path d="M902 288L908 294L902 300L896 294Z"/>
+      <path d="M924 288L930 294L924 300L918 294Z"/>
+      <path d="M946 288L952 294L946 300L940 294Z"/>
+      <path d="M814 288L820 294L814 300L808 294Z"/>
+    </g>
+
+    <!-- Corner chhatris -->
+    <g>
+      <path d="M778 252V238M778 246H794M790 240C788 228 796 216 804 208C800 220 802 232 808 240Z" stroke="url(#skyGold)" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M778 208V196M778 202C772 198 772 192 778 188C784 192 784 198 778 202Z" stroke="url(#skyGold)" stroke-width="1"/>
+      <circle cx="778" cy="192" r="2" fill="#D4AF37" fill-opacity=".6" stroke="url(#skyGold)" stroke-width=".8"/>
+      <path d="M962 252V238M962 246H946M950 240C952 228 944 216 936 208C940 220 938 232 932 240Z" stroke="url(#skyGold)" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M962 208V196M962 202C968 198 968 192 962 188C956 192 956 198 962 202Z" stroke="url(#skyGold)" stroke-width="1"/>
+      <circle cx="962" cy="192" r="2" fill="#D4AF37" fill-opacity=".6" stroke="url(#skyGold)" stroke-width=".8"/>
+    </g>
+
+    <!-- Central cusped gateway -->
+    <path d="M836 404V340C836 330 844 322 854 318C858 304 864 296 870 290C876 296 882 304 886 318C896 322 904 330 904 340V404Z" fill="url(#skyArch)" stroke="url(#skyGold)" stroke-width="1.5"/>
+    <path d="M844 404V344C844 336 850 330 858 327C862 314 866 308 870 304C874 308 878 314 882 327C890 330 896 336 896 344V404" stroke="url(#skyGold)" stroke-width=".9" opacity=".55"/>
+    <path d="M870 398V356M870 366L857 353M870 378L858 368M870 366L883 353M870 378L882 368" stroke="url(#skyGold)" stroke-width=".8" opacity=".48"/>
+
+    <!-- Side gateways -->
+    <path d="M798 404V354C798 344 804 336 812 334C815 322 818 318 820 314C822 318 825 322 828 334C836 336 842 344 842 354V404Z" fill="url(#skyArch)" stroke="url(#skyGold)" stroke-width="1.3"/>
+    <path d="M926 404V354C926 344 932 336 940 334C943 322 946 318 948 314C950 318 953 322 956 334C964 336 970 344 970 354V404Z" fill="url(#skyArch)" stroke="url(#skyGold)" stroke-width="1.3"/>
+    <g stroke="url(#skyGold)" stroke-width=".75" opacity=".46">
+      <path d="M781 304V396M795 300V400M844 300V400M900 300V400M927 300V400M967 304V396"/>
+      <path d="M770 340H842M906 340H970M770 368H842M906 368H970"/>
+    </g>
+    <g fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1">
+      <path d="M770 384H780V404H770ZM964 384H974V404H964Z"/>
+    </g>
+    <path d="M760 404H982V412H760ZM752 412H990V419H752Z" fill="url(#skyWall)" fill-opacity=".62" stroke="url(#skyGold)" stroke-width="1.05"/>
+  </g>
+
+  <!-- Jama Masjid: domes, minarets and arcade -->
+  <g>
+    <!-- Minarets behind the facade -->
+    <g>
+      <path d="M988 404V252H1002V404Z" fill="url(#skyWall)" fill-opacity=".8" stroke="url(#skyGold)" stroke-width="1.25"/>
+      <path d="M986 252H1004V244H986ZM990 356H1000M988 302H1002M989 282H1001" stroke="url(#skyGold)" stroke-width="1.05"/>
+      <path d="M985 244H1005V236H985Z" fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1.1"/>
+      <path d="M990 236V184H1000V236Z" fill="url(#skyWall)" fill-opacity=".8" stroke="url(#skyGold)" stroke-width="1.15"/>
+      <path d="M988 184H1002V176H988Z" fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1"/>
+      <path d="M991 176V154H999V176Z" fill="url(#skyWall)" fill-opacity=".8" stroke="url(#skyGold)" stroke-width="1.05"/>
+      <path d="M995 154C986 144 991 132 995 126C999 132 1004 144 995 154Z" fill="url(#skyDome)" stroke="url(#skyGold)" stroke-width="1.1"/>
+      <path d="M995 126V110M991 118C985 115 984 109 988 104C992 108 995 112 995 116C997 112 1000 108 1004 104C1007 109 1006 115 999 118" stroke="url(#skyGold)" stroke-width="1" stroke-linecap="round"/>
+      <path d="M992 344L998 348M992 328L998 332M992 312L998 316M992 390L998 394M992 374L998 378M992 358L998 362M992 286L998 290M992 270L998 274M992 254L998 258M992 222L998 226M992 206L998 210" stroke="url(#skyGold)" stroke-width=".7" opacity=".5" stroke-linecap="round"/>
+
+      <path d="M1164 404V252H1178V404Z" fill="url(#skyWall)" fill-opacity=".8" stroke="url(#skyGold)" stroke-width="1.25"/>
+      <path d="M1162 252H1180V244H1162ZM1166 356H1176M1164 302H1178M1165 282H1177" stroke="url(#skyGold)" stroke-width="1.05"/>
+      <path d="M1161 244H1181V236H1161Z" fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1.1"/>
+      <path d="M1166 236V184H1176V236Z" fill="url(#skyWall)" fill-opacity=".8" stroke="url(#skyGold)" stroke-width="1.15"/>
+      <path d="M1164 184H1178V176H1164Z" fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1"/>
+      <path d="M1167 176V154H1175V176Z" fill="url(#skyWall)" fill-opacity=".8" stroke="url(#skyGold)" stroke-width="1.05"/>
+      <path d="M1171 154C1162 144 1167 132 1171 126C1175 132 1180 144 1171 154Z" fill="url(#skyDome)" stroke="url(#skyGold)" stroke-width="1.1"/>
+      <path d="M1171 126V110M1167 118C1161 115 1160 109 1164 104C1168 108 1171 112 1171 116C1173 112 1176 108 1180 104C1183 109 1182 115 1175 118" stroke="url(#skyGold)" stroke-width="1" stroke-linecap="round"/>
+      <path d="M1168 344L1174 348M1168 328L1174 332M1168 312L1174 316M1168 390L1174 394M1168 374L1174 378M1168 358L1174 362M1168 286L1174 290M1168 270L1174 274M1168 254L1174 258M1168 222L1174 226M1168 206L1174 210" stroke="url(#skyGold)" stroke-width=".7" opacity=".5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Central dome -->
+    <path d="M1008 218C980 192 990 154 1024 138C1048 126 1064 102 1078 72C1092 102 1108 126 1132 138C1166 154 1176 192 1148 218Z" fill="url(#skyDome)" fill-opacity=".76" stroke="url(#skyGold)" stroke-width="1.6"/>
+    <g stroke="url(#skyGold)" stroke-width=".85" opacity=".58">
+      <path d="M1022 212C1004 190 1010 160 1038 142C1058 129 1070 108 1078 86M1134 212C1152 190 1146 160 1118 142C1098 129 1086 108 1078 86"/>
+      <path d="M1014 206C1008 182 1024 160 1046 146C1062 134 1072 114 1078 96M1142 206C1148 182 1132 160 1110 146C1094 134 1084 114 1078 96"/>
+      <path d="M1050 216C1040 186 1054 158 1078 122M1106 216C1116 186 1102 158 1078 122" stroke-dasharray="1 5"/>
+      <path d="M990 188C1010 168 1040 162 1066 166M1166 188C1146 168 1116 162 1090 166" stroke-dasharray="2 5"/>
+    </g>
+    <path d="M1078 72V44M1073 56C1060 50 1058 38 1066 28C1075 37 1081 47 1078 56ZM1078 56C1091 50 1097 40 1093 28C1083 37 1075 47 1078 56Z" stroke="url(#skyGold)" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="1078" cy="26" r="3.8" fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1"/>
+    <path d="M1078 22V10" stroke="url(#skyGold)" stroke-width="1"/>
+
+    <!-- Dome base and facade -->
+    <path d="M996 218H1160V230H996Z" fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1.3"/>
+    <path d="M1004 218H1152V223H1004Z" fill="url(#skyWall)" fill-opacity=".46" stroke="url(#skyGold)" stroke-width=".8"/>
+    <path d="M1008 230V238M1022 230V238M1036 230V238M1050 230V238M1064 230V238M1078 230V238M1092 230V238M1106 230V238M1120 230V238M1134 230V238M1148 230V238" stroke="url(#skyGold)" stroke-width=".9" opacity=".6"/>
+    <path d="M980 242H1176V404H980Z" fill="url(#skyWall)" fill-opacity=".82" stroke="url(#skyGold)" stroke-width="1.4"/>
+    <path d="M976 238H1180V250H976ZM980 250H1176" stroke="url(#skyGold)" stroke-width="1.15" opacity=".76"/>
+    <g fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width=".9">
+      <path d="M988 228H996V238H988ZM1170 228H1178V238H1170Z"/>
+    </g>
+    <path d="M984 252H1172" stroke="url(#skyGold)" stroke-width=".8" opacity=".44" stroke-dasharray="2 6"/>
+    <g fill="#F8EBD1" stroke="url(#skyGold)" stroke-width=".85" opacity=".82">
+      <path d="M1014 264L1020 270L1014 276L1008 270ZM1040 264L1046 270L1040 276L1034 270ZM1078 260L1084 266L1078 272L1072 266ZM1116 264L1122 270L1116 276L1110 270ZM1142 264L1148 270L1142 276L1136 270Z"/>
+    </g>
+
+    <!-- Side arcade arches -->
+    <path d="M992 404V320C992 312 998 304 1004 302C1006 288 1012 278 1018 272C1024 278 1030 288 1032 302C1038 304 1044 312 1044 320V404Z" fill="url(#skyArch)" stroke="url(#skyGold)" stroke-width="1.35"/>
+    <path d="M1112 404V320C1112 312 1118 304 1124 302C1126 288 1132 278 1138 272C1144 278 1150 288 1152 302C1158 304 1164 312 1164 320V404Z" fill="url(#skyArch)" stroke="url(#skyGold)" stroke-width="1.35"/>
+    <path d="M996 404V324C996 318 1000 312 1006 310C1008 294 1014 286 1018 280C1022 286 1028 294 1030 310C1036 312 1040 318 1040 324V404M1116 404V324C1116 318 1120 312 1126 310C1128 294 1134 286 1138 280C1142 286 1148 294 1150 310C1156 312 1160 318 1160 324V404" stroke="url(#skyGold)" stroke-width=".8" opacity=".5"/>
+    <path d="M1018 396V342M1018 352L1006 342M1018 364L1008 356M1018 352L1030 342M1018 364L1028 356M1138 396V342M1138 352L1126 342M1138 364L1128 356M1138 352L1150 342M1138 364L1148 356" stroke="url(#skyGold)" stroke-width=".7" opacity=".42"/>
+    <path d="M1044 404V282H1048V404ZM1108 404V282H1112V404Z" fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width=".85" opacity=".8"/>
+
+    <!-- Main iwan arch -->
+    <path d="M1034 404V318C1034 306 1044 298 1058 294C1064 278 1072 270 1078 266C1084 270 1092 278 1098 294C1112 298 1122 306 1122 318V404Z" fill="url(#skyArch)" stroke="url(#skyGold)" stroke-width="1.6"/>
+    <g clip-path="url(#skyJamaClip)">
+      <rect x="1032" y="264" width="92" height="142" fill="url(#skyJali)" opacity=".78"/>
+      <g stroke="url(#skyGold)" stroke-width=".85" opacity=".5">
+        <path d="M1032 404V318C1032 306 1042 298 1056 294C1062 278 1070 270 1078 266C1086 270 1094 278 1100 294C1114 298 1124 306 1124 318V404" transform="translate(0 8)"/>
+      </g>
+    </g>
+    <path d="M1034 404V318C1034 306 1044 298 1058 294C1064 278 1072 270 1078 266C1084 270 1092 278 1098 294C1112 298 1122 306 1122 318V404Z" stroke="url(#skyGold)" stroke-width="1.6"/>
+    <path d="M1062 404V322C1062 312 1070 304 1078 298C1086 304 1094 312 1094 322V404" stroke="url(#skyGold)" stroke-width=".9" opacity=".5"/>
+    <path d="M1078 398V340M1078 350L1070 342M1078 360L1070 352M1078 350L1086 342M1078 360L1086 352" stroke="url(#skyGold)" stroke-width=".8" opacity=".46"/>
+
+    <!-- Pillar details and plinth -->
+    <g stroke="url(#skyGold)" stroke-width=".95" opacity=".55">
+      <path d="M982 290V398M984 290V398M1046 300V402M1048 300V402M1108 300V402M1110 300V402M1172 290V398M1174 290V398"/>
+      <path d="M982 316H990M982 344H990M982 372H990M1174 316H1170M1174 344H1170M1174 372H1170"/>
+    </g>
+    <path d="M976 404H1180V412H976ZM968 412H1188V420H968Z" fill="url(#skyWall)" fill-opacity=".64" stroke="url(#skyGold)" stroke-width="1.1"/>
+  </g>
+
+  <!-- Sidi Saiyyed Mosque: carved tree jali -->
+  <g>
+    <path d="M1194 276H1378V404H1194Z" fill="url(#skyWall)" fill-opacity=".8" stroke="url(#skyGold)" stroke-width="1.35"/>
+    <path d="M1190 264H1382V276H1190ZM1194 284H1378M1194 292H1378" stroke="url(#skyGold)" stroke-width="1.1" opacity=".72"/>
+    <g fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1">
+      <path d="M1194 254H1210V264H1194ZM1218 254H1234V264H1218ZM1242 254H1258V264H1242ZM1266 254H1282V264H1266ZM1290 254H1306V264H1290ZM1314 254H1330V264H1314ZM1338 254H1354V264H1338ZM1362 254H1378V264H1362Z"/>
+    </g>
+    <g fill="#F8EBD1" stroke="url(#skyGold)" stroke-width=".85" opacity=".82">
+      <path d="M1208 292L1213 297L1208 302L1203 297ZM1232 292L1237 297L1232 302L1227 297ZM1256 292L1261 297L1256 302L1251 297ZM1280 292L1285 297L1280 302L1275 297ZM1304 292L1309 297L1304 302L1299 297ZM1328 292L1333 297L1328 302L1323 297ZM1352 292L1357 297L1352 302L1347 297"/>
+    </g>
+
+    <!-- Side arches -->
+    <path d="M1204 404V352C1204 344 1210 336 1218 334C1221 322 1225 316 1228 312C1231 316 1235 322 1238 334C1246 336 1252 344 1252 352V404Z" fill="url(#skyArch)" stroke="url(#skyGold)" stroke-width="1.25"/>
+    <path d="M1320 404V352C1320 344 1326 336 1334 334C1337 322 1341 316 1344 312C1347 316 1351 322 1354 334C1362 336 1368 344 1368 352V404Z" fill="url(#skyArch)" stroke="url(#skyGold)" stroke-width="1.25"/>
+    <g stroke="url(#skyGold)" stroke-width=".75" opacity=".5">
+      <path d="M1212 404V356C1212 350 1216 346 1222 344C1224 332 1227 326 1228 322C1230 326 1233 332 1235 344C1240 346 1244 350 1244 356V404M1328 404V356C1328 350 1332 346 1338 344C1340 332 1343 326 1344 322C1346 326 1349 332 1351 344C1356 346 1360 350 1360 356V404"/>
+      <path d="M1216 398L1240 370M1240 398L1216 370M1220 378H1236M1224 362H1232M1332 398L1356 370M1356 398L1332 370M1336 378H1352M1340 362H1348"/>
+    </g>
+
+    <!-- Central arch and tree-of-life jali -->
+    <path d="M1243 404V332C1243 320 1252 312 1266 308C1274 292 1282 284 1286 280C1290 284 1298 292 1306 308C1320 312 1329 320 1329 332V404Z" fill="url(#skyArch)" stroke="url(#skyGold)" stroke-width="1.6"/>
+    <g clip-path="url(#skyTreeClip)">
+      <rect x="1242" y="278" width="88" height="126" fill="url(#skyJali)" opacity=".46"/>
+      <g stroke="url(#skyGold)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1286 404V346M1286 378C1276 374 1266 366 1262 356M1286 386C1296 382 1306 374 1310 364M1286 358C1274 350 1266 338 1264 326M1286 358C1298 350 1306 338 1308 326M1286 346C1278 336 1274 324 1274 314M1286 346C1294 336 1298 324 1298 314" stroke-width="1.35"/>
+        <path d="M1286 370C1270 368 1256 360 1248 348M1286 370C1302 368 1316 360 1324 348M1286 344C1272 340 1260 332 1252 320M1286 344C1300 340 1312 332 1320 320" stroke-width="1.05" opacity=".82"/>
+        <path d="M1286 396C1272 392 1260 384 1252 374M1286 396C1300 392 1312 384 1320 374M1286 330C1282 316 1282 302 1286 290M1286 330C1290 316 1290 302 1286 290" stroke-width=".9" opacity=".72"/>
+      </g>
+      <g fill="url(#skyWall)" fill-opacity=".78" stroke="url(#skyGold)" stroke-width=".8">
+        <path d="M1262 356C1250 350 1244 340 1246 328C1258 334 1266 344 1268 354Z"/>
+        <path d="M1310 364C1322 358 1328 348 1326 336C1314 342 1306 352 1304 362Z"/>
+        <path d="M1264 326C1252 318 1248 306 1252 294C1262 302 1268 314 1270 324Z"/>
+        <path d="M1308 326C1320 318 1324 306 1320 294C1310 302 1304 314 1302 324Z"/>
+        <path d="M1248 348C1238 338 1238 326 1244 316C1252 326 1254 338 1254 346Z"/>
+        <path d="M1324 348C1334 338 1334 326 1328 316C1320 326 1318 338 1318 346Z"/>
+        <path d="M1274 314C1264 304 1264 292 1270 282C1278 292 1280 304 1278 312Z"/>
+        <path d="M1298 314C1308 304 1308 292 1302 282C1294 292 1292 304 1294 312Z"/>
+        <path d="M1252 374C1242 366 1240 354 1246 344C1254 354 1256 366 1256 372Z"/>
+        <path d="M1320 374C1330 366 1332 354 1326 344C1318 354 1316 366 1316 372Z"/>
+      </g>
+      <g fill="#D4AF37" opacity=".6">
+        <circle cx="1286" cy="310" r="1.7"/><circle cx="1270" cy="300" r="1.3"/><circle cx="1302" cy="300" r="1.3"/><circle cx="1264" cy="336" r="1.4"/><circle cx="1308" cy="336" r="1.4"/><circle cx="1252" cy="358" r="1.3"/><circle cx="1320" cy="358" r="1.3"/><circle cx="1286" cy="384" r="1.5"/>
+      </g>
+    </g>
+    <path d="M1243 404V332C1243 320 1252 312 1266 308C1274 292 1282 284 1286 280C1290 284 1298 292 1306 308C1320 312 1329 320 1329 332V404Z" stroke="url(#skyGold)" stroke-width="1.6"/>
+    <path d="M1251 404V336C1251 326 1258 320 1270 316C1276 302 1282 294 1286 290C1290 294 1296 302 1302 316C1314 320 1321 326 1321 336V404" stroke="url(#skyGold)" stroke-width=".8" opacity=".48"/>
+    <g fill="url(#skyWall)" stroke="url(#skyGold)" stroke-width="1">
+      <path d="M1194 384H1204V404H1194ZM1274 292H1298V304H1274Z" opacity=".7"/>
+    </g>
+    <path d="M1188 404H1384V412H1188ZM1180 412H1392V420H1180Z" fill="url(#skyWall)" fill-opacity=".6" stroke="url(#skyGold)" stroke-width="1.05"/>
+    <g stroke="url(#skyGold)" stroke-width="1" opacity=".55">
+      <path d="M1388 282C1368 306 1378 338 1390 362M1376 306C1388 300 1396 290 1396 278M1382 340C1372 334 1366 324 1368 312"/>
+    </g>
+    <g fill="url(#skyWall)" fill-opacity=".56" stroke="url(#skyGold)" stroke-width=".9">
+      <path d="M1384 312C1372 306 1366 296 1368 284C1380 290 1388 300 1388 310ZM1386 352C1374 346 1368 336 1370 324C1382 330 1390 340 1390 350Z"/>
+    </g>
+  </g>
+
+  <!-- Ground line, Sabarmati reflections and low-left bridge -->
+  <g stroke="url(#skyGold)" stroke-linecap="round">
+    <path d="M736 420H1398" stroke-width="1.25" opacity=".48"/>
+    <path d="M752 430H1388" stroke-width=".85" opacity=".32" stroke-dasharray="2 8"/>
+    <path d="M812 438C906 446 1006 436 1104 446C1198 456 1302 440 1394 448" stroke-width="1" opacity=".3"/>
+    <path d="M842 450C928 458 1022 448 1112 458C1202 468 1294 452 1380 460" stroke-width=".9" opacity=".24"/>
+    <path d="M766 460C836 466 900 458 968 466" stroke-width=".85" opacity=".22"/>
+  </g>
+  <g fill="#D4AF37" opacity=".34">
+    <path d="M1000 432H1012V436H1000ZM1042 432H1050V436H1042ZM1084 432H1096V436H1084ZM1124 432H1132V436H1124ZM1166 432H1176V436H1166ZM1290 432H1302V436H1290ZM1332 432H1340V436H1332"/>
+    <path d="M1020 442H1030V446H1020ZM1068 442H1080V446H1072ZM1110 442H1118V446H1110ZM1152 442H1162V446H1152ZM1198 442H1208V446H1198ZM1314 442H1326V446H1314"/>
+  </g>
+
+  <!-- Lower-left corner: riverfront bridge and ripples -->
+  <g>
+    <path d="M-8 410H354" stroke="url(#skyGold)" stroke-width="1.5" opacity=".62"/>
+    <path d="M-8 418H358" stroke="url(#skyGold)" stroke-width="1.1" opacity=".5"/>
+    <g stroke="url(#skyGold)" stroke-width="1.1" opacity=".58">
+      <path d="M-8 402H354M10 394V402M54 394V402M98 394V402M142 394V402M186 394V402M230 394V402M274 394V402M318 394V402"/>
+      <path d="M-8 394H354" stroke-width=".8" opacity=".72"/>
+    </g>
+    <path d="M0 418V444C28 416 76 416 104 442C134 414 184 414 214 442C244 414 294 414 322 442C336 428 350 420 362 418" fill="url(#skyWall)" fill-opacity=".62" stroke="url(#skyGold)" stroke-width="1.25"/>
+    <path d="M12 436C34 420 66 420 88 436M118 438C142 420 176 420 200 438M228 438C252 420 286 420 310 438" stroke="url(#skyGold)" stroke-width=".9" opacity=".62"/>
+    <path d="M-8 448C40 458 88 442 136 452C184 462 232 446 280 456C312 462 338 456 362 448" stroke="url(#skyGold)" stroke-width="1.15" opacity=".48"/>
+    <path d="M-8 462C46 470 94 456 144 466C192 476 236 460 284 470C316 476 342 470 364 462" stroke="url(#skyGold)" stroke-width="1" opacity=".36"/>
+    <path d="M40 478C86 484 128 472 172 480C204 486 230 480 252 474" stroke="url(#skyGold)" stroke-width=".9" opacity=".26"/>
+    <g fill="url(#skyWall)" fill-opacity=".66" stroke="url(#skyGold)" stroke-width="1">
+      <path d="M196 450C184 442 182 428 194 420C206 430 208 442 196 450ZM208 452C220 444 230 446 236 454C226 460 214 460 208 452ZM182 454C170 448 162 438 164 428C176 432 184 442 184 452Z"/>
+    </g>
+    <path d="M196 446V462M206 452L220 448M184 454L172 446" stroke="url(#skyGold)" stroke-width=".8" opacity=".52" stroke-linecap="round"/>
+    <g stroke="url(#skyGold)" stroke-width=".9" stroke-linecap="round" opacity=".55">
+      <path d="M132 396C134 382 142 372 154 366M154 366C158 374 156 384 148 390M154 366C162 372 166 382 162 392"/>
+    </g>
+  </g>
+
+  <!-- Scattered dust motes -->
+  <g fill="#D4AF37" opacity=".46">
+    <circle cx="762" cy="196" r="1.5"/><circle cx="1160" cy="82" r="1.2"/><circle cx="1322" cy="246" r="1.4"/><circle cx="738" cy="392" r="1.3"/>
+    <circle cx="980" cy="104" r="1.2"/><circle cx="1212" cy="220" r="1.2"/><circle cx="672" cy="436" r="1.4"/>
+  </g>
+</svg>

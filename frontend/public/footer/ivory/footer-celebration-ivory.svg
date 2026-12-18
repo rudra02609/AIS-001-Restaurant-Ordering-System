@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 480" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="celebGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0DDAF"/>
+      <stop offset=".48" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#A27C34"/>
+    </linearGradient>
+    <linearGradient id="celebClay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7E7C6"/>
+      <stop offset=".5" stop-color="#DEBF83"/>
+      <stop offset="1" stop-color="#B48D48"/>
+    </linearGradient>
+    <linearGradient id="celebFlame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#C99A45"/>
+      <stop offset=".48" stop-color="#E7C675"/>
+      <stop offset="1" stop-color="#FFF3CE"/>
+    </linearGradient>
+    <radialGradient id="celebGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F5E1B5" stop-opacity=".62"/>
+      <stop offset=".62" stop-color="#F5E1B5" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#F5E1B5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="celebFlameGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F4D993" stop-opacity=".8"/>
+      <stop offset=".55" stop-color="#E7C675" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#E7C675" stop-opacity="0"/>
+    </radialGradient>
+    <path id="celebRay" d="M0-200C19-180 23-154 0-136C-23-154-19-180 0-200Z"/>
+    <path id="celebLeaf" d="M0 0C-12-10-28-10-40 0C-28 10-12 10 0 0Z"/>
+
+    <g id="celebMarigold">
+      <g fill="url(#celebGold)" stroke="#B89145" stroke-width=".8">
+        <circle cx="0" cy="-10" r="5"/><circle cx="7.1" cy="-7.1" r="5"/><circle cx="10" cy="0" r="5"/><circle cx="7.1" cy="7.1" r="5"/>
+        <circle cx="0" cy="10" r="5"/><circle cx="-7.1" cy="7.1" r="5"/><circle cx="-10" cy="0" r="5"/><circle cx="-7.1" cy="-7.1" r="5"/>
+      </g>
+      <g fill="#F6E6C4" fill-opacity=".86" stroke="#C09A4C" stroke-width=".7">
+        <circle cx="0" cy="-5.4" r="3.2"/><circle cx="3.8" cy="-3.8" r="3.2"/><circle cx="5.4" cy="0" r="3.2"/><circle cx="3.8" cy="3.8" r="3.2"/>
+        <circle cx="0" cy="5.4" r="3.2"/><circle cx="-3.8" cy="3.8" r="3.2"/><circle cx="-5.4" cy="0" r="3.2"/><circle cx="-3.8" cy="-3.8" r="3.2"/>
+      </g>
+      <circle cx="0" cy="0" r="3.4" fill="#D4AF37" fill-opacity=".85" stroke="#B89145" stroke-width=".7"/>
+      <g fill="#B89145" fill-opacity=".6">
+        <circle cx="0" cy="-2" r=".65"/><circle cx="2" cy="0" r=".65"/><circle cx="0" cy="2" r=".65"/><circle cx="-2" cy="0" r=".65"/>
+      </g>
+    </g>
+
+    <g id="celebDiya">
+      <circle cx="0" cy="-28" r="68" fill="url(#celebFlameGlow)" opacity=".7"/>
+      <ellipse cx="0" cy="52" rx="78" ry="11" fill="#D4AF37" opacity=".24"/>
+      <path d="M70 8C86 4 100-2 112-10C102 10 90 22 76 28Z" fill="url(#celebClay)" stroke="url(#celebGold)" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M-72 4C-64 34-36 54 0 54C36 54 66 34 80 2C56 16 28 20 0 20C-30 20-54 14-72 4Z" fill="url(#celebClay)" stroke="url(#celebGold)" stroke-width="1.6" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="0" rx="72" ry="17" fill="#F8EACD" fill-opacity=".82" stroke="url(#celebGold)" stroke-width="1.6"/>
+      <ellipse cx="0" cy="1" rx="58" ry="12" fill="url(#celebClay)" fill-opacity=".68" stroke="url(#celebGold)" stroke-width="1"/>
+      <ellipse cx="0" cy="3" rx="43" ry="8" fill="#C9A557" fill-opacity=".38" stroke="#B89145" stroke-width=".8"/>
+      <g stroke="url(#celebGold)" stroke-width=".95" opacity=".7">
+        <path d="M-54 26C-32 38 30 40 58 24M-44 36C-20 46 22 46 48 34"/>
+        <path d="M-22 36C-18 32-18 28-22 24M-8 40C-4 36-4 32-8 28M8 40C12 36 12 32 8 28M22 36C26 32 26 28 22 24"/>
+        <path d="M-36 30C-32 26-32 22-36 18M36 30C32 26 32 22 36 18"/>
+      </g>
+      <g fill="#F8EACD" fill-opacity=".86">
+        <circle cx="-38" cy="8" r="1.7"/><circle cx="-24" cy="13" r="1.3"/><circle cx="-10" cy="15" r="1.5"/><circle cx="48" cy="10" r="1.4"/><circle cx="62" cy="4" r="1.2"/>
+      </g>
+      <path d="M4 6V-4" stroke="#7D5B23" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M3-2C-18-22-12-46 5-72C8-46 28-34 21-12C19-6 11 0 3-2Z" fill="url(#celebFlame)" stroke="#B89145" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M5-10C-4-24 2-40 7-52C12-34 21-26 14-14C12-9 8-6 5-10Z" fill="#FFF4D6" fill-opacity=".82"/>
+      <path d="M5-18C1-26 4-34 7-41C9-34 14-28 11-22Z" fill="#FFFDF3" fill-opacity=".76"/>
+    </g>
+  </defs>
+
+  <circle cx="1066" cy="276" r="260" fill="url(#celebGlow)"/>
+
+  <!-- Rangoli lotus medallion -->
+  <g transform="translate(1066 284)" stroke="url(#celebGold)">
+    <circle r="190" stroke-width="1.2" opacity=".36" stroke-dasharray="2 8"/>
+    <g opacity=".68">
+      <use href="#celebRay" transform="rotate(0)"/>
+      <use href="#celebRay" transform="rotate(15)"/>
+      <use href="#celebRay" transform="rotate(30)"/>
+      <use href="#celebRay" transform="rotate(45)"/>
+      <use href="#celebRay" transform="rotate(60)"/>
+      <use href="#celebRay" transform="rotate(75)"/>
+      <use href="#celebRay" transform="rotate(90)"/>
+      <use href="#celebRay" transform="rotate(105)"/>
+      <use href="#celebRay" transform="rotate(120)"/>
+      <use href="#celebRay" transform="rotate(135)"/>
+      <use href="#celebRay" transform="rotate(150)"/>
+      <use href="#celebRay" transform="rotate(165)"/>
+      <use href="#celebRay" transform="rotate(180)"/>
+      <use href="#celebRay" transform="rotate(195)"/>
+      <use href="#celebRay" transform="rotate(210)"/>
+      <use href="#celebRay" transform="rotate(225)"/>
+      <use href="#celebRay" transform="rotate(240)"/>
+      <use href="#celebRay" transform="rotate(255)"/>
+      <use href="#celebRay" transform="rotate(270)"/>
+      <use href="#celebRay" transform="rotate(285)"/>
+      <use href="#celebRay" transform="rotate(300)"/>
+      <use href="#celebRay" transform="rotate(315)"/>
+      <use href="#celebRay" transform="rotate(330)"/>
+      <use href="#celebRay" transform="rotate(345)"/>
+    </g>
+    <circle r="136" stroke-width="1.5" opacity=".58" fill="#FBF1DD" fill-opacity=".34"/>
+    <circle r="124" stroke-width="1" opacity=".5" stroke-dasharray="1 7"/>
+    <circle r="104" stroke-width="1" opacity=".44"/>
+    <g opacity=".44" stroke-width="1">
+      <path d="M0-104L24-24L104 0L24 24L0 104L-24 24L-104 0L-24-24Z"/>
+      <path d="M0-104L0 104M-104 0H104M-73.5-73.5L73.5 73.5M73.5-73.5L-73.5 73.5" stroke-dasharray="2 6"/>
+    </g>
+    <g fill="#F8EACD" fill-opacity=".62" stroke-width="1.1" opacity=".78">
+      <path d="M0-124C14-106 16-90 0-74C-16-90-14-106 0-124Z" transform="rotate(22.5)"/>
+      <path d="M0-124C14-106 16-90 0-74C-16-90-14-106 0-124Z" transform="rotate(67.5)"/>
+      <path d="M0-124C14-106 16-90 0-74C-16-90-14-106 0-124Z" transform="rotate(112.5)"/>
+      <path d="M0-124C14-106 16-90 0-74C-16-90-14-106 0-124Z" transform="rotate(157.5)"/>
+      <path d="M0-124C14-106 16-90 0-74C-16-90-14-106 0-124Z" transform="rotate(202.5)"/>
+      <path d="M0-124C14-106 16-90 0-74C-16-90-14-106 0-124Z" transform="rotate(247.5)"/>
+      <path d="M0-124C14-106 16-90 0-74C-16-90-14-106 0-124Z" transform="rotate(292.5)"/>
+      <path d="M0-124C14-106 16-90 0-74C-16-90-14-106 0-124Z" transform="rotate(337.5)"/>
+    </g>
+    <circle r="62" stroke-width="1" opacity=".6" stroke-dasharray="2 5"/>
+    <circle r="46" stroke-width="1.3" opacity=".56" fill="#FBF1DD" fill-opacity=".3"/>
+  </g>
+
+  <!-- Toran garlands with marigolds and leaves -->
+  <g>
+    <g stroke="url(#celebGold)" stroke-linecap="round">
+      <path d="M804 18C844 76 902 102 966 102C1022 102 1068 74 1094 20" stroke-width="1.6"/>
+      <path d="M804 26C846 82 904 108 966 108C1024 108 1068 80 1094 28" stroke-width=".9" opacity=".58" stroke-dasharray="2 5"/>
+      <path d="M1094 20C1128 70 1178 94 1242 94C1308 94 1364 68 1400 24" stroke-width="1.6"/>
+      <path d="M1094 28C1128 76 1178 100 1242 100C1308 100 1366 74 1400 32" stroke-width="1.18" opacity=".58" stroke-dasharray="2 5"/>
+    </g>
+    <g stroke="url(#celebGold)" stroke-width="1" opacity=".6">
+      <path d="M804 0V18M1094 0V24M1400 0V24"/>
+    </g>
+    <g fill="url(#celebGold)" fill-opacity=".55" stroke="url(#celebGold)" stroke-width="1">
+      <use href="#celebLeaf" transform="translate(826 32) rotate(-30) scale(.8)"/>
+      <use href="#celebLeaf" transform="translate(870 66) rotate(-12) scale(.86)"/>
+      <use href="#celebLeaf" transform="translate(1006 102) rotate(16) scale(.82)"/>
+      <use href="#celebLeaf" transform="translate(1056 64) rotate(52) scale(.8)"/>
+      <use href="#celebLeaf" transform="translate(1124 44) rotate(-28) scale(.8)"/>
+      <use href="#celebLeaf" transform="translate(1170 84) rotate(-8) scale(.84)"/>
+      <use href="#celebLeaf" transform="translate(1300 90) rotate(22) scale(.82)"/>
+      <use href="#celebLeaf" transform="translate(1352 58) rotate(50) scale(.8)"/>
+    </g>
+    <g>
+      <use href="#celebMarigold" transform="translate(806 20) scale(.82)"/>
+      <use href="#celebMarigold" transform="translate(840 46) scale(.88)"/>
+      <use href="#celebMarigold" transform="translate(884 78) scale(.96)"/>
+      <use href="#celebMarigold" transform="translate(932 96) scale(1.02)"/>
+      <use href="#celebMarigold" transform="translate(982 96) scale(.98)"/>
+      <use href="#celebMarigold" transform="translate(1028 80) scale(.94)"/>
+      <use href="#celebMarigold" transform="translate(1066 50) scale(.88)"/>
+      <use href="#celebMarigold" transform="translate(1092 22) scale(.82)"/>
+      <use href="#celebMarigold" transform="translate(1108 34) scale(.86)"/>
+      <use href="#celebMarigold" transform="translate(1144 64) scale(.92)"/>
+      <use href="#celebMarigold" transform="translate(1190 84) scale(1)"/>
+      <use href="#celebMarigold" transform="translate(1240 94) scale(1.04)"/>
+      <use href="#celebMarigold" transform="translate(1290 86) scale(.98)"/>
+      <use href="#celebMarigold" transform="translate(1332 66) scale(.92)"/>
+      <use href="#celebMarigold" transform="translate(1364 42) scale(.86)"/>
+      <use href="#celebMarigold" transform="translate(1396 22) scale(.8)"/>
+    </g>
+    <g stroke="url(#celebGold)" stroke-width="1.2" stroke-linecap="round">
+      <path d="M966 104V126M1242 96V118"/>
+      <path d="M952 128C960 122 972 122 980 128M1228 120C1236 114 1248 114 1256 120" stroke-width=".9" opacity=".6"/>
+    </g>
+    <g fill="url(#celebClay)" fill-opacity=".64" stroke="url(#celebGold)" stroke-width="1">
+      <path d="M966 122C958 130 958 144 966 154C974 144 974 130 966 122Z"/>
+      <path d="M1242 114C1234 122 1234 136 1242 146C1250 136 1250 122 1242 114Z"/>
+    </g>
+    <g fill="#D4AF37" opacity=".66">
+      <circle cx="966" cy="160" r="2"/><circle cx="1242" cy="152" r="2"/>
+    </g>
+    <g stroke="url(#celebGold)" stroke-width=".9" opacity=".6" stroke-linecap="round">
+      <path d="M962 164L959 178M966 164V180M970 164L973 178M1238 156L1235 170M1242 156V172M1246 156L1249 170"/>
+    </g>
+  </g>
+
+  <!-- Floating flower petals -->
+  <g fill="#F8EACD" fill-opacity=".68" stroke="url(#celebGold)" stroke-width=".95">
+    <path d="M804 228C790 216 790 202 802 194C812 206 812 220 804 228Z" transform="rotate(-18 804 228)"/>
+    <path d="M1334 188C1318 180 1314 166 1324 156C1336 164 1340 178 1334 188Z" transform="rotate(22 1334 188)"/>
+    <path d="M886 168C874 154 878 138 890 132C900 144 898 160 886 168Z"/>
+    <path d="M1290 176C1280 162 1284 146 1298 142C1306 154 1302 170 1290 176Z" transform="rotate(35 1290 176)"/>
+    <path d="M752 322C736 316 730 300 740 288C754 294 758 310 752 322Z"/>
+    <path d="M1372 278C1360 270 1356 256 1364 246C1378 252 1382 266 1372 278Z"/>
+  </g>
+
+  <!-- Diyas arranged over the rangoli -->
+  <g>
+    <use href="#celebDiya" transform="translate(904 370) scale(.62)"/>
+    <use href="#celebDiya" transform="translate(1234 364) scale(.64)"/>
+    <use href="#celebDiya" transform="translate(1070 344) scale(.95)"/>
+    <ellipse cx="1070" cy="410" rx="128" ry="13" stroke="url(#celebGold)" stroke-width="1" opacity=".4"/>
+    <ellipse cx="1070" cy="418" rx="88" ry="8" stroke="url(#celebGold)" stroke-width=".8" opacity=".34" stroke-dasharray="2 6"/>
+  </g>
+
+  <!-- Small scattered rangoli dots and lotus petals at base -->
+  <g fill="#D4AF37" opacity=".52">
+    <circle cx="834" cy="420" r="1.6"/><circle cx="876" cy="430" r="1.2"/><circle cx="1272" cy="422" r="1.6"/><circle cx="1312" cy="428" r="1.2"/>
+    <circle cx="960" cy="438" r="1.4"/><circle cx="1178" cy="436" r="1.4"/>
+  </g>
+  <g fill="#F8EACD" fill-opacity=".64" stroke="url(#celebGold)" stroke-width=".9">
+    <path d="M768 418C752 408 746 392 756 380C770 390 776 406 768 418Z"/>
+    <path d="M1346 406C1334 394 1334 378 1346 368C1358 380 1358 396 1346 406Z"/>
+    <path d="M1000 446C986 440 980 426 988 416C1002 422 1008 436 1000 446Z"/>
+    <path d="M1152 444C1138 438 1132 424 1140 414C1154 420 1160 434 1152 444Z"/>
+  </g>
+
+  <!-- Low left corner: three small diyas on a lotus rangoli -->
+  <g>
+    <path d="M-20 446C40 420 140 418 222 444C278 460 332 466 384 462" stroke="url(#celebGold)" stroke-width="1" opacity=".4" stroke-dasharray="2 7"/>
+    <ellipse cx="122" cy="452" rx="132" ry="18" stroke="url(#celebGold)" stroke-width="1" opacity=".36"/>
+    <ellipse cx="122" cy="456" rx="98" ry="12" stroke="url(#celebGold)" stroke-width=".9" opacity=".32" stroke-dasharray="1 6"/>
+    <g fill="#F8EACD" fill-opacity=".5" stroke="url(#celebGold)" stroke-width=".9" opacity=".7">
+      <path d="M60 430C48 418 48 402 60 392C70 404 70 420 60 430ZM94 438C84 426 86 410 98 402C106 414 104 430 94 438ZM150 438C140 426 142 410 154 402C162 414 160 430 150 438ZM184 430C172 418 172 402 184 392C194 404 194 420 184 430Z"/>
+    </g>
+    <use href="#celebDiya" transform="translate(64 426) scale(.44)"/>
+    <use href="#celebDiya" transform="translate(122 416) scale(.52)"/>
+    <use href="#celebDiya" transform="translate(184 428) scale(.44)"/>
+    <g stroke="url(#celebGold)" stroke-width=".85" stroke-linecap="round" opacity=".56">
+      <path d="M26 452C64 466 176 466 220 450M38 462C80 474 162 474 204 462"/>
+    </g>
+  </g>
+
+  <!-- Curling festive vines at the far right -->
+  <g stroke="url(#celebGold)" stroke-width="1.1" stroke-linecap="round" opacity=".58">
+    <path d="M1372 160C1352 204 1380 250 1372 300C1368 332 1382 360 1398 382"/>
+    <path d="M1376 220C1388 214 1392 202 1386 192M1372 292C1358 286 1350 274 1352 262M1382 352C1392 344 1396 332 1392 322"/>
+  </g>
+  <g fill="url(#celebClay)" fill-opacity=".5" stroke="url(#celebGold)" stroke-width=".95">
+    <path d="M1380 232C1368 228 1362 216 1366 204C1380 208 1386 220 1380 232ZM1378 310C1364 306 1358 294 1362 282C1376 286 1382 298 1378 310Z"/>
+  </g>
+</svg>

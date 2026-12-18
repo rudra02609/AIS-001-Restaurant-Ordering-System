@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 140" focusable="false">
+  <defs>
+    <linearGradient id="silkFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4E1B9"/>
+      <stop offset=".45" stop-color="#E5C77D"/>
+      <stop offset="1" stop-color="#D4AF37"/>
+    </linearGradient>
+    <linearGradient id="silkGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E5C77D" stop-opacity=".12"/>
+      <stop offset=".34" stop-color="#D4AF37" stop-opacity=".8"/>
+      <stop offset=".68" stop-color="#E5C77D" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#B89145" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="silkGoldFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D4AF37" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#D4AF37" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#B89145" stop-opacity=".74"/>
+    </linearGradient>
+    <radialGradient id="silkGlow" cx=".86" cy=".08" r=".82">
+      <stop offset="0" stop-color="#F7E3B6" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#FFF6E5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="380" height="140" fill="url(#silkGlow)"/>
+  <path d="M380 6C334 10 300 22 272 38C236 58 208 84 164 96C122 108 72 104 20 88C60 110 112 118 160 110C212 101 242 70 280 48C310 31 344 21 380 16Z" fill="url(#silkFill)" opacity=".4"/>
+  <path d="M380 24C340 32 312 50 290 72C258 102 222 118 174 122C226 122 270 108 302 78C326 56 350 44 380 36Z" fill="url(#silkFill)" opacity=".28"/>
+  <path d="M380 4C330 12 294 26 264 44C226 66 198 92 152 102C108 112 62 106 10 90" fill="none" stroke="url(#silkGold)" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M380 14C338 20 304 34 276 52C240 74 212 100 166 110C130 118 94 116 58 108" fill="none" stroke="url(#silkGoldFade)" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M380 34C346 42 320 58 300 78C272 104 240 120 198 126C230 128 264 118 292 96C318 76 344 60 380 50Z" fill="url(#silkFill)" opacity=".2"/>
+  <g fill="none" stroke="url(#silkGoldFade)" stroke-linecap="round">
+    <path d="M380 44C350 52 326 68 308 88C286 110 262 124 230 132" stroke-width=".9"/>
+    <path d="M332 8C300 18 276 32 254 50C230 68 210 86 184 96" stroke-width=".65" stroke-dasharray="2 6"/>
+    <path d="M292 94C270 112 242 122 208 126" stroke-width=".7" stroke-dasharray="1 5"/>
+    <path d="M348 62C328 72 312 86 298 102" stroke-width=".6"/>
+  </g>
+  <g fill="none" stroke="#C59A45" stroke-linecap="round" opacity=".55">
+    <path d="M354 20C330 30 308 48 292 68C282 80 270 90 254 98" stroke-width=".7"/>
+    <path d="M338 38C318 50 302 66 288 84C282 92 274 98 264 104" stroke-width=".55"/>
+    <path d="M358 66C342 74 328 86 318 98" stroke-width=".6"/>
+    <path d="M326 104C314 112 300 118 286 120" stroke-width=".55"/>
+  </g>
+  <g fill="#D4AF37">
+    <path d="M322 24L324 30L330 32L324 34L322 40L320 34L314 32L320 30Z" opacity=".52"/>
+    <path d="M246 108L247.4 112L251.4 113.4L247.4 114.8L246 118.8L244.6 114.8L240.6 113.4L244.6 112Z" opacity=".4"/>
+    <circle cx="282" cy="44" r="1.4" opacity=".5"/>
+    <circle cx="212" cy="112" r="1.2" opacity=".42"/>
+    <circle cx="342" cy="92" r="1.1" opacity=".38"/>
+    <circle cx="170" cy="104" r="1" opacity=".32"/>
+  </g>
+</svg>
