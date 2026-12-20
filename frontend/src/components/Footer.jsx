@@ -30,18 +30,6 @@ export function SiteFooter() {
     <footer className="site-footer" id="visit">
       <div className="site-footer__backdrop" aria-hidden="true" />
       <img className="site-footer__wave" src="/sections/footer-wave.svg" alt="" aria-hidden="true" />
-      <img
-        className="site-footer__leaves site-footer__leaves--left"
-        src="/sections/footer-leaves.svg"
-        alt=""
-        aria-hidden="true"
-      />
-      <img
-        className="site-footer__leaves site-footer__leaves--right"
-        src="/sections/footer-leaves.svg"
-        alt=""
-        aria-hidden="true"
-      />
 
       <div className="site-footer__inner">
         <div className="site-footer__main">

@@ -26,7 +26,10 @@
 }
 
 .admin-logo img {
+  width: auto;
   height: 34px;
+  max-width: none;
+  object-fit: contain;
 }
 
 .admin-sidebar__close {
@@ -1140,6 +1143,10 @@
   display: grid;
   gap: 12px;
   text-align: center;
+}
+
+.admin-login-card .logo {
+  justify-self: center;
 }
 
 .admin-login-card h1 {

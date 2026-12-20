@@ -1,400 +1,752 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" focusable="false">
   <defs>
-    <linearGradient id="faGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#D9B465"/>
-      <stop offset=".35" stop-color="#B8892F"/>
-      <stop offset=".68" stop-color="#8C6627"/>
-      <stop offset="1" stop-color="#B4883A"/>
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAEBCF"/>
+      <stop offset=".55" stop-color="#F1D9A9"/>
+      <stop offset="1" stop-color="#E4C489"/>
     </linearGradient>
-    <linearGradient id="faLine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#96621F"/>
-      <stop offset=".55" stop-color="#6F4713"/>
-      <stop offset="1" stop-color="#8C5A1B"/>
+    <linearGradient id="gWallWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2BC"/>
+      <stop offset=".6" stop-color="#EBCF9D"/>
+      <stop offset="1" stop-color="#DDB97C"/>
     </linearGradient>
-    <linearGradient id="faFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FBECD0" stop-opacity=".96"/>
-      <stop offset=".65" stop-color="#F3DDAF" stop-opacity=".92"/>
-      <stop offset="1" stop-color="#E3C487" stop-opacity=".9"/>
+    <linearGradient id="gStoneG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EBD2A4"/>
+      <stop offset="1" stop-color="#D2AC6C"/>
     </linearGradient>
-    <linearGradient id="faShade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#C08C34" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#9E7027" stop-opacity=".18"/>
+    <linearGradient id="gTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E7C485"/>
+      <stop offset="1" stop-color="#BE9350"/>
     </linearGradient>
-    <linearGradient id="faBase" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#E6CB92" stop-opacity=".88"/>
-      <stop offset="1" stop-color="#FBECD0" stop-opacity="0"/>
+    <linearGradient id="gTrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2D69C"/>
+      <stop offset=".5" stop-color="#D9B268"/>
+      <stop offset="1" stop-color="#B98E46"/>
     </linearGradient>
-    <radialGradient id="faGlow" cx=".5" cy="1" r=".9">
-      <stop offset="0" stop-color="#FFF6E2" stop-opacity=".75"/>
-      <stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/>
+    <linearGradient id="gDome" x1="0" y1="0" x2="1" y2=".25">
+      <stop offset="0" stop-color="#F4DCA8"/>
+      <stop offset=".35" stop-color="#DDB76E"/>
+      <stop offset=".7" stop-color="#B98C40"/>
+      <stop offset="1" stop-color="#966B28"/>
+    </linearGradient>
+    <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E7C88F" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#E2BF80" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#D3A95F" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="gShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B8873C" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8E6323" stop-opacity=".38"/>
+    </linearGradient>
+    <radialGradient id="gSun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF7E4" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#F4DDA9" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#F4DDA9" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="faJali" width="5" height="5" patternUnits="userSpaceOnUse">
-      <path d="M0 2.5L2.5 0L5 2.5L2.5 5Z" fill="none" stroke="#9B7636" stroke-width=".55" stroke-opacity=".7"/>
+    <pattern id="pJaliDark" width="4.2" height="4.2" patternUnits="userSpaceOnUse">
+      <rect width="4.2" height="4.2" fill="#714B1C" fill-opacity=".84"/>
+      <path d="M0 2.1L2.1 0L4.2 2.1L2.1 4.2Z" fill="none" stroke="#EBCF96" stroke-width=".5"/>
+      <circle cx="2.1" cy="2.1" r=".55" fill="#EBCF96" fill-opacity=".85"/>
     </pattern>
+    <pattern id="pJaliLight" width="4.4" height="4.4" patternUnits="userSpaceOnUse">
+      <rect width="4.4" height="4.4" fill="#F4E1BB" fill-opacity=".9"/>
+      <path d="M0 2.2L2.2 0L4.4 2.2L2.2 4.4Z" fill="none" stroke="#A2783A" stroke-width=".5" stroke-opacity=".8"/>
+    </pattern>
+    <pattern id="pBrick" width="7" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H7M0 4H7M2 0V2M5 2V4" fill="none" stroke="#855B22" stroke-width=".45" stroke-opacity=".45"/>
+    </pattern>
+    <pattern id="pHatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="3" stroke="#8A6227" stroke-width=".5" stroke-opacity=".45"/>
+    </pattern>
+    <pattern id="pStone" width="10" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H10M0 5H10M3 0V2.5M8 2.5V5" fill="none" stroke="#8F682D" stroke-width=".45" stroke-opacity=".42"/>
+    </pattern>
+    <pattern id="pFrieze" width="8" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 2.5L2 1L4 2.5L6 1L8 2.5M2 2.5L4 4L6 2.5" fill="none" stroke="#6E4716" stroke-width=".55" stroke-opacity=".8"/>
+    </pattern>
+    <g id="rosette">
+      <circle r="2.6" fill="#F6E3BC" stroke="#6E4716" stroke-width=".7"/>
+      <path d="M0-2.1V2.1M-2.1 0H2.1M-1.5-1.5L1.5 1.5M1.5-1.5L-1.5 1.5" stroke="#8A6025" stroke-width=".45"/>
+      <circle r=".8" fill="#B98C40"/>
+    </g>
+    <path id="leaf" d="M0 0C1.7-1.9 4.4-1.9 6 0C4.4 1.9 1.7 1.9 0 0Z"/>
   </defs>
 
-  <ellipse cx="260" cy="180" rx="248" ry="22" fill="url(#faGlow)"/>
-
-  <!-- ================= SKY: birds, sun disc, stars ================= -->
-  <g fill="none" stroke="#A27B38" stroke-width=".9" stroke-linecap="round" stroke-opacity=".75">
-    <path d="M34 62c3-3 6-3 9 0M43 62c3-3 6-3 9 0"/>
-    <path d="M118 44c2.4-2.4 4.8-2.4 7.2 0M125.2 44c2.4-2.4 4.8-2.4 7.2 0"/>
-    <path d="M206 30c2.6-2.6 5.2-2.6 7.8 0M213.8 30c2.6-2.6 5.2-2.6 7.8 0"/>
-    <path d="M264 58c2.2-2.2 4.4-2.2 6.6 0M270.6 58c2.2-2.2 4.4-2.2 6.6 0"/>
-    <path d="M352 38c2.6-2.6 5.2-2.6 7.8 0M359.8 38c2.6-2.6 5.2-2.6 7.8 0"/>
-    <path d="M440 56c2.4-2.4 4.8-2.4 7.2 0M447.2 56c2.4-2.4 4.8-2.4 7.2 0"/>
-    <path d="M478 86c2-2 4-2 6 0M484 86c2-2 4-2 6 0"/>
-    <path d="M70 92c2-2 4-2 6 0M76 92c2-2 4-2 6 0"/>
-  </g>
-  <g fill="#C79A45" fill-opacity=".5">
-    <circle cx="150" cy="24" r="1"/>
-    <circle cx="242" cy="42" r="1"/>
-    <circle cx="318" cy="22" r="1"/>
-    <circle cx="426" cy="28" r="1"/>
-    <circle cx="498" cy="44" r="1"/>
-    <circle cx="16" cy="100" r=".9"/>
-  </g>
-  <g fill="none" stroke="#B78C3F" stroke-width=".8" stroke-opacity=".55">
-    <circle cx="454" cy="28" r="6"/>
-    <path d="M454 16v4M454 36v4M442 28h4M462 28h4M445.5 19.5l2.8 2.8M459.7 33.7l2.8 2.8M462.5 19.5l-2.8 2.8M448.3 33.7l-2.8 2.8"/>
+  <!-- ================= SKY: hazy sun, rays, birds, faint far skyline ================= -->
+  <g>
+    <ellipse cx="462" cy="44" rx="47" ry="42" fill="url(#gSun)"/>
+    <g fill="none" stroke="#B48A43" stroke-width=".7" stroke-linecap="round" stroke-opacity=".5">
+      <path d="M476 40h4M474.1 47l3.4 2M469 52.1l1.4 3.5M462 54v4M455 52.1l-1.4 3.5M449.9 47l-3.4 2M448 40h-4M449.9 33l-3.4-2M455 27.9l-1.4-3.5M462 26v-4M469 27.9l1.4-3.5M474.1 33l3.4-2"/>
+    </g>
+    <circle cx="462" cy="40" r="10" fill="#F8E6BC" fill-opacity=".82" stroke="#B48A43" stroke-width=".8"/>
+    <circle cx="462" cy="40" r="6.6" fill="none" stroke="#B48A43" stroke-width=".5" stroke-opacity=".6"/>
+    <g fill="none" stroke="#A27B38" stroke-width=".8" stroke-linecap="round" stroke-opacity=".65">
+      <path d="M58 60c2.6-2.6 5.2-2.6 7.8 0M65.8 60c2.6-2.6 5.2-2.6 7.8 0"/>
+      <path d="M150 46c2.4-2.4 4.8-2.4 7.2 0M157.2 46c2.4-2.4 4.8-2.4 7.2 0"/>
+      <path d="M300 36c2.4-2.4 4.8-2.4 7.2 0M307.2 36c2.4-2.4 4.8-2.4 7.2 0"/>
+      <path d="M388 54c2.6-2.6 5.2-2.6 7.8 0M395.8 54c2.6-2.6 5.2-2.6 7.8 0"/>
+    </g>
+    <!-- faint distant pol skyline -->
+    <path d="M0 160V146h10v-8h5v8h9c0-6 5-11 11-11s11 5 11 11h14V142h6v4h12v-14h6v14h16v-9h8v9h12v-5h5v5h20c0-5 4-9 9-9s9 4 9 9h16v-12h6v12h14c0-6 5-10 10-10s10 4 10 10h14v-7h5v7h12v-10h5v10h15c0-5 4-9 9-9s9 4 9 9h17v-14h6v14h12v-8h6v8h17c0-6 5-11 11-11s11 5 11 11h16v-5h5v5h14v-9h5v9h20v-12h6v12h18c0-6 5-10 10-10s10 4 10 10h18v14Z" fill="#EFD9AE" fill-opacity=".5" stroke="#B78D4A" stroke-width=".45" stroke-opacity=".5"/>
+    <path d="M35 135v-4M199 135v-4M279 136v-4M357 135v-4M462 136v-4" stroke="#B78D4A" stroke-width=".5" stroke-opacity=".45"/>
   </g>
 
-  <!-- ================= GROUND BASELINE ================= -->
-  <path d="M0 182C40 179 84 184 126 181C168 178 214 184 258 181C304 178 350 184 394 181C438 178 482 184 520 180V200H0Z" fill="url(#faBase)"/>
-  <path d="M0 182C40 179 84 184 126 181C168 178 214 184 258 181C304 178 350 184 394 181C438 178 482 184 520 180" fill="none" stroke="url(#faGold)" stroke-width="1.3"/>
-  <g fill="none" stroke="#9B7636" stroke-width=".8" stroke-opacity=".65">
-    <path d="M4 190c14-4 32-4 48 0M34 194c12-3 26-3 38 0M64 189c10-3 22-3 32 0M118 191c12-4 28-4 42 0M170 188c14-4 30-4 44 0M226 192c12-3 26-3 38 0M278 189c12-4 26-4 38 0M324 193c12-3 28-3 42 0M382 189c12-4 26-4 38 0M428 192c12-3 26-3 38 0M472 189c12-4 26-4 36 0"/>
+  <!-- ================= GROUND ================= -->
+  <g>
+    <rect x="0" y="176" width="520" height="24" fill="url(#gGround)"/>
+    <path d="M0 193C70 190 140 195 220 192.4C300 189.8 380 195 460 192.2C488 191.2 506 192 520 191.6" fill="none" stroke="#B48A43" stroke-width=".55" stroke-opacity=".4"/>
   </g>
 
-  <!-- ================= 1. POL HAVELI (far left) ================= -->
-  <g stroke="url(#faLine)" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M24 180V138H64V180" fill="url(#faFill)"/>
-    <path d="M20 138H68" stroke-width="1.6"/>
-    <path d="M24 146H64M24 130H64" stroke-opacity=".7"/>
-    <!-- upper floor -->
-    <path d="M30 130V108H58V130" fill="url(#faFill)"/>
-    <path d="M26 108H62" stroke-width="1.5"/>
-    <!-- roof chhatri -->
-    <path d="M36 108V103M52 108V103M34 103H54" />
-    <path d="M36 103C36 96 52 96 52 103Z" fill="url(#faFill)"/>
-    <path d="M44 96V92" stroke-width="1.2"/>
-    <circle cx="44" cy="91" r="1.4" fill="#B4873A" stroke="none"/>
-    <!-- crenellation -->
-    <path d="M24 138v-3.4h3.4v3.4M30.4 138v-3.4h3.4v3.4M36.8 138v-3.4h3.4v3.4M43.2 138v-3.4h3.4v3.4M49.6 138v-3.4h3.4v3.4M56 138v-3.4h3.4v3.4M62.4 138v-3.4h3.4v3.4" stroke-width=".9"/>
-    <!-- jharokha balcony -->
-    <path d="M32 148C32 141 38 139 44 139C50 139 56 141 56 148Z" fill="url(#faShade)"/>
-    <path d="M32 148H56" stroke-width="1.3"/>
-    <path d="M36 148v5M44 148v5M52 148v5" stroke-width=".8"/>
-    <!-- windows -->
-    <path d="M28 162C28 157 30.5 154 33 154C35.5 154 38 157 38 162ZM50 162C50 157 52.5 154 55 154C57.5 154 60 157 60 162Z" fill="url(#faJali)"/>
-    <path d="M42 172C42 165 44 161 46 159C48 161 50 165 50 172Z"/>
-    <!-- side hatch -->
-    <path d="M60 150h4M60 154h4M60 158h4M60 166h4M60 170h4M60 174h4" stroke-width=".7" stroke-opacity=".6"/>
-  </g>
-  <!-- left tree -->
-  <g stroke="url(#faLine)" stroke-width="1.1" fill="none" stroke-linecap="round">
-    <path d="M12 182V150M12 164C8 158 5 156 2 154M12 158C16 152 20 150 23 148" stroke-width="1.4"/>
-    <path d="M2 150C-2 142 4 134 12 136C16 129 27 132 26 141C32 146 27 155 20 153C16 159 6 157 4 151" fill="url(#faFill)"/>
-    <path d="M7 146c3-3 7-3 10 0M11 140c3-2 6-2 9 0" stroke-width=".7" stroke-opacity=".65"/>
+  <!-- ================= 1. POL HAVELI CLUSTER ================= -->
+  <g stroke="#6E4716" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- rear pol house -->
+    <path d="M18 182V148H40V182Z" fill="url(#gWallWarm)"/>
+    <path d="M16 148L29 134L42 148Z" fill="url(#gTile)"/>
+    <path d="M20 143.5L29 137.5L38 143.5M23 140.6L29 136.6L35 140.6" stroke="#855A20" stroke-width=".55" opacity=".7"/>
+    <path d="M24 163V154.5C24 152.8 25.2 151.6 27 151C28.8 151.6 30 152.8 30 154.5V163Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+    <path d="M35 154h4v12h-4z" fill="url(#pJaliLight)" stroke-width=".6"/>
+    <path d="M18 165h22M18 176h22" stroke-width=".55" opacity=".6"/>
+    <!-- main haveli ground floor -->
+    <path d="M40 182V160H78V182Z" fill="url(#gWall)"/>
+    <rect x="40" y="160" width="38" height="22" fill="url(#pBrick)" stroke="none" opacity=".4"/>
+    <path d="M40 160V182M78 160V182M40 176.4H78" stroke-width="1.25"/>
+    <path d="M43.2 182V171.3C43.2 167.6 45 165.1 47.2 163.5C49.4 165.1 51.2 167.6 51.2 171.3V182" stroke-width=".7"/>
+    <path d="M44.5 182V172C44.5 168.9 46 166.7 47.2 165.5C48.4 166.7 49.9 168.9 49.9 172V182Z" fill="url(#pJaliDark)" stroke-width=".75"/>
+    <path d="M53.4 182V172.2C53.4 167.6 56.2 164.4 59 162.4C61.8 164.4 64.6 167.6 64.6 172.2V182" stroke-width=".6" opacity=".8"/>
+    <path d="M55 182V172.5C55 168.5 57.5 165.5 59 164C60.5 165.5 63 168.5 63 172.5V182Z" fill="url(#pJaliDark)" stroke-width="1.05"/>
+    <path d="M59 166V182" stroke-width=".55" opacity=".7"/>
+    <path d="M66.8 182V171.3C66.8 167.6 68.6 165.1 70.8 163.5C73 165.1 74.8 167.6 74.8 171.3V182" stroke-width=".7"/>
+    <path d="M68.1 182V172C68.1 168.9 69.6 166.7 70.8 165.5C72 166.7 73.5 168.9 73.5 172V182Z" fill="url(#pJaliDark)" stroke-width=".75"/>
+    <path d="M40 179H78" stroke-width=".6" opacity=".55"/>
+    <!-- first floor -->
+    <path d="M42 160V136H76V160Z" fill="url(#gWallWarm)"/>
+    <path d="M42 136V160M76 136V160M42 159.4H76" stroke-width="1.2"/>
+    <path d="M44 160v-4M48 160v-4M56 160v-4M64 160v-4M72 160v-4" stroke-width=".9"/>
+    <path d="M43.5 156.6C44.4 157.8 45.6 158.4 47 158.4M55.5 156.6C56.4 157.8 57.6 158.4 59 158.4M63.5 156.6C64.4 157.8 65.6 158.4 67 158.4M71.5 156.6C72.4 157.8 73.6 158.4 75 158.4" stroke-width=".6"/>
+    <path d="M44 153V143.8C44 141.6 45.3 140 46.5 139C47.7 140 49 141.6 49 143.8V153Z" fill="url(#pJaliDark)" stroke-width=".75"/>
+    <path d="M69 153V143.8C69 141.6 70.3 140 71.5 139C72.7 140 74 141.6 74 143.8V153Z" fill="url(#pJaliDark)" stroke-width=".75"/>
+    <!-- projecting jharokha with bangla roof -->
+    <path d="M48.5 142C48.5 134.5 59 133 59 133C59 133 69.5 134.5 69.5 142Z" fill="url(#gDome)" stroke-width="1.25"/>
+    <path d="M50.8 141.4C51.2 137 55 134.6 59 134.2C63 134.6 66.8 137 67.2 141.4" stroke="#7A511A" stroke-width=".55" opacity=".75"/>
+    <path d="M52.4 141.8C52.6 137.8 55.6 135.4 59 135C62.4 135.4 65.4 137.8 65.6 141.8" stroke="#7A511A" stroke-width=".45" opacity=".55"/>
+    <path d="M49 142H69V151.5H49Z" fill="url(#gWall)" stroke-width="1.1"/>
+    <path d="M51 151.5V144.4C51 143 52 142 53 141.6C54 142 55 143 55 144.4V151.5ZM56.4 151.5V143.6C56.4 142 57.6 141 59 140.4C60.4 141 61.6 142 61.6 143.6V151.5ZM63 151.5V144.4C63 143 64 142 65 141.6C66 142 67 143 67 144.4V151.5Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+    <path d="M47 151.5H71M47 153.4H71" stroke-width="1.1"/>
+    <path d="M47.6 153.4v3.4M51 153.4v3.4M54.4 153.4v3.4M59 153.4v3.4M63.6 153.4v3.4M67 153.4v3.4M70.4 153.4v3.4" stroke-width=".8"/>
+    <path d="M46.4 156.8H71.6" stroke-width=".7"/>
+    <!-- cornice & parapet -->
+    <path d="M38.5 136H79.5V133H38.5Z" fill="url(#gTrim)" stroke-width="1.15"/>
+    <path d="M40 136h2M44 136h2M48 136h2M52 136h2M56 136h2M60 136h2M64 136h2M68 136h2M72 136h2M76 136h2" stroke-width=".55" opacity=".7"/>
+    <path d="M41 133v-4h4v4ZM47.5 133v-4h4v4ZM54 133v-4h4v4ZM60.5 133v-4h4v4ZM67 133v-4h4v4ZM73.5 133v-4h4v4Z" fill="url(#gWall)" stroke-width=".95"/>
+    <!-- side wing -->
+    <path d="M78 182V160H89V182Z" fill="url(#gWallWarm)"/>
+    <path d="M78 160h11M78 160v22" stroke-width="1.1"/>
+    <path d="M81 182V171C81 169 82.3 167.6 83.5 166.8C84.7 167.6 86 169 86 171V182Z" fill="url(#pJaliDark)" stroke-width=".75"/>
+    <path d="M79 160v-8H88V160Z" fill="url(#gWall)"/>
+    <path d="M77.5 152H89.5V149.4H77.5Z" fill="url(#gTrim)" stroke-width=".95"/>
+    <path d="M82 152V158.5M85 152V158.5" stroke-width=".6" opacity=".8"/>
+    <path d="M78.4 149.4v-3h3v3ZM85.6 149.4v-3h3v3Z" fill="url(#gWall)" stroke-width=".8"/>
+    <!-- attic -->
+    <path d="M48 133V115H70V133Z" fill="url(#gWall)"/>
+    <path d="M48 115V133M70 115V133M48 131.2H70" stroke-width="1.15"/>
+    <path d="M50 126V119.6C50 118.2 51.1 117.2 52.2 116.6C53.3 117.2 54.4 118.2 54.4 119.6V126ZM63.6 126V119.6C63.6 118.2 64.7 117.2 65.8 116.6C66.9 117.2 68 118.2 68 119.6V126Z" fill="url(#pJaliDark)" stroke-width=".75"/>
+    <path d="M57 128.5h4" stroke-width=".7"/>
+    <path d="M45.5 115H72.5V112.6H45.5Z" fill="url(#gTrim)" stroke-width="1.1"/>
+    <!-- attic chhatri -->
+    <path d="M49 112.6V104.5M67 112.6V104.5" stroke-width="1.2"/>
+    <path d="M52 112.6V105M64 112.6V105" stroke="#8A6025" stroke-width="1.1"/>
+    <path d="M46 104.5H70V101.8H46Z" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M49.5 101.8C49.5 95 53.5 91.6 58 88C62.5 91.6 66.5 95 66.5 101.8Z" fill="url(#gDome)" stroke-width="1.25"/>
+    <path d="M52.4 101.4C52.6 96.4 55.4 93.2 58 91.2C60.6 93.2 63.4 96.4 63.6 101.4" stroke="#7A511A" stroke-width=".55" opacity=".7"/>
+    <path d="M58 88V82.4" stroke-width="1.1"/>
+    <circle cx="58" cy="83.8" r="1.5" fill="#D9B268" stroke-width="1.1"/>
+    <path d="M58 82.4l1.2-2.4" stroke-width=".8"/>
+    <!-- carved medallions -->
+    <use href="#rosette" transform="translate(45.6 139.4) scale(.55)"/>
+    <use href="#rosette" transform="translate(72.4 139.4) scale(.55)"/>
+    <!-- shade side -->
+    <path d="M69 142H76V160H69Z" fill="url(#gShade)" stroke="none" opacity=".5"/>
+    <path d="M69 160H78V182H69Z" fill="url(#gShade)" stroke="none" opacity=".55"/>
   </g>
 
-  <!-- ================= 2. BHADRA FORT CLOCK TOWER ================= -->
-  <g stroke="url(#faLine)" stroke-width="1.25" fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <!-- fort wall -->
-    <path d="M64 180V152H112V180" fill="url(#faFill)"/>
-    <path d="M64 152h3v-3h3.4v3H73v-3h3.4v3H80v-3h3.4v3H87v-3h3.4v3H94v-3h3.4v3H101v-3h3.4v3H108v-3h4" stroke-width=".95"/>
-    <path d="M68 158v14M72 158v14M104 158v14M108 158v14" stroke-width=".75" stroke-opacity=".65"/>
-    <path d="M80 180V165C80 160 83 157 88 157C93 157 96 160 96 165V180" fill="url(#faJali)"/>
-    <!-- tower body -->
-    <path d="M76 180V74H100V180" fill="url(#faFill)"/>
-    <!-- plinth bands -->
-    <path d="M73 180H103M74 138H102M74 122H102M74 84H102" stroke-width="1.5"/>
-    <path d="M74 142H102M74 126H102" stroke-width=".7" stroke-opacity=".6"/>
+  <!-- ================= 2. BHADRA FORT + CLOCK TOWER ================= -->
+  <g stroke="#6E4716" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- ramparts -->
+    <path d="M89 182V146H102V182Z" fill="url(#gStoneG)"/>
+    <rect x="89" y="146" width="13" height="36" fill="url(#pStone)" stroke="none"/>
+    <path d="M89 182V146M102 146V182" stroke-width="1.2"/>
+    <path d="M89 146v-3.6h3.2v3.6M94 146v-3.6h3.2v3.6M99 146v-3.6h3.2v3.6" fill="url(#gStoneG)" stroke-width=".85"/>
+    <path d="M129 182V148H143V182Z" fill="url(#gStoneG)"/>
+    <rect x="129" y="148" width="14" height="34" fill="url(#pStone)" stroke="none"/>
+    <path d="M129 182V148M143 148V182" stroke-width="1.2"/>
+    <path d="M129 148v-3.6h3.2v3.6M134 148v-3.6h3.2v3.6M139 148v-3.6h3.6v3.6" fill="url(#gStoneG)" stroke-width="1.07"/>
+    <path d="M94.5 174V164C94.5 161.4 95.8 159.6 97 158.4C98.2 159.6 99.5 161.4 99.5 164V174Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+    <path d="M136 176V165C136 162.4 137 160.8 138 159.8C139 160.8 140 162.4 140 165V176Z" fill="url(#pJaliDark)" stroke-width=".65"/>
+    <path d="M89 153.2H102M129 155.2H143M89 177.4H102M129 177.4H143" stroke-width=".6" opacity=".65"/>
+    <!-- small chhatri on right rampart -->
+    <path d="M132.5 148V141.5M140.5 148V141.5" stroke-width="1"/>
+    <path d="M135 148V142.5M138 148V142.5" stroke="#8A6025" stroke-width="1.1"/>
+    <path d="M131 141.5H142V139H131Z" fill="url(#gTrim)" stroke-width=".95"/>
+    <path d="M133 139C133 134.6 135 132.4 136.5 130.2C138 132.4 140 134.6 140 139Z" fill="url(#gDome)" stroke-width="1.07"/>
+    <path d="M136.5 130.2V126.4" stroke-width=".85"/>
+    <circle cx="136.5" cy="127.7" r="1.1" fill="#D9B268" stroke-width="1.04"/>
+
+    <!-- clock tower: plinth & steps -->
+    <path d="M104 182H126V178.5H104Z" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M101 185.5H129M99 188.5H131" stroke-width="1.35"/>
+    <path d="M103 184H127M102 187H128" stroke-width=".6" opacity=".7"/>
+    <!-- lower shaft -->
+    <path d="M106 178.5V142H124V178.5Z" fill="url(#gWall)"/>
+    <rect x="106" y="142" width="18" height="36.5" fill="url(#pBrick)" stroke="none" opacity=".4"/>
+    <path d="M106 142V178.5M124 142V178.5" stroke-width="1.25"/>
+    <path d="M108 142V178.5M122 142V178.5" stroke-width=".55" opacity=".6"/>
+    <path d="M110 178.5V165.5C110 161.2 112.6 158.2 115 156.2C117.4 158.2 120 161.2 120 165.5V178.5Z" fill="url(#pJaliDark)" stroke-width="1.05"/>
+    <path d="M111.8 178.5V165.8C111.8 162.4 113.6 160 115 158.6C116.4 160 118.2 162.4 118.2 165.8V178.5" stroke-width=".55" opacity=".8"/>
+    <path d="M107.2 146.5h1.8v12h-1.8zM121 146.5h1.8v12h-1.8z" fill="url(#pJaliDark)" stroke-width=".45"/>
+    <!-- first balcony -->
+    <path d="M102 142H128V138.6H102Z" fill="url(#gTrim)" stroke-width="1.1"/>
+    <path d="M103.5 138.6v-4.2M106.5 138.6v-4.2M109.5 138.6v-4.2M112.5 138.6v-4.2M115.5 138.6v-4.2M118.5 138.6v-4.2M121.5 138.6v-4.2M124.5 138.6v-4.2M127.5 138.6v-4.2" stroke-width=".65"/>
+    <path d="M102.5 134.4H128" stroke-width=".9"/>
+    <path d="M103.8 142c.6 1.5 1.8 2.4 3.4 2.4M109.4 142c.6 1.5 1.8 2.4 3.4 2.4M115 142c.6 1.5 1.8 2.4 3.4 2.4M120.6 142c.6 1.5 1.8 2.4 3.4 2.4" stroke-width=".55"/>
+    <!-- mid shaft -->
+    <path d="M107.5 138.6V109H122.5V138.6Z" fill="url(#gWallWarm)"/>
+    <path d="M107.5 109V138.6M122.5 109V138.6" stroke-width="1.2"/>
+    <path d="M109.2 109V138.6M120.8 109V138.6" stroke-width=".5" opacity=".55"/>
+    <path d="M111 134.5V123.5C111 120.6 112.8 118.6 115 117.2C117.2 118.6 119 120.6 119 123.5V134.5Z" fill="url(#pJaliDark)" stroke-width=".9"/>
+    <path d="M112.6 134.5V124C112.6 121.6 114 120 115 119.2C116 120 117.4 121.6 117.4 124V134.5" stroke-width=".5" opacity=".8"/>
+    <path d="M108.8 118h1.6v10h-1.6zM119.6 118h1.6v10h-1.6z" fill="url(#pJaliDark)" stroke-width=".45"/>
+    <path d="M107.5 113.4H122.5M107.5 134.6H122.5" stroke-width=".6" opacity=".65"/>
+    <!-- second balcony -->
+    <path d="M103.5 109H126.5V105.6H103.5Z" fill="url(#gTrim)" stroke-width="1.1"/>
+    <path d="M105 105.6v-4M108.2 105.6v-4M111.4 105.6v-4M114.6 105.6v-4M117.8 105.6v-4M121 105.6v-4M124.2 105.6v-4.4" stroke-width=".65"/>
+    <path d="M104 101.6H125.8" stroke-width=".9"/>
+    <path d="M105 109c.6 1.4 1.8 2.3 3.2 2.3M110.8 109c.6 1.4 1.8 2.3 3.2 2.3M116.6 109c.6 1.4 1.8 2.3 3.2 2.3M122.4 109c.6 1.4 1.8 2.3 3.2 2.3" stroke-width=".55"/>
     <!-- clock stage -->
-    <path d="M74 84V74H102V84" fill="url(#faShade)"/>
-    <circle cx="88" cy="96" r="8.6" stroke-width="1.3" fill="#FBF1DD"/>
-    <circle cx="88" cy="96" r="6.4" stroke-width=".65"/>
-    <path d="M88 96V90.5M88 96l4 2.2" stroke-width="1.15"/>
-    <path d="M88 87.5v1.3M88 103.2v1.3M79.5 96h1.3M95.2 96h1.3" stroke-width=".7"/>
-    <!-- balcony -->
-    <path d="M70 120H106" stroke-width="1.6"/>
-    <path d="M72 120v-5M78 120v-5M84 120v-5M90 120v-5M96 120v-5M102 120v-5M69 115H105" stroke-width=".85"/>
-    <path d="M76 146C76 139 80 136 88 134C96 136 100 139 100 146" stroke-width=".8"/>
-    <path d="M82 164C82 158 84.5 154 88 152C91.5 154 94 158 94 164V176H82Z" fill="url(#faJali)"/>
-    <!-- shaft hatch -->
-    <path d="M78 130h4M78 134h4M78 150h4M78 154h4M78 158h4M94 130h4M94 134h4M94 150h4M94 154h4M94 158h4" stroke-width=".6" stroke-opacity=".55"/>
-    <!-- roof / chhatri -->
-    <path d="M76 74C76 66 80 60 88 56C96 60 100 66 100 74" fill="url(#faFill)" stroke-width="1.4"/>
-    <path d="M80 73C80 68 83 64 88 61C93 64 96 68 96 73" stroke-width=".7" stroke-opacity=".7"/>
-    <path d="M88 56V47" stroke-width="1.3"/>
-    <circle cx="88" cy="45.5" r="1.7" fill="#B4873A"/>
-    <path d="M84 50h8" stroke-width="1"/>
+    <path d="M106 105.6V86H124V105.6Z" fill="url(#gWall)"/>
+    <rect x="106" y="86" width="18" height="19.6" fill="url(#pHatch)" stroke="none" opacity=".25"/>
+    <path d="M106 86V105.6M124 86V105.6M106 86H124" stroke-width="1.25"/>
+    <circle cx="115" cy="97" r="9" fill="#FCF3DF" stroke-width="1.6"/>
+    <circle cx="115" cy="97" r="6.8" fill="none" stroke="#7A511A" stroke-width=".65"/>
+    <path d="M115 88.4v2.1M115 103.4v2.1M106.4 97h2.1M121.4 97h2.1M108.9 90.9l1.5 1.5M119.6 101.6l1.5 1.5M121.1 90.9l-1.5 1.5M110.4 101.6l-1.5 1.5" stroke-width=".9"/>
+    <path d="M115 97.4V91.6M115 97l4.4 2.7" stroke-width="1.25"/>
+    <circle cx="115" cy="97" r="1.1" fill="#6E4716" stroke="none"/>
+    <path d="M107 87.6l3 3M123 87.6l-3 3" stroke-width=".55" opacity=".7"/>
+    <!-- clock cornice -->
+    <path d="M103 86H127V82.8H103Z" fill="url(#gTrim)" stroke-width="1.15"/>
+    <path d="M104.5 86v1.8M108 86v1.8M111.5 86v1.8M115 86v1.8M118.5 86v1.8M122 86v1.8M125.5 86v1.8" stroke-width=".5" opacity=".65"/>
+    <!-- pavilion -->
+    <path d="M108.4 82.8V72.4M112.2 82.8V72.4M117.8 82.8V72.4M121.6 82.8V72.4" stroke-width="1.2"/>
+    <path d="M108.4 78.4C109.8 76 111 74.6 112.2 74.2M112.2 78.4C113.6 76 114.4 74.6 115 74.2C115.6 74.6 116.4 76 117.8 78.4M117.8 78.4C119 76 120.2 74.6 121.6 74.2" stroke-width=".65"/>
+    <path d="M110.8 77h8.4" stroke-width=".5" opacity=".7"/>
+    <path d="M104.8 72.4H125.2V69.6H104.8Z" fill="url(#gTrim)" stroke-width="1.1"/>
+    <!-- dome -->
+    <path d="M107 69.6C107 61.6 111 56 115 51C119 56 123 61.6 123 69.6Z" fill="url(#gDome)" stroke-width="1.35"/>
+    <path d="M110.4 69.2C110.4 63.4 112.8 59.2 115 56.6C117.2 59.2 119.6 63.4 119.6 69.2" stroke="#7A511A" stroke-width=".55" opacity=".7"/>
+    <path d="M115 55.4C114.4 62 114.4 66 115 69.4" stroke="#7A511A" stroke-width=".5" opacity=".55"/>
+    <!-- finial -->
+    <path d="M115 51V44" stroke-width="1.15"/>
+    <circle cx="115" cy="45.6" r="1.8" fill="#D9B268" stroke-width="1.16"/>
+    <circle cx="115" cy="42.3" r="1.05" fill="#D9B268" stroke-width="1.12"/>
+    <path d="M115 41.2V37.6" stroke-width=".85"/>
+    <!-- shade side -->
+    <path d="M120 142H124V178.5H120Z" fill="url(#gShade)" stroke="none" opacity=".6"/>
+    <path d="M119.6 109H122.5V138.6H119.6Z" fill="url(#gShade)" stroke="none" opacity=".55"/>
+    <path d="M120 86H124V105.6H120Z" fill="url(#gShade)" stroke="none" opacity=".5"/>
   </g>
-
-  <!-- ================= 3. TEEN DARWAZA ================= -->
-  <g stroke="url(#faLine)" stroke-width="1.3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<!-- ================= 3. TEEN DARWAZA ================= -->
+  <g stroke="#6E4716" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
     <!-- main wall -->
-    <path d="M116 180V118H226V180" fill="url(#faFill)"/>
-    <!-- plinth -->
-    <path d="M110 186H232M114 182H228" stroke-width="1.5"/>
-    <path d="M116 174H226" stroke-width=".7" stroke-opacity=".55"/>
-    <!-- crenellated parapet -->
-    <path d="M116 118v-5h4.6v5M122.8 118v-5h4.6v5M129.6 118v-5h4.6v5M136.4 118v-5h4.6v5M143.2 118v-5h4.6v5M159.4 118v-5h4.6v5M166.2 118v-5h4.6v5M173 118v-5h4.6v5M179.8 118v-5h4.6v5M186.6 118v-5h4.6v5M193.4 118v-5h4.6v5M200.2 118v-5h4.6v5M207 118v-5h4.6v5M213.8 118v-5h4.6v5M220.6 118v-5h4.6v5" stroke-width="1"/>
-    <path d="M114 118H228" stroke-width="1.7"/>
-    <path d="M118 124H224" stroke-width=".8" stroke-dasharray="2 3" stroke-opacity=".7"/>
-    <!-- central pointed arch -->
-    <path d="M150 182V143C150 130 158 122 171 115C184 122 192 130 192 143V182Z" fill="url(#faJali)"/>
-    <path d="M153 182V144C153 133 160 126 171 119C182 126 189 133 189 144V182" stroke-width="1.5"/>
-    <path d="M157 182V146C157 137 162 131 171 124C180 131 185 137 185 146V182" stroke-width=".7" stroke-opacity=".7"/>
-    <path d="M171 115V124" stroke-width=".9"/>
-    <path d="M171 148C168 152 165 156 165 162V182M171 148C174 152 177 156 177 162V182M171 148V182" stroke-width=".65" stroke-opacity=".7"/>
-    <!-- side arches -->
-    <path d="M124 182V152C124 144 130 138 140 134C150 138 156 144 156 152V182Z" fill="url(#faJali)"/>
-    <path d="M127 182V153C127 146 132 141 140 138C148 141 153 146 153 153V182" stroke-width="1.1"/>
-    <path d="M186 182V152C186 144 192 138 202 134C212 138 218 144 218 152V182Z" fill="url(#faJali)"/>
-    <path d="M189 182V153C189 146 194 141 202 138C210 141 215 146 215 153V182" stroke-width="1.1"/>
-    <!-- arched niches on piers -->
-    <path d="M140 124C140 120 142 117 144 116C146 117 148 120 148 124V132H140ZM194 124C194 120 196 117 198 116C200 117 202 120 202 124V132H194Z" stroke-width=".85" fill="url(#faShade)"/>
-    <path d="M118 132h8v10h-8ZM214 132h8v10h-8Z" stroke-width=".75"/>
-    <!-- small chhatris above -->
-    <path d="M136 113V106M146 113V106M131 106H151" stroke-width="1.3"/>
-    <path d="M133 106C133 98 149 98 149 106Z" fill="url(#faFill)" stroke-width="1.25"/>
-    <path d="M141 99V94" stroke-width="1.2"/>
-    <circle cx="141" cy="92.6" r="1.5" fill="#B4873A"/>
-    <path d="M195 113V106M205 113V106M190 106H210" stroke-width="1.3"/>
-    <path d="M192 106C192 98 208 98 208 106Z" fill="url(#faFill)" stroke-width="1.25"/>
-    <path d="M200 99V94" stroke-width="1.2"/>
-    <circle cx="200" cy="92.6" r="1.5" fill="#B4873A"/>
-    <!-- finial on central parapet -->
-    <path d="M166 113C166 107 176 107 176 113" stroke-width="1.2"/>
-    <path d="M171 108V102" stroke-width="1.1"/>
-    <circle cx="171" cy="100.6" r="1.3" fill="#B4873A"/>
-    <!-- carving accents -->
-    <path d="M122 140l4-4 4 4M122 144l4-4M214 140l4-4 4 4M214 144l4-4" stroke-width=".65" stroke-opacity=".65"/>
+    <path d="M148 182V116H256V182Z" fill="url(#gWall)"/>
+    <rect x="148" y="124.5" width="108" height="57.5" fill="url(#pBrick)" stroke="none" opacity=".26"/>
+    <path d="M148 116V182M256 116V182" stroke-width="1.35"/>
+    <!-- side arch left -->
+    <path d="M156.5 182V159.4C156.5 148 164.4 140 171.5 133.6C178.6 140 186.5 148 186.5 159.4V182" stroke-width=".7" opacity=".7"/>
+    <path d="M159 182V159C159 148.5 166.5 141 171.5 135.5C176.5 141 184 148.5 184 159V182Z" fill="url(#pJaliDark)" stroke-width="1.85"/>
+    <path d="M161.4 182V160.2C161.4 150.8 168 144 171.5 139C175 144 181.6 150.8 181.6 160.2V182" stroke="#F0D9A8" stroke-width=".6" opacity=".75"/>
+    <path d="M161.4 182V160.2C161.4 150.8 168 144 171.5 139C175 144 181.6 150.8 181.6 160.2V182" stroke="#6E4716" stroke-width=".75"/>
+    <path d="M165.4 182V161.4C165.4 155 168.6 151 171.5 147.4C174.4 151 177.6 155 177.6 161.4V182" stroke-width=".6" opacity=".85"/>
+    <path d="M167.8 182V162.6C167.8 158.6 169.6 155.8 171.5 153.2C173.4 155.8 175.2 158.6 175.2 162.6V182" stroke-width=".55" opacity=".8"/>
+    <!-- center arch -->
+    <path d="M202 119.2V113.6" stroke-width="1.1"/>
+    <path d="M187 182V153C187 139 196 130 202 121C208 130 217 139 217 153V182Z" fill="url(#pJaliDark)" stroke-width="1.95"/>
+    <path d="M189.8 182V153.6C189.8 141 197.6 132.4 202 127.4C206.4 132.4 214.2 141 214.2 153.6V182" stroke="#F2DCAC" stroke-width=".65" opacity=".8"/>
+    <path d="M189.8 182V153.6C189.8 141 197.6 132.4 202 127.4C206.4 132.4 214.2 141 214.2 153.6V182" stroke="#6E4716" stroke-width=".8"/>
+    <path d="M192.6 182V154C192.6 143.6 198 136.2 202 131.2C206 136.2 211.4 143.6 211.4 154V182" stroke-width=".65" opacity=".85"/>
+    <!-- carved fan / scallop ribs in the central arch head -->
+    <path d="M202 121.6L189.8 144.6M202 121.6L193.8 138.4M202 121.6L198 133.6M202 121.6L206 133.6M202 121.6L210.2 138.4M202 121.6L214.2 144.6" stroke="#F0D9A8" stroke-width=".5" opacity=".7"/>
+    <!-- central jali mullions & transom -->
+    <path d="M202 132V182M192.6 160.4H211.4M192.6 170.4H211.4" stroke-width=".7"/>
+    <path d="M196.6 160.4V166.2C196.6 162.8 199 160.8 202 160.2C202 160.2 202 160.2 202 160.2M207.4 160.4V166.2" stroke-width=".5" opacity=".8"/>
+    <!-- center cusped arch outline inside -->
+    <path d="M195.8 182V162.4C195.8 157.6 198.4 154.4 202 151.6C205.6 154.4 208.2 157.6 208.2 162.4V182" stroke="#F0D9A8" stroke-width=".55" opacity=".75"/>
+    <!-- side arch right -->
+    <path d="M217.5 182V159.4C217.5 148 225.4 140 232.5 133.6C239.6 140 247.5 148 247.5 159.4V182" stroke-width=".7" opacity=".7"/>
+    <path d="M220 182V159C220 148.5 227.5 141 232.5 135.5C237.5 141 245 148.5 245 159V182Z" fill="url(#pJaliDark)" stroke-width="1.85"/>
+    <path d="M222.4 182V160.2C222.4 150.8 229 144 232.5 139C236 144 242.6 150.8 242.6 160.2V182" stroke="#F0D9A8" stroke-width=".6" opacity=".75"/>
+    <path d="M222.4 182V160.2C222.4 150.8 229 144 232.5 139C236 144 242.6 150.8 242.6 160.2V182" stroke="#6E4716" stroke-width=".75"/>
+    <path d="M226.4 182V161.4C226.4 155 229.6 151 232.5 147.4C235.4 151 238.6 155 238.6 161.4V182" stroke-width=".6" opacity=".85"/>
+    <path d="M228.8 182V162.6C228.8 158.6 230.6 155.8 232.5 153.2C234.4 155.8 236.2 158.6 236.2 162.6V182" stroke-width=".55" opacity=".8"/>
+    <!-- carved niches on outer piers -->
+    <path d="M151 174V153C151 148.8 152.4 145.2 153.75 142.8C155.1 145.2 156.5 148.8 156.5 153V174Z" fill="url(#pJaliLight)" stroke-width=".8"/>
+    <path d="M247.5 174V153C247.5 148.8 248.9 145.2 250.25 142.8C251.6 145.2 253 148.8 253 153V174Z" fill="url(#pJaliLight)" stroke-width=".8"/>
+    <path d="M150 176.6H157.4M246.6 176.6H254" stroke-width=".7"/>
+    <path d="M153.75 178.2l2.2 1.7l-2.2 1.7l-2.2-1.7zM250.25 178.2l2.2 1.7l-2.2 1.7l-2.2-1.7z" stroke-width=".55" opacity=".8"/>
+    <!-- narrow intermediate piers -->
+    <path d="M184.7 124.6V176.4M218.3 124.6V176.4M186.9 130V176.4M219.5 130V176.4" stroke-width=".55" opacity=".75"/>
+    <!-- spandrel rosettes & medallions -->
+    <use href="#rosette" transform="translate(165.8 130.2) scale(.72)"/>
+    <use href="#rosette" transform="translate(238.2 130.2) scale(.72)"/>
+    <use href="#rosette" transform="translate(190.2 127.6) scale(.6)"/>
+    <use href="#rosette" transform="translate(213.8 127.6) scale(.6)"/>
+    <use href="#rosette" transform="translate(153.75 134.6) scale(.62)"/>
+    <use href="#rosette" transform="translate(250.25 134.6) scale(.62)"/>
+    <!-- plinth band -->
+    <path d="M148 176.4H256" stroke-width=".85"/>
+    <path d="M148 179.2H256" stroke-width=".55" opacity=".7"/>
+    <path d="M151 180.2l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4l2-1.4l2 1.4" stroke-width=".42" opacity=".55"/>
+
+    <!-- side chhatris above roof -->
+    <path d="M160 115.4V112.8H176V115.4" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M163 112.8V99.8M173 112.8V99.8" stroke-width="1.1"/>
+    <rect x="163" y="100.4" width="10" height="12" fill="url(#pJaliDark)" opacity=".8" stroke-width=".55"/>
+    <path d="M163 104.6C165.2 102.8 167 102 168 101.6C169 102 170.8 102.8 173 104.6" stroke="#F0D9A8" stroke-width=".55"/>
+    <path d="M159 99.8H177V97.4H159Z" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M162 97.4H174V94.8H162Z" fill="url(#gWall)" stroke-width=".9"/>
+    <path d="M162 97.4C162 91.2 164.6 88 168 84.4C171.4 88 174 91.2 174 97.4Z" fill="url(#gDome)" stroke-width="1.15"/>
+    <path d="M164.8 97C164.8 92.8 166.4 90 168 88C169.6 90 171.2 92.8 171.2 97" stroke="#7A511A" stroke-width=".5" opacity=".7"/>
+    <path d="M168 84.4V77.6" stroke-width="1"/>
+    <circle cx="168" cy="79" r="1.4" fill="#D9B268" stroke-width="1.1"/>
+    <path d="M168 77.6l1-2.2" stroke-width=".7"/>
+
+    <!-- right side chhatri -->
+    <path d="M228 115.4V112.8H244V115.4" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M231 112.8V99.8M241 112.8V99.8" stroke-width="1.1"/>
+    <rect x="231" y="100.4" width="10" height="12" fill="url(#pJaliDark)" opacity=".8" stroke-width=".55"/>
+    <path d="M231 104.6C233.2 102.8 235 102 236 101.6C237 102 238.8 102.8 241 104.6" stroke="#F0D9A8" stroke-width=".55"/>
+    <path d="M227 99.8H245V97.4H227Z" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M230 97.4H242V94.8H230Z" fill="url(#gWall)" stroke-width=".9"/>
+    <path d="M230 97.4C230 91.2 232.6 88 236 84.4C239.4 88 242 91.2 242 97.4Z" fill="url(#gDome)" stroke-width="1.15"/>
+    <path d="M232.8 97C232.8 92.8 234.4 90 236 88C237.6 90 239.2 92.8 239.2 97" stroke="#7A511A" stroke-width=".5" opacity=".7"/>
+    <path d="M236 84.4V77.6" stroke-width="1"/>
+    <circle cx="236" cy="79" r="1.4" fill="#D9B268" stroke-width="1.1"/>
+    <path d="M236 77.6l1-2.2" stroke-width=".7"/>
+
+    <!-- central chhatri above roof -->
+    <path d="M191.5 115.2V112.4H212.5V115.2" fill="url(#gTrim)" stroke-width="1.1"/>
+    <path d="M194.2 112.4V98.6M209.8 112.4V98.6" stroke-width="1.15"/>
+    <path d="M197.8 112.4V100.2M206.2 112.4V100.2" stroke="#8A6025" stroke-width=".75"/>
+    <path d="M194.2 111V99.2C198 98.2 206 98.2 209.8 99.2V111Z" fill="url(#pJaliDark)" opacity=".78" stroke-width=".6"/>
+    <path d="M194.2 104.2C197 102.4 200 101.4 202 100.8C204 101.4 207 102.4 209.8 104.2" stroke="#F1DBAA" stroke-width=".6"/>
+    <path d="M194.2 108.4C197 106.8 200 106 202 105.6C204 106 207 106.8 209.8 108.4" stroke="#F1DBAA" stroke-width=".5" opacity=".8"/>
+    <path d="M190.5 98.6H213.5V96H190.5Z" fill="url(#gTrim)" stroke-width="1.15"/>
+    <path d="M194 96H210V93.4H194Z" fill="url(#gWall)" stroke-width=".95"/>
+    <path d="M194 96C194 85.4 198 80.6 202 76.4C206 80.6 210 85.4 210 96Z" fill="url(#gDome)" stroke-width="1.35"/>
+    <path d="M197.4 95.6C197.4 88 200.2 83.6 202 81.2C203.8 83.6 206.6 88 206.6 95.6" stroke="#7A511A" stroke-width=".55" opacity=".7"/>
+    <path d="M202 80.4C201.2 86 201.2 90.4 202 95.6" stroke="#7A511A" stroke-width=".5" opacity=".55"/>
+    <path d="M202 76.4V68.6" stroke-width="1.25"/>
+    <circle cx="202" cy="70.2" r="1.65" fill="#D9B268" stroke-width="1.18"/>
+    <circle cx="202" cy="67.4" r=".95" fill="#D9B268" stroke-width="1.15"/>
+    <path d="M202 66.4l1.1-2.6" stroke-width=".8"/>
+    <path d="M191.5 124.8h21" stroke-width=".6" opacity=".6"/>
+    <path d="M190 124.6v-3.4h3v3.4M202.4 124.6v-3.4h3v3.4M213.2 124.6v-3.4h3v3.4" fill="url(#gWall)" stroke-width=".9"/>
+
+    <!-- cornice, carved frieze, merlon parapet -->
+    <path d="M145.5 116.2H258.5V119.4H145.5Z" fill="url(#gTrim)" stroke-width="1.2"/>
+    <path d="M147 116.2h3M152 116.2h3M157 116.2h3M162 116.2h3M167 116.2h3M172 116.2h3M177 116.2h3M182 116.2h3M187 116.2h3M192 116.2h3M197 116.2h3M202 116.2h3M207 116.2h3M212 116.2h3M217 116.2h3M222 116.2h3M227 116.2h3M232 116.2h3M237 116.2h3M242 116.2h3M247 116.2h3M252 116.2h3" stroke-width=".55" opacity=".7"/>
+    <rect x="148" y="119.4" width="108" height="5.2" fill="url(#gWall)" stroke-width=".8"/>
+    <rect x="148" y="119.4" width="108" height="5.2" fill="url(#pFrieze)" stroke="none" opacity=".75"/>
+    <path d="M148 124.6H256" stroke-width="1.05"/>
+    <path d="M148 116v-4.4h5.4v4.4M156.4 116v-4.4h5.4v4.4M164.8 116v-4.4h5.4v4.4M173.2 116v-4.4h5.4v4.4M181.6 116v-4.4h5.4v4.4M190 116v-4.4h5.4v4.4M198.4 116v-4.4h5.4v4.4M206.8 116v-4.4h5.4v4.4M215.2 116v-4.4h5.4v4.4M223.6 116v-4.4h5.4v4.4M232 116v-4.4h5.4v4.4M240.4 116v-4.4h5.4v4.4M248.8 116v-4.4h5.4v4.4" fill="url(#gWall)" stroke-width=".95"/>
+
+    <!-- steps & platform -->
+    <path d="M146 182H258V184.6H146Z" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M142 184.6H262V187.2H142Z" fill="url(#gWallWarm)" stroke-width="1.05"/>
+    <path d="M150 183.4H254M146 186H258" stroke-width=".5" opacity=".6"/>
+    <!-- shade on right edge -->
+    <path d="M247 124.6H256V176.4H247Z" fill="url(#gShade)" stroke="none" opacity=".45"/>
+    <path d="M148 124.6H256V130H148Z" fill="url(#gShade)" stroke="none" opacity=".18"/>
   </g>
 
   <!-- ================= 4. JHULTA MINARA ================= -->
-  <g stroke="url(#faLine)" stroke-width="1.25" fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <!-- connecting arcade -->
-    <path d="M238 180V158H294V180" fill="url(#faFill)"/>
-    <path d="M244 180V166C244 161 247 158 251 158C255 158 258 161 258 166V180M262 180V166C262 161 265 158 269 158C273 158 276 161 276 166V180M280 180V166C280 161 283 158 287 158C291 158 294 161 294 166V180" stroke-width=".9" fill="url(#faJali)"/>
-    <path d="M236 158H296" stroke-width="1.5"/>
+  <g stroke="#6E4716" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- linking arcade -->
+    <path d="M268 182V162H312V182Z" fill="url(#gWallWarm)"/>
+    <path d="M268 162V182M312 162V182" stroke-width="1.2"/>
+    <path d="M268 162v-3.2h4.2v3.2M274.2 162v-3.2h4.2v3.2M280.4 162v-3.2h4.2v3.2M286.6 162v-3.2h4.2v3.2M292.8 162v-3.2h4.2v3.2M299 162v-3.2h4.2v3.2M305.2 162v-3.2h4.2v3.2M311 162v-3.2h1.2v3.2" fill="url(#gWallWarm)" stroke-width=".85"/>
+    <path d="M266.5 162H313.5V164.8H266.5Z" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M284 182V175.4C284 171.6 287 168.8 290 165.8C293 168.8 296 171.6 296 175.4V182Z" fill="url(#pJaliDark)" stroke-width="1.15"/>
+    <path d="M285.7 182V176.2C285.7 173.2 288.2 170.8 290 168.4C291.8 170.8 294.3 173.2 294.3 176.2V182" stroke="#F0D9A8" stroke-width=".55" opacity=".8"/>
+    <path d="M290 168.4V182M285.7 176.8H294.3" stroke-width=".5" opacity=".85"/>
+    <path d="M268 176.4H312M268 179H312" stroke-width=".55" opacity=".65"/>
+    <use href="#rosette" transform="translate(281 171.4) scale(.6)"/>
+    <use href="#rosette" transform="translate(299 171.4) scale(.6)"/>
 
-    <!-- minaret left -->
-    <path d="M247 180L249 130H261L263 180Z" fill="url(#faFill)"/>
-    <path d="M249 130L250.4 84H259.6L261 130Z" fill="url(#faFill)"/>
-    <path d="M250.4 84L251.6 66H258.4L259.6 84Z" fill="url(#faFill)"/>
-    <!-- balconies -->
-    <path d="M246 145H264M247 130H263M247.2 108H262.8" stroke-width="1.5"/>
-    <path d="M243.6 145C243.6 141 256.4 141 266.4 145M243.6 145v4H266.4v-4M244.6 141H265.4" stroke-width="1"/>
-    <path d="M245 130C245 127 255 127 265 130M245 130v3.6H265V130M247 108C247 105 255 104 263 108M246.4 108v3.4H263.6V108" stroke-width=".9"/>
-    <path d="M247.4 145v-3M252 144v-3M258 144v-3M262.6 145v-3" stroke-width=".7"/>
-    <!-- dome top -->
-    <path d="M250 66C250 58 255 53 255 53C255 53 260 58 260 66Z" fill="url(#faFill)" stroke-width="1.3"/>
-    <path d="M255 53V47" stroke-width="1.3"/>
-    <circle cx="255" cy="45.4" r="1.6" fill="#B4873A"/>
-    <circle cx="255" cy="50" r="1.6" stroke-width=".8"/>
-    <!-- jali slit windows & hatch -->
-    <path d="M253 154V168C253 163 255 160 255 160C255 160 257 163 257 168V154Z" stroke-width=".7" fill="url(#faJali)"/>
-    <path d="M250 112h4M250 116h4M250 120h4M250 124h4M256 112h4M256 116h4M256 120h4M256 124h4" stroke-width=".55" stroke-opacity=".6"/>
-    <path d="M251 90h8M251 94h8M251 98h8M251 102h8" stroke-width=".55" stroke-opacity=".6"/>
-
-    <!-- minaret right -->
-    <path d="M275 180L277 130H289L291 180Z" fill="url(#faFill)"/>
-    <path d="M277 130L278.4 84H287.6L289 130Z" fill="url(#faFill)"/>
-    <path d="M278.4 84L279.6 66H286.4L287.6 84Z" fill="url(#faFill)"/>
-    <path d="M274 145H292M275 130H291M275.2 108H290.8" stroke-width="1.5"/>
-    <path d="M271.6 145C271.6 141 284.4 141 294.4 145M271.6 145v4H294.4v-4M272.6 141H293.4" stroke-width="1"/>
-    <path d="M273 130C273 127 283 127 293 130M273 130v3.6H293V130M275 108C275 105 283 104 291 108M274.4 108v3.4H291.6V108" stroke-width=".9"/>
-    <path d="M275.4 145v-3M280 144v-3M286 144v-3M290.6 145v-3" stroke-width=".7"/>
-    <path d="M278 66C278 58 283 53 283 53C283 53 288 58 288 66Z" fill="url(#faFill)" stroke-width="1.3"/>
-    <path d="M283 53V47" stroke-width="1.3"/>
-    <circle cx="283" cy="45.4" r="1.6" fill="#B4873A"/>
-    <circle cx="283" cy="50" r="1.6" stroke-width=".8"/>
-    <path d="M281 154V168C281 163 283 160 283 160C283 160 285 163 285 168V154Z" stroke-width=".7" fill="url(#faJali)"/>
-    <path d="M278 112h4M278 116h4M278 120h4M278 124h4M284 112h4M284 116h4M284 120h4M284 124h4" stroke-width=".55" stroke-opacity=".6"/>
-    <path d="M279 90h8M279 94h8M279 98h8M279 102h8" stroke-width=".55" stroke-opacity=".6"/>
+    <!-- twin minarets (left drawn, right mirrored via use) -->
+    <g id="minaretFig">
+      <!-- plinth & base block -->
+      <path d="M261.5 185.4H280.5V188H261.5Z" fill="url(#gTrim)" stroke-width="1.05"/>
+      <path d="M263 182V166H279V182Z" fill="url(#gWall)"/>
+      <rect x="263" y="166" width="16" height="16" fill="url(#pBrick)" stroke="none" opacity=".35"/>
+      <path d="M263 166V182M279 166V182M263 176.6H279" stroke-width="1.25"/>
+      <path d="M266.5 182V175C266.5 172 268.4 169.8 271 168.2C273.6 169.8 275.5 172 275.5 175V182Z" fill="url(#pJaliDark)" stroke-width=".95"/>
+      <path d="M268 182V175.6C268 173.4 269.4 171.8 271 170.6C272.6 171.8 274 173.4 274 175.6V182" stroke="#F0D9A8" stroke-width=".5" opacity=".8"/>
+      <path d="M264.2 169.6h1.6v7.6h-1.6zM276.2 169.6h1.6v7.6h-1.6z" fill="url(#pJaliDark)" stroke-width=".5"/>
+      <!-- base moulding -->
+      <path d="M261.4 163.4H280.6V166H261.4Z" fill="url(#gTrim)" stroke-width="1.05"/>
+      <path d="M263 163.4v2.6M266 163.4v2.6M269 163.4v2.6M272 163.4v2.6M275 163.4v2.6M278 163.4v2.6" stroke-width=".5" opacity=".65"/>
+      <!-- lower shaft -->
+      <path d="M266 137.4H276L277.2 163.4H264.8Z" fill="url(#gWall)"/>
+      <path d="M266 137.4L264.8 163.4M276 137.4L277.2 163.4" stroke-width="1.2"/>
+      <path d="M267.6 139.4V162M270 139.4V162M272 139.4V162M274.4 139.4V162" stroke="#8A6025" stroke-width=".5" opacity=".6"/>
+      <path d="M268.4 154V146.4C268.4 144.2 269.6 142.6 271 141.8C272.4 142.6 273.6 144.2 273.6 146.4V154Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+      <path d="M268.4 142.6H273.6M268.4 157.6H273.6M265.6 160.6H276.4" stroke-width=".55" opacity=".65"/>
+      <!-- first balcony -->
+      <path d="M262.6 134.6H279.4V138H262.6Z" fill="url(#gTrim)" stroke-width="1.05"/>
+      <path d="M262.6 129.6H279.4" stroke-width="1"/>
+      <path d="M264 129.6V134.6M266.4 129.6V134.6M268.8 129.6V134.6M271.2 129.6V134.6M273.6 129.6V134.6M276 129.6V134.6M278.2 129.6V134.6" stroke-width=".7"/>
+      <path d="M263.8 138c.6 1.5 1.7 2.4 3.2 2.4M268.2 138c.6 1.5 1.7 2.4 3.2 2.4M272.6 138c.6 1.5 1.7 2.4 3.2 2.4M276.6 138c.6 1.5 1.7 2.4 3.2 2.4" stroke-width=".55"/>
+      <!-- mid shaft -->
+      <path d="M267.2 107.2H274.8L276 129.6H266Z" fill="url(#gWallWarm)"/>
+      <path d="M267.2 107.2L266 129.6M274.8 107.2L276 129.6" stroke-width="1.2"/>
+      <path d="M268.4 109V128.4M271 109V128.4M273.4 109V128.4" stroke="#8A6025" stroke-width=".5" opacity=".6"/>
+      <path d="M269.4 119.4V114C269.4 112.8 270 112 271 111.6C272 112 272.6 112.8 272.6 114V119.4Z" fill="url(#pJaliDark)" stroke-width=".65"/>
+      <path d="M266.8 124H275.4M267.6 126.6H274.6" stroke-width=".55" opacity=".65"/>
+      <!-- second balcony -->
+      <path d="M262.8 102.2H278.4V105.4H262.8Z" fill="url(#gTrim)" stroke-width="1.0"/>
+      <path d="M262.8 97.8H279.2" stroke-width=".95"/>
+      <path d="M264.2 97.8V102.2M266.4 97.8V102.2M268.6 97.8V102.2M271 97.8V102.2M273.4 97.8V102.2M275.6 98V102.2M277.8 98V102.2" stroke-width=".65"/>
+      <path d="M264 105.4c.6 1.3 1.6 2.1 3 2.1M268.2 105.4c.6 1.3 1.6 2.1 3 2.1M272.4 105.4c.6 1.3 1.6 2.1 3 2.1M276.2 105.4c.6 1.3 1.6 2.1 3 2.1" stroke-width=".5"/>
+      <!-- upper shaft -->
+      <path d="M267.8 83.8H274.2L274.8 97.8H267.2Z" fill="url(#gWall)"/>
+      <path d="M267.8 83.8L267.2 97.8M274.2 83.8L274.8 97.8" stroke-width="1.15"/>
+      <path d="M269.2 85V97M271 85V97M272.8 85V97" stroke="#8A6025" stroke-width=".45" opacity=".6"/>
+      <path d="M269.8 86.4V91.2C269.8 90.2 270.4 89.6 271 89.2C271.6 89.6 272.2 90.2 272.2 91.2V86.4Z" fill="url(#pJaliDark)" stroke-width=".5"/>
+      <path d="M269.6 94.6H272.4" stroke-width=".5" opacity=".65"/>
+      <!-- top pavilion & dome -->
+      <path d="M264 81.2H278V83.8H264Z" fill="url(#gTrim)" stroke-width="1.0"/>
+      <path d="M266.2 81.2V72.4M275.8 81.2V72.4" stroke-width="1.05"/>
+      <path d="M268.6 81.2V74.4M273.4 81.2V74.4" stroke="#8A6025" stroke-width=".65"/>
+      <rect x="266.2" y="75.4" width="9.6" height="5.8" fill="url(#pJaliDark)" opacity=".72" stroke-width=".5"/>
+      <path d="M266.2 78C268 76.6 269.8 76 271 75.6C272.2 76 274 76.6 275.8 78" stroke="#F0D9A8" stroke-width=".55"/>
+      <path d="M263.2 69.8H278.8V72.4H263.2Z" fill="url(#gTrim)" stroke-width="1.05"/>
+      <path d="M266.6 69.8V67H275.4V69.8Z" fill="url(#gWall)" stroke-width=".85"/>
+      <path d="M266.6 67C266.6 61.2 268.8 57.8 271 54.2C273.2 57.8 275.4 61.2 275.4 67Z" fill="url(#gDome)" stroke-width="1.25"/>
+      <path d="M268.8 66.6C268.8 62.4 270 59.6 271 57.8C272 59.6 273.2 62.4 273.2 66.6" stroke="#7A511A" stroke-width=".5" opacity=".7"/>
+      <path d="M271 54.2V47.6" stroke-width="1.15"/>
+      <circle cx="271" cy="49" r="1.5" fill="#D9B268" stroke-width="1.16"/>
+      <circle cx="271" cy="46.8" r=".9" fill="#D9B268" stroke-width="1.13"/>
+      <path d="M271 45.8l1-2.4" stroke-width=".75"/>
+      <!-- shade side -->
+      <path d="M275 137.6H276L277.2 163.4H275.6Z" fill="#8E6323" fill-opacity=".25" stroke="none"/>
+      <path d="M274 107.4H274.8L276 129.6H275Z" fill="#8E6323" fill-opacity=".25" stroke="none"/>
+      <path d="M273.4 84H274.2L274.8 97.8H274Z" fill="#8E6323" fill-opacity=".25" stroke="none"/>
+      <path d="M273.8 166H279V182H273.8Z" fill="url(#gShade)" stroke="none" opacity=".5"/>
+    </g>
+    <use href="#minaretFig" x="38"/>
   </g>
-
-  <!-- ================= 5. SIDI SAIYYED JALI MOSQUE ================= -->
-  <g stroke="url(#faLine)" stroke-width="1.25" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<!-- ================= 5. SIDI SAIYYED MOSQUE ================= -->
+  <g stroke="#6E4716" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
     <!-- facade -->
-    <path d="M304 180V126H384V180" fill="url(#faFill)"/>
-    <path d="M300 126H388" stroke-width="1.6"/>
-    <path d="M300 126v-4h4v4M306.6 126v-4h4v4M313.2 126v-4h4v4M319.8 126v-4h4v4M326.4 126v-4h4v4M333 126v-4h4v4M339.6 126v-4h4v4M346.2 126v-4h4v4M352.8 126v-4h4v4M359.4 126v-4h4v4M366 126v-4h4v4M372.6 126v-4h4v4M379.2 126v-4h4v4" stroke-width=".9"/>
-    <!-- central arch with jali & tree motif -->
-    <path d="M332 180V150C332 139 339 131 348 126C357 131 364 139 364 150V180Z" fill="url(#faJali)"/>
-    <path d="M335 180V151C335 142 340 135 348 130C356 135 361 142 361 151V180" stroke-width="1.35"/>
-    <path d="M348 138V176M348 150l-7-6M348 150l7-6M348 158l-8-5M348 158l8-5M348 166l-7-5M348 166l7-5M348 143v-6M344 137l4 4M352 137l-4 4" stroke-width=".8" stroke-opacity=".8"/>
-    <!-- side jali arches -->
-    <path d="M310 180V160C310 153 315 148 322 145C329 148 334 153 334 160V180Z" fill="url(#faJali)"/>
-    <path d="M313 180V161C313 155 318 151 323 148C328 151 333 155 333 161V180" stroke-width="1.05"/>
-    <path d="M364 180V160C364 153 369 149 374 146C379 149 384 153 384 160V180Z" fill="url(#faJali)"/>
-    <path d="M367 180V161C367 155 372 151 375 148C378 151 383 155 383 161V180" stroke-width="1.05"/>
+    <path d="M327 182V130H401V182Z" fill="url(#gWall)"/>
+    <rect x="327" y="133.4" width="74" height="48.6" fill="url(#pBrick)" stroke="none" opacity=".24"/>
+    <path d="M327 130V182M401 130V182" stroke-width="1.35"/>
+
+    <!-- central tree-of-life jali arch -->
+    <path d="M347.6 182V158C347.6 145.6 355 137.6 364 130.4C373 137.6 380.4 145.6 380.4 158V182" stroke-width=".75" opacity=".7"/>
+    <path d="M350 182V158C350 147.4 357 140 364 133.4C371 140 378 147.4 378 158V182Z" fill="url(#pJaliDark)" stroke-width="2"/>
+    <path d="M352.4 182V158.4C352.4 149.6 358.6 142.6 364 137C369.4 142.6 375.6 149.6 375.6 158.4V182" stroke="#F2DCAC" stroke-width=".6" opacity=".8"/>
+    <path d="M352.4 182V158.4C352.4 149.6 358.6 142.6 364 137C369.4 142.6 375.6 149.6 375.6 158.4V182" stroke="#6E4716" stroke-width=".8"/>
+    <!-- tree of life -->
+    <g stroke="#F2DBA9" stroke-linecap="round" fill="none">
+      <path d="M364 181.4C363.2 174 364.6 169 364 162.4C363.6 157 364.4 152 364 146.4" stroke-width="1.85"/>
+      <path d="M364 168C360 164.6 355.4 162.4 351.4 160.6M364 168C368 164.6 372.6 162.4 376.6 160.6" stroke-width="1.35"/>
+      <path d="M362.6 163.6C360.6 159 358.8 155.6 357 152.6M365.4 163.6C367.4 159 369.2 155.6 371 152.6" stroke-width="1.2"/>
+      <path d="M364 157C361.8 152.8 360.4 149.6 359.6 146.6M364 157C366.2 152.8 367.6 149.6 368.4 146.6" stroke-width="1.15"/>
+      <path d="M364 151.4C363.2 147.4 363 143.6 364 139.8" stroke-width="1.05"/>
+      <path d="M364 171C360.4 169.4 357 169 354.4 169.8M364 171C367.6 169.4 371 169 373.6 169.8" stroke-width="1.05"/>
+      <path d="M364 181C361.4 180 359.8 178.8 359 177.4M364 181C366.6 180 368.2 178.8 369 177.4" stroke-width="1"/>
+      <path d="M351.4 160.6l-2.2-1.8M376.6 160.6l2.2-1.8M359.6 146.6l-1.2-2.2M368.4 146.6l1.2-2.2M364 139.8v-2.4" stroke-width=".85"/>
+    </g>
+    <g fill="#EBCF97" stroke="#9A7232" stroke-width=".3">
+      <use href="#leaf" transform="translate(351.4 160.6) rotate(205) scale(.62)"/>
+      <use href="#leaf" transform="translate(353.2 157.2) rotate(228) scale(.58)"/>
+      <use href="#leaf" transform="translate(357 152.6) rotate(242) scale(.6)"/>
+      <use href="#leaf" transform="translate(357.6 149.4) rotate(238) scale(.52)"/>
+      <use href="#leaf" transform="translate(359.6 146.6) rotate(250) scale(.55)"/>
+      <use href="#leaf" transform="translate(361 140.4) rotate(262) scale(.54)"/>
+      <use href="#leaf" transform="translate(354.4 169.8) rotate(195) scale(.55)"/>
+      <use href="#leaf" transform="translate(355.4 163.4) rotate(170) scale(.5)"/>
+      <use href="#leaf" transform="translate(376.6 160.6) rotate(155) scale(.62)"/>
+      <use href="#leaf" transform="translate(374.8 157.2) rotate(132) scale(.58)"/>
+      <use href="#leaf" transform="translate(371 152.6) rotate(118) scale(.6)"/>
+      <use href="#leaf" transform="translate(370.4 149.4) rotate(122) scale(.52)"/>
+      <use href="#leaf" transform="translate(368.4 146.6) rotate(110) scale(.55)"/>
+      <use href="#leaf" transform="translate(367 140.4) rotate(98) scale(.54)"/>
+      <use href="#leaf" transform="translate(373.6 169.8) rotate(165) scale(.55)"/>
+      <use href="#leaf" transform="translate(372.6 163.4) rotate(10) scale(.5)"/>
+    </g>
+    <g fill="#DDBB78" stroke="#8A6025" stroke-width=".3">
+      <use href="#leaf" transform="translate(361.4 137) rotate(288) scale(.5)"/>
+      <use href="#leaf" transform="translate(366.6 137) rotate(72) scale(.5)"/>
+      <use href="#leaf" transform="translate(364 139.8) rotate(270) scale(.5)"/>
+      <use href="#leaf" transform="translate(360.4 150.6) rotate(220) scale(.48)"/>
+      <use href="#leaf" transform="translate(367.6 150.6) rotate(140) scale(.48)"/>
+      <use href="#leaf" transform="translate(362 165.4) rotate(205) scale(.48)"/>
+      <use href="#leaf" transform="translate(366 165.4) rotate(155) scale(.48)"/>
+    </g>
+    <g fill="#D9B268" stroke="#6E4716" stroke-width=".35">
+      <circle cx="358.6" cy="155.2" r=".95"/>
+      <circle cx="363.4" cy="157.2" r=".9"/>
+      <circle cx="369.4" cy="155.2" r=".95"/>
+      <circle cx="364" cy="145.2" r=".85"/>
+    </g>
+
+    <!-- left side jali arch -->
+    <path d="M330.8 182V160.6C330.8 153 334.6 146.6 339.5 140.6C344.4 146.6 348.2 153 348.2 160.6V182" stroke-width=".7" opacity=".65"/>
+    <path d="M333 182V161C333 155.4 336.8 151.4 339.5 147.4C342.2 151.4 346 155.4 346 161V182Z" fill="url(#pJaliDark)" stroke-width="1.55"/>
+    <path d="M335 182V161.4C335 157 337.8 153.8 339.5 151C341.2 153.8 344 157 344 161.4V182" stroke="#F0D9A8" stroke-width=".55" opacity=".75"/>
+    <path d="M335 182V161.4C335 157 337.8 153.8 339.5 151C341.2 153.8 344 157 344 161.4V182" stroke="#6E4716" stroke-width=".65"/>
+    <path d="M339.5 147.4V154M335 168.6H344" stroke-width=".5" opacity=".8"/>
+    <!-- right side jali arch -->
+    <path d="M379.8 182V160.6C379.8 153 383.6 146.6 388.5 140.6C393.4 146.6 397.2 153 397.2 160.6V182" stroke-width=".7" opacity=".65"/>
+    <path d="M382 182V161C382 155.4 385.8 151.4 388.5 147.4C391.2 151.4 395 155.4 395 161V182Z" fill="url(#pJaliDark)" stroke-width="1.55"/>
+    <path d="M384 182V161.4C384 157 386.8 153.8 388.5 151C390.2 153.8 393 157 393 161.4V182" stroke="#F0D9A8" stroke-width=".55" opacity=".75"/>
+    <path d="M384 182V161.4C384 157 386.8 153.8 388.5 151C390.2 153.8 393 157 393 161.4V182" stroke="#6E4716" stroke-width=".65"/>
+    <path d="M388.5 147.4V154M384 168.6H393" stroke-width=".5" opacity=".8"/>
+
+    <!-- carved pier medallions & lozenges -->
+    <use href="#rosette" transform="translate(339.5 140.2) scale(.68)"/>
+    <use href="#rosette" transform="translate(388.5 140.2) scale(.68)"/>
+    <use href="#rosette" transform="translate(347.6 160.4) scale(.56)"/>
+    <use href="#rosette" transform="translate(380 160.4) scale(.56)"/>
+    <path d="M347.6 165.4l1.9 1.5l-1.9 1.5l-1.9-1.5zM347.6 171.4l1.9 1.5l-1.9 1.5l-1.9-1.5zM380 165.4l1.9 1.5l-1.9 1.5l-1.9-1.5zM380 171.4l1.9 1.5l-1.9 1.5l-1.9-1.5z" stroke-width=".55"/>
+    <path d="M330.4 147.4V170C330.4 167 331.2 164.8 332 163.4C332.8 164.8 333.6 167 333.6 170V147.4ZM398.4 147.4V170C398.4 167 397.6 164.8 396.8 163.4C396 164.8 395.2 167 395.2 170V147.4Z" stroke-width=".65" fill="url(#gWallWarm)"/>
+    <path d="M327 176.6H401M327 179.2H401" stroke-width=".75"/>
+    <path d="M329 181l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2l2 1.2l2-1.2" stroke-width=".42" opacity=".55"/>
+
+    <!-- cornice, frieze & merlon parapet -->
+    <path d="M325.5 130H402.5V133.4H325.5Z" fill="url(#gTrim)" stroke-width="1.15"/>
+    <path d="M327 130h3M332 130h3M337 130h3M342 130h3M347 130h3M352 130h3M357 130h3M362 130h3M367 130h3M372 130h3M377 130h3M382 130h3M387 130h3M392 130h3M397 130h3" stroke-width=".55" opacity=".7"/>
+    <rect x="327" y="133.4" width="74" height="3.8" fill="url(#gWall)" stroke-width=".8"/>
+    <rect x="327" y="133.4" width="74" height="3.8" fill="url(#pFrieze)" stroke="none" opacity=".65"/>
+    <path d="M327 137.2H401" stroke-width=".95"/>
+    <path d="M326.8 130v-3.2h4.4v3.2M333.15 130v-3.2h4.4v3.2M339.5 130v-3.2h4.4v3.2M345.85 130v-3.2h4.4v3.2M352.2 130v-3.2h4.4v3.2M358.55 130v-3.2h4.4v3.2M364.9 130v-3.2h4.4v3.2M371.25 130v-3.2h4.4v3.2M377.6 130v-3.2h4.4v3.2M383.95 130v-3.2h4.4v3.2M390.3 130v-3.2h4.4v3.2M396.65 130v-3.2h4.4v3.2" fill="url(#gWall)" stroke-width=".95"/>
+
     <!-- corner turrets -->
-    <path d="M298 180V124H306V180Z" fill="url(#faFill)"/>
-    <path d="M300 124C300 117 302 113 302 113C302 113 304 117 304 124Z" fill="url(#faFill)" stroke-width="1.1"/>
-    <path d="M302 113V108" stroke-width="1"/>
-    <circle cx="302" cy="106.6" r="1.3" fill="#B4873A"/>
-    <path d="M386 180V124H394V180Z" fill="url(#faFill)"/>
-    <path d="M388 124C388 117 390 113 390 113C390 113 392 117 392 124Z" fill="url(#faFill)" stroke-width="1.1"/>
-    <path d="M390 113V108" stroke-width="1"/>
-    <circle cx="390" cy="106.6" r="1.3" fill="#B4873A"/>
-    <!-- base & steps -->
-    <path d="M300 180H388M304 184H384" stroke-width="1.4"/>
-    <path d="M347 130V138M344 133l3-3 3 3" stroke-width=".7"/>
+    <g id="turretFig">
+      <path d="M318 182V118H327V182Z" fill="url(#gWallWarm)"/>
+      <rect x="318" y="118" width="9" height="64" fill="url(#pHatch)" stroke="none" opacity=".22"/>
+      <path d="M318 118V182M327 118V182" stroke-width="1.25"/>
+      <path d="M318 127.4H327M318 143.6H327M318 161H327M318 174.6H327" stroke-width=".55" opacity=".7"/>
+      <path d="M320.6 139.4V132.6C320.6 131.4 321.4 130.6 322.5 130.2C323.6 130.6 324.4 131.4 324.4 132.6V139.4Z" fill="url(#pJaliDark)" stroke-width=".65"/>
+      <path d="M320.6 155.6V148.8C320.6 147.6 321.4 146.8 322.5 146.4C323.6 146.8 324.4 147.6 324.4 148.8V155.6Z" fill="url(#pJaliDark)" stroke-width=".65"/>
+      <path d="M320.6 172.4V166.6C320.6 165.4 321.4 164.6 322.5 164.2C323.6 164.6 324.4 165.4 324.4 166.6V172.4Z" fill="url(#pJaliDark)" stroke-width=".65"/>
+      <path d="M316.6 115.2H328.4V118H316.6Z" fill="url(#gTrim)" stroke-width="1.05"/>
+      <path d="M319.4 112.6H325.6V115.2H319.4Z" fill="url(#gWall)" stroke-width=".9"/>
+      <path d="M319.4 112.6C319.4 106.8 320.8 103.2 322.5 99.2C324.2 103.2 325.6 106.8 325.6 112.6Z" fill="url(#gDome)" stroke-width="1.2"/>
+      <path d="M321 112.2C321 107.8 321.6 105 322.5 102.6C323.4 105 324 107.8 324 112.2" stroke="#7A511A" stroke-width=".5" opacity=".7"/>
+      <path d="M322.5 99.2V91.8" stroke-width="1.15"/>
+      <circle cx="322.5" cy="93.4" r="1.4" fill="#D9B268" stroke-width="1.1"/>
+      <circle cx="322.5" cy="91.2" r=".85" fill="#D9B268" stroke-width="1.13"/>
+      <path d="M322.5 90.4l1-2.4" stroke-width=".75"/>
+      <path d="M324.4 118H327V182H324.4Z" fill="url(#gShade)" stroke="none" opacity=".5"/>
+    </g>
+    <use href="#turretFig" x="83"/>
+
+    <!-- steps & platform -->
+    <path d="M323 182H405V184.6H323Z" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M319.5 184.6H408.5V187.2H319.5Z" fill="url(#gWallWarm)" stroke-width="1.05"/>
+    <path d="M316 187.2H412V189.5H316Z" fill="url(#gStoneG)" stroke-width="1.05"/>
+    <path d="M328 183.4H400M325 186H403M321 188.4H407" stroke-width=".5" opacity=".55"/>
+    <!-- facade shade -->
+    <path d="M393 137.2H401V182H393Z" fill="url(#gShade)" stroke="none" opacity=".38"/>
+    <path d="M327 137.2H401V141H327Z" fill="url(#gShade)" stroke="none" opacity=".15"/>
   </g>
 
-  <!-- ================= 6. GRAND POL HAVELI (right) ================= -->
-  <g stroke="url(#faLine)" stroke-width="1.25" fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <!-- main block -->
-    <path d="M404 180V128H484V180" fill="url(#faFill)"/>
-    <!-- upper storey -->
-    <path d="M414 128V104H474V128" fill="url(#faFill)"/>
-    <path d="M410 128H478M410 104H478" stroke-width="1.6"/>
-    <!-- parapet crenellation -->
-    <path d="M414 104v-4h4.4v4M421.6 104v-4h4.4v4M429.2 104v-4h4.4v4M436.8 104v-4h4.4v4M444.4 104v-4h4.4v4M452 104v-4h4.4v4M459.6 104v-4h4.4v4M467.2 104v-4h4.4v4" stroke-width=".85"/>
-    <!-- central chhatri -->
-    <path d="M434 100V90M444 100V90M454 100V90M430 90H458" stroke-width="1.4"/>
-    <path d="M432 90C432 78 454 78 454 90Z" fill="url(#faFill)" stroke-width="1.35"/>
-    <path d="M436 89C436 81 449 81 449 89" stroke-width=".65" stroke-opacity=".7"/>
-    <path d="M443 78V70" stroke-width="1.25"/>
-    <circle cx="443" cy="68.4" r="1.6" fill="#B4873A"/>
-    <path d="M439 74h8" stroke-width=".9"/>
-    <!-- side chhatris -->
-    <path d="M408 104V96H418V104M424 96C424 90 436 90 436 96Z" stroke-width=".9"/>
-    <path d="M472 104V96H482V104M462 96C462 90 474 90 474 96Z" stroke-width=".9"/>
+  <!-- ================= 6. GRAND POL HAVELI & TEMPLE ================= -->
+  <g stroke="#6E4716" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- ground floor -->
+    <path d="M416 182V158H480V182Z" fill="url(#gWall)"/>
+    <rect x="416" y="158" width="64" height="24" fill="url(#pBrick)" stroke="none" opacity=".25"/>
+    <path d="M416 158V182M480 158V182" stroke-width="1.35"/>
+    <path d="M416 178.2H480M416 180.2H480" stroke-width=".72" opacity=".75"/>
+    <path d="M422 158.6V178.2M436.6 158.6V178.2M459.4 158.6V178.2M474 158.6V178.2" stroke-width=".8" opacity=".8"/>
+    <path d="M421 159.4h2M422 159.4V178.2M435.6 159.4h2M436.6 159.4V178.2M458.4 159.4h2M459.4 159.4V178.2M473 159.4h2M474 159.4V178.2" stroke-width=".5" opacity=".7"/>
+    <!-- central gateway -->
+    <path d="M436.6 182V170.6C436.6 164.2 442 158.8 448 154.8C454 158.8 459.4 164.2 459.4 170.6V182" stroke-width=".7" opacity=".7"/>
+    <path d="M439 182V171C439 165 443.4 160.2 448 156.4C452.6 160.2 457 165 457 171V182Z" fill="url(#pJaliDark)" stroke-width="1.6"/>
+    <path d="M441.2 182V171.4C441.2 166.6 444.6 162.6 448 160.2C451.4 162.6 454.8 166.6 454.8 171.4V182" stroke="#F0D9A8" stroke-width=".55" opacity=".8"/>
+    <path d="M441.2 182V171.4C441.2 166.6 444.6 162.6 448 160.2C451.4 162.6 454.8 166.6 454.8 171.4V182" stroke="#6E4716" stroke-width=".65"/>
+    <path d="M443 182V172.4C443 168.8 445.4 166.4 448 164.6C450.6 166.4 453 168.8 453 172.4V182" stroke="#F0D9A8" stroke-width=".5" opacity=".75"/>
+    <path d="M448 158.6V182M441.2 173.4H454.8" stroke-width=".6" opacity=".85"/>
+    <!-- side arched windows -->
+    <path d="M424.4 179.4V169.4C424.4 165.4 426.2 162.8 429 161.2C431.8 162.8 433.6 165.4 433.6 169.4V179.4Z" fill="url(#pJaliDark)" stroke-width="1.1"/>
+    <path d="M426 179.4V169.8C426 166.6 427.4 164.6 429 163.4C430.6 164.6 432 166.6 432 169.8V179.4" stroke="#F0D9A8" stroke-width=".5" opacity=".75"/>
+    <path d="M429 162.4V179.4M423.4 179.4H435M429 165.4l2 1.6M429 165.4l-2 1.6" stroke-width=".55" opacity=".85"/>
+    <path d="M462.4 179.4V169.4C462.4 165.4 464.2 162.8 467 161.2C469.8 162.8 471.6 165.4 471.6 169.4V179.4Z" fill="url(#pJaliDark)" stroke-width="1.1"/>
+    <path d="M464 179.4V169.8C464 166.6 465.4 164.6 467 163.4C468.6 164.6 470 166.6 470 169.8V179.4" stroke="#F0D9A8" stroke-width=".5" opacity=".75"/>
+    <path d="M467 162.4V179.4M461.4 179.4H473M467 165.4l2 1.6M467 165.4l-2 1.6" stroke-width=".55" opacity=".85"/>
 
-    <!-- jharokha balconies row (upper floor) -->
+    <!-- first floor -->
+    <path d="M418 154V130H478V154Z" fill="url(#gWallWarm)"/>
+    <rect x="418" y="130" width="60" height="24" fill="url(#pHatch)" stroke="none" opacity=".2"/>
+    <path d="M418 130V154M478 130V154" stroke-width="1.3"/>
+    <!-- ground / first floor cornice -->
+    <path d="M415.5 154H480.5V157.8H415.5Z" fill="url(#gTrim)" stroke-width="1.15"/>
+    <path d="M417.6 154v3.8M420.4 154v3.8M423.2 154v3.8M426 154v3.8M428.8 154v3.8M431.6 154v3.8M434.4 154v3.8M437.2 154v3.8M440 154v3.8M442.8 154v3.8M445.6 154v3.8M448.4 154v3.8M451.2 154v3.8M454 154v3.8M456.8 154v3.8M459.6 154v3.8M462.4 154v3.8M465.2 154v3.8M468 154v3.8M470.8 154v3.8M473.6 154v3.8M476.4 154v3.8" stroke-width=".5" opacity=".65"/>
+
+    <!-- left jharokha (center 430) -->
     <g>
-      <path d="M420 126V112C420 108 424 106 430 106C436 106 440 108 440 112V126Z" fill="url(#faShade)"/>
-      <path d="M420 118H440" stroke-width="1.1"/>
-      <path d="M422 126v4M426 126v4M430 126v4M434 126v4M438 126v4" stroke-width=".75"/>
-      <path d="M452 126V112C452 108 456 106 462 106C468 106 472 108 472 112V126Z" fill="url(#faShade)"/>
-      <path d="M452 118H472" stroke-width="1.1"/>
-      <path d="M454 126v4M458 126v4M462 126v4M466 126v4M470 126v4" stroke-width=".75"/>
-      <path d="M425 114C425 110 427 109 430 109C433 109 435 110 435 114Z" stroke-width=".75"/>
-      <path d="M457 114C457 110 459 109 462 109C465 109 467 110 467 114Z" stroke-width=".75"/>
+      <path d="M417.8 134.6C417.8 127 423.8 124.2 430 124.2C436.2 124.2 442.2 127 442.2 134.6Z" fill="url(#gDome)" stroke-width="1.25"/>
+      <path d="M420.4 134.2C420.6 129 424.4 126.4 430 126.2C435.6 126.4 439.4 129 439.6 134.2" stroke="#7A511A" stroke-width=".55" opacity=".75"/>
+      <path d="M424 134C424.2 130.4 426.6 128.2 430 127.8C433.4 128.2 435.8 130.4 436 134" stroke="#7A511A" stroke-width=".45" opacity=".55"/>
+      <path d="M421.8 134.6H438.2V149.4H421.8Z" fill="url(#gWall)" stroke-width="1.1"/>
+      <path d="M423.4 149.4V142.4C423.4 140.6 424.2 139.4 425.1 138.6C426 139.4 426.8 140.6 426.8 142.4V149.4Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+      <path d="M428.3 149.4V142.4C428.3 140.6 429.1 139.4 430 138.6C430.9 139.4 431.7 140.6 431.7 142.4V149.4Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+      <path d="M433.2 149.4V142.4C433.2 140.6 434 139.4 434.9 138.6C435.8 139.4 436.6 140.6 436.6 142.4V149.4Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+      <path d="M422.8 137.6H437.2" stroke-width=".5" opacity=".7"/>
+      <path d="M419.6 149.4H440.4V152H419.6Z" fill="url(#gTrim)" stroke-width="1.05"/>
+      <path d="M421.4 154C421.8 151.8 423 150.6 425 150.6M425.6 152C426 151 427 150.6 428.4 150.6M432 152C432.4 151 433.4 150.6 434.8 150.6M437 154C437.4 152.6 438 151.4 439.2 150.8" stroke-width=".75"/>
+      <use href="#rosette" transform="translate(420.3 131.4) scale(.42)"/>
+      <use href="#rosette" transform="translate(439.7 131.4) scale(.42)"/>
     </g>
-
-    <!-- ground floor: central gateway + windows -->
-    <path d="M432 180V152C432 144 437 139 444 135C451 139 456 144 456 152V180Z" fill="url(#faJali)"/>
-    <path d="M435 180V153C435 147 439 142 444 139C449 142 453 147 453 153V180" stroke-width="1.3"/>
-    <path d="M444 145V180M444 153l-6-5M444 153l6-5" stroke-width=".7" stroke-opacity=".75"/>
-    <path d="M412 180V164C412 159 414 156 417 155C420 156 422 159 422 164V180ZM466 180V164C466 159 468 156 471 155C474 156 476 159 476 164V180Z" stroke-width="1" fill="url(#faJali)"/>
-    <!-- horizontal mouldings & carved panels -->
-    <path d="M406 138H482M408 150H480M402 180H486" stroke-width="1.5"/>
-    <path d="M408 142H422M466 142H480M408 174H430M458 174H480" stroke-width=".75"/>
-    <path d="M411 172l4-4 4 4M472 172l4-4 4 4" stroke-width=".65"/>
-    <!-- pilasters -->
-    <path d="M416 180V140M426 180V140M462 180V140M472 180V140" stroke-width=".8" stroke-opacity=".7"/>
-    <path d="M418 148h6M420 153h2M464 148h6M466 153h2" stroke-width=".6"/>
-
-    <!-- right small temple/haveli -->
-    <path d="M490 180V140H512V180" fill="url(#faFill)"/>
-    <path d="M488 140H514" stroke-width="1.5"/>
-    <path d="M494 140V130C494 126 500 122 501 116C502 122 508 126 508 130V140" fill="url(#faFill)" stroke-width="1.2"/>
-    <path d="M496 140V132C496 129 500 126 501 121C502 126 506 129 506 132V140" stroke-width=".7"/>
-    <path d="M501 116V108" stroke-width="1.2"/>
-    <circle cx="501" cy="106.4" r="1.5" fill="#B4873A"/>
-    <path d="M498 180V166C498 161 500 158 501 156C502 158 504 161 504 166V180Z" stroke-width=".85" fill="url(#faJali)"/>
-    <path d="M492 146h18M490 180h24" stroke-width=".9"/>
-  </g>
-
-  <!-- ================= FOREGROUND FOLIAGE & PLANTS ================= -->
-  <g stroke="url(#faLine)" stroke-width="1.1" fill="url(#faFill)" stroke-linejoin="round" stroke-linecap="round">
-    <!-- left foliage bush -->
-    <path d="M0 186C2 176 8 170 16 170C16 162 26 160 30 166C36 162 44 166 42 174C48 176 48 184 42 186Z"/>
-    <path d="M6 178c5-4 11-2 14 1M18 170c4-3 9-1 10 2" fill="none" stroke-width=".7" stroke-opacity=".65"/>
-    <!-- plants at bases -->
-    <g fill="none">
-      <path d="M106 182c0-7 2-12 4-15M108 176c-3-3-6-4-9-4M109 174c3-3 6-4 9-3M112 178c3-2 5-2 8-1"/>
-      <path d="M230 182c0-6 1-10 3-13M232 176c-3-2-5-3-8-2M233 174c3-2 5-2 8-1"/>
-      <path d="M294 182c0-6 1-10 3-12M296 176c-3-2-5-3-7-2M297 174c2-2 4-2 6-1"/>
-      <path d="M398 182c0-7 2-11 4-14M400 176c-3-2-6-3-8-2M401 173c3-2 6-2 8-1"/>
+    <!-- right jharokha (center 466) -->
+    <g>
+      <path d="M453.8 134.6C453.8 127 459.8 124.2 466 124.2C472.2 124.2 478.2 127 478.2 134.6Z" fill="url(#gDome)" stroke-width="1.25"/>
+      <path d="M456.4 134.2C456.6 129 460.4 126.4 466 126.2C471.6 126.4 475.4 129 475.6 134.2" stroke="#7A511A" stroke-width=".55" opacity=".75"/>
+      <path d="M460 134C460.2 130.4 462.6 128.2 466 127.8C469.4 128.2 471.8 130.4 472 134" stroke="#7A511A" stroke-width=".45" opacity=".55"/>
+      <path d="M457.8 134.6H474.2V149.4H457.8Z" fill="url(#gWall)" stroke-width="1.1"/>
+      <path d="M459.4 149.4V142.4C459.4 140.6 460.2 139.4 461.1 138.6C462 139.4 462.8 140.6 462.8 142.4V149.4Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+      <path d="M464.3 149.4V142.4C464.3 140.6 465.1 139.4 466 138.6C466.9 139.4 467.7 140.6 467.7 142.4V149.4Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+      <path d="M469.2 149.4V142.4C469.2 140.6 470 139.4 470.9 138.6C471.8 139.4 472.6 140.6 472.6 142.4V149.4Z" fill="url(#pJaliDark)" stroke-width=".7"/>
+      <path d="M458.8 137.6H473.2" stroke-width=".5" opacity=".7"/>
+      <path d="M455.6 149.4H476.4V152H455.6Z" fill="url(#gTrim)" stroke-width="1.05"/>
+      <path d="M457.4 154C457.8 151.8 459 150.6 461 150.6M461.6 152C462 151 463 150.6 464.4 150.6M468 152C468.4 151 469.4 150.6 470.8 150.6M473 154C473.4 152.6 474 151.4 475.2 150.8" stroke-width=".75"/>
+      <use href="#rosette" transform="translate(456.3 131.4) scale(.42)"/>
+      <use href="#rosette" transform="translate(475.7 131.4) scale(.42)"/>
     </g>
-    <!-- right foliage bush -->
-    <path d="M520 186C518 176 512 170 504 170C504 162 494 160 490 166C484 162 476 166 478 174C472 176 472 184 478 186Z"/>
-    <path d="M514 178c-5-4-11-2-14 1M502 170c-4-3-9-1-10 2" fill="none" stroke-width="1.1"/>
+    <!-- central first-floor window -->
+    <path d="M443.6 150.4V141C443.6 137.8 445.8 135.6 448 133.4C450.2 135.6 452.4 137.8 452.4 141V150.4Z" fill="url(#pJaliDark)" stroke-width="1.1"/>
+    <path d="M445.2 150.4V141.4C445.2 139 446.6 137.2 448 136C449.4 137.2 450.8 139 450.8 141.4V150.4" stroke="#F0D9A8" stroke-width=".5" opacity=".75"/>
+    <path d="M448 134.8V150.4M442.4 150.4H453.6M441.4 152.2H454.6" stroke-width=".55" opacity=".85"/>
+    <path d="M444 143.8C443 140.4 444.6 137 448 134.4M452 143.8C453 140.4 451.4 137 448 134.4" stroke-width=".45" opacity=".7"/>
+
+    <!-- parapet cornice & merlons -->
+    <path d="M415.5 126.2H480.5V129.8H415.5Z" fill="url(#gTrim)" stroke-width="1.15"/>
+    <path d="M418 126.2v-3.8h4.2v3.8M424.2 126.2v-3.8h4.2v3.8M430.4 126.2v-3.8h4.2v3.8M436.6 126.2v-3.8h4.2v3.8M442.8 126.2v-3.8h4.2v3.8M449 126.2v-3.8h4.2v3.8M455.2 126.2v-3.8h4.2v3.8M461.4 126.2v-3.8h4.2v3.8M467.6 126.2v-3.8h4.2v3.8M473.8 126.2v-3.8h4.2v3.8" fill="url(#gWall)" stroke-width=".95"/>
+    <!-- corner guldasta finials -->
+    <path d="M417.6 126.2V118.4H419.6V126.2Z" fill="url(#gWall)" stroke-width=".7"/>
+    <path d="M417.2 118.4C417.2 116.2 418 115 418.6 113.6C419.2 115 420 116.2 420 118.4Z" fill="url(#gDome)" stroke-width=".8"/>
+    <path d="M418.6 113.6v-2.4M418.6 111.6" stroke-width=".55"/>
+    <path d="M476.4 126.2V118.4H478.4V126.2Z" fill="url(#gWall)" stroke-width=".7"/>
+    <path d="M476 118.4C476 116.2 476.8 115 477.4 113.6C478 115 478.8 116.2 478.8 118.4Z" fill="url(#gDome)" stroke-width=".8"/>
+    <path d="M477.4 113.6v-2.4" stroke-width=".55"/>
+
+    <!-- second storey -->
+    <path d="M428 126.2V106H468V126.2Z" fill="url(#gWall)"/>
+    <rect x="428" y="106" width="40" height="20.2" fill="url(#pBrick)" stroke="none" opacity=".22"/>
+    <path d="M428 106V126.2M468 106V126.2" stroke-width="1.25"/>
+    <path d="M428 107.2H468M428 124.4H468" stroke-width=".55" opacity=".65"/>
+    <!-- three arched jali windows -->
+    <path d="M430 122.4V113.6C430 110.8 431.8 108.8 434 106.8C436.2 108.8 438 110.8 438 113.6V122.4Z" fill="url(#pJaliDark)" stroke-width="1.05"/>
+    <path d="M431.6 122.4V114C431.6 112 432.6 110.6 434 109.4C435.4 110.6 436.4 112 436.4 114V122.4" stroke="#F0D9A8" stroke-width=".48" opacity=".75"/>
+    <path d="M444 122.4V113.6C444 110.8 445.8 108.8 448 106.8C450.2 108.8 452 110.8 452 113.6V122.4Z" fill="url(#pJaliDark)" stroke-width="1.05"/>
+    <path d="M445.6 122.4V114C445.6 112 446.6 110.6 448 109.4C449.4 110.6 450.4 112 450.4 114V122.4" stroke="#F0D9A8" stroke-width=".48" opacity=".75"/>
+    <path d="M458 122.4V113.6C458 110.8 459.8 108.8 462 106.8C464.2 108.8 466 110.8 466 113.6V122.4Z" fill="url(#pJaliDark)" stroke-width="1.05"/>
+    <path d="M459.6 122.4V114C459.6 112 460.6 110.6 462 109.4C463.4 110.6 464.4 112 464.4 114V122.4" stroke="#F0D9A8" stroke-width=".48" opacity=".75"/>
+    <path d="M429 122.4H439M443 122.4H453M457 122.4H467" stroke-width=".7"/>
+    <use href="#rosette" transform="translate(441 115.6) scale(.55)"/>
+    <use href="#rosette" transform="translate(455 115.6) scale(.55)"/>
+    <!-- second storey cornice -->
+    <path d="M425.2 103.4H470.8V106.2H425.2Z" fill="url(#gTrim)" stroke-width="1.1"/>
+    <path d="M427.4 106.2v1.4M430.4 106.2v1.4M433.4 106.2v1.4M436.4 106.2v1.4M439.4 106.2v1.4M442.4 106.2v1.4M445.4 106.2v1.4M448.4 106.2v1.4M451.4 106.2v1.4M454.4 106.2v1.4M457.4 106.2v1.4M460.4 106.2v1.4M463.4 106.2v1.4M466.4 106.2v1.4M469.4 106.2v1.4" stroke-width=".45" opacity=".6"/>
+
+    <!-- side chhatris (left drawn, right mirrored) -->
+    <g id="sideChhatriFig">
+      <path d="M415.8 121.4H427.2V123.6H415.8Z" fill="url(#gTrim)" stroke-width="1.0"/>
+      <path d="M418.3 121.4V110.6M424.7 121.4V110.6" stroke-width="1.05"/>
+      <path d="M421.5 121.4V111.6" stroke="#8A6025" stroke-width=".6"/>
+      <rect x="418.3" y="111" width="6.4" height="10.4" fill="url(#pJaliDark)" opacity=".72" stroke-width=".5"/>
+      <path d="M418.3 114.8C419.4 113.6 420.6 113 421.5 112.6C422.4 113 423.6 113.6 424.7 114.8" stroke="#F0D9A8" stroke-width=".5"/>
+      <path d="M415.2 110.6H427.8V112.8H415.2Z" fill="url(#gTrim)" stroke-width="1.0"/>
+      <path d="M417.8 108.4H425.2V110.6H417.8Z" fill="url(#gWall)" stroke-width=".85"/>
+      <path d="M417.8 108.4C417.8 103.8 419.4 101.2 421.5 98.2C423.6 101.2 425.2 103.8 425.2 108.4Z" fill="url(#gDome)" stroke-width="1.1"/>
+      <path d="M419.2 108C419.2 104.6 420 102.4 421.5 100.4C423 102.4 423.8 104.6 423.8 108" stroke="#7A511A" stroke-width=".45" opacity=".7"/>
+      <path d="M421.5 98.2V92" stroke-width="1.1"/>
+      <circle cx="421.5" cy="93.5" r="1.25" fill="#D9B268" stroke-width="1.1"/>
+      <circle cx="421.5" cy="91.5" r=".75" fill="#D9B268" stroke-width="1.12"/>
+      <path d="M421.5 90.8l.9-2.2" stroke-width=".7"/>
+    </g>
+    <use href="#sideChhatriFig" x="53"/>
+
+    <!-- grand central chhatri -->
+    <path d="M435.2 100.6H460.8V103.2H435.2Z" fill="url(#gTrim)" stroke-width="1.05"/>
+    <path d="M437.4 100.6v2.6M440 100.6v2.6M442.6 100.6v2.6M445.2 100.6v2.6M447.8 100.6v2.6M450.4 100.6v2.6M453 100.6v2.6M455.6 100.6v2.6M458.2 100.6v2.6" stroke-width=".45" opacity=".6"/>
+    <path d="M438.6 100.6V88.6M443.2 100.6V88.6M452.8 100.6V88.6M457.4 100.6V88.6" stroke-width="1.1"/>
+    <rect x="438.6" y="89.4" width="18.8" height="11.2" fill="url(#pJaliDark)" opacity=".74" stroke-width=".6"/>
+    <path d="M438.6 92.6C440.8 90.4 444.4 89.4 448 89.2C451.6 89.4 455.2 90.4 457.4 92.6" stroke="#F0D9A8" stroke-width=".6"/>
+    <path d="M448 88.6V100.6M443.2 93.6C443.8 91.8 445.6 90.6 448 90.6C450.4 90.6 452.2 91.8 452.8 93.6" stroke="#8A6025" stroke-width=".55"/>
+    <path d="M434.6 88.6H461.4V91.2H434.6Z" fill="url(#gTrim)" stroke-width="1.1"/>
+    <path d="M437 88.6v2.6M439.6 88.6v2.6M442.2 88.6v2.6M444.8 88.6v2.6M447.4 88.6v2.6M450 88.6v2.6M452.6 88.6v2.6M455.2 88.6v2.6M457.8 88.6v2.6M460.2 88.6v2.6" stroke-width=".45" opacity=".6"/>
+    <path d="M439 86H457V88.6H439Z" fill="url(#gWall)" stroke-width=".95"/>
+    <path d="M439 86C439 76.4 442.6 71.4 448 65C453.4 71.4 457 76.4 457 86Z" fill="url(#gDome)" stroke-width="1.35"/>
+    <path d="M442.8 85.6C442.8 78.6 445.4 74.4 448 71C450.6 74.4 453.2 78.6 453.2 85.6" stroke="#7A511A" stroke-width=".55" opacity=".7"/>
+    <path d="M448 70C447.2 75.6 447.2 80.6 448 85.8" stroke="#7A511A" stroke-width=".5" opacity=".55"/>
+    <path d="M448 65V56.2" stroke-width="1.25"/>
+    <circle cx="448" cy="57.8" r="1.8" fill="#D9B268" stroke-width="1.17"/>
+    <circle cx="448" cy="54.8" r="1" fill="#D9B268" stroke-width="1.15"/>
+    <path d="M448 53.9l1.2-2.6" stroke-width=".8"/>
+    <!-- haveli shading -->
+    <path d="M472.6 152H478V154H472.6Z" fill="url(#gShade)" stroke="none" opacity=".5"/>
+    <path d="M462.5 106.6H468V126.2H462.5Z" fill="url(#gShade)" stroke="none" opacity=".35"/>
+    <path d="M470 158H480V182H470Z" fill="url(#gShade)" stroke="none" opacity=".4"/>
+  </g>
+<!-- ================= TEMPLE (right of haveli) ================= -->
+  <g stroke="#6E4716" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- steps & platform -->
+    <path d="M484 180H508V182.6H484Z" fill="url(#gTrim)" stroke-width=".95"/>
+    <path d="M481 182.6H511V185H481Z" fill="url(#gWallWarm)" stroke-width=".95"/>
+    <path d="M480 185H512V187.2H480Z" fill="url(#gStoneG)" stroke-width=".95"/>
+    <path d="M488 181.2H504M486 183.8H506M485 186.2H507" stroke-width=".45" opacity=".55"/>
+    <!-- curvilinear shikhara -->
+    <path d="M490.8 158C490.6 148 491.8 137 494.2 125C495 121.6 497 121.6 497.8 125C500.2 137 501.4 148 501.2 158Z" fill="url(#gWallWarm)" stroke-width="1.15"/>
+    <path d="M494.2 126C493.4 136 492.8 146 492.8 156M497.8 126C498.6 136 499.2 146 499.2 156" stroke-width=".55" opacity=".75"/>
+    <path d="M496 123.6V156" stroke-width=".5" opacity=".6"/>
+    <path d="M491.2 150Q496 152.4 500.8 150M491.8 144Q496 146.4 500.2 144M492.8 138Q496 140.2 499.2 138M493.8 132Q496 133.8 498.2 132M494.6 127Q496 128.2 497.4 127" stroke-width=".65" opacity=".85"/>
+    <path d="M491.4 150.4L491.8 144M492 144.4L492.8 138M493 138.4L493.8 132M494 132.4L494.6 127M500.6 150.4L500.2 144M500 144.4L499.2 138M499 138.4L498.2 132M498 132.4L497.4 127" stroke-width=".45" opacity=".65"/>
+    <path d="M494.8 144.6C494.8 142 495.2 140.6 496 139.8C496.8 140.6 497.2 142 497.2 144.6Z" fill="url(#pJaliDark)" stroke-width=".55"/>
+    <!-- amalaka & kalash -->
+    <ellipse cx="496" cy="119.4" rx="5" ry="2.1" fill="url(#gTrim)" stroke-width=".95"/>
+    <path d="M493 118.4V120.4M494.6 117.9V120.9M496 117.6V121.2M497.4 117.9V120.9M499 118.4V120.4" stroke-width=".45" opacity=".7"/>
+    <ellipse cx="496" cy="116" rx="2.4" ry="1.4" fill="url(#gTrim)" stroke-width=".8"/>
+    <circle cx="496" cy="113.2" r="1.6" fill="url(#gDome)" stroke-width=".8"/>
+    <circle cx="496" cy="110.5" r=".9" fill="url(#gDome)" stroke-width=".75"/>
+    <path d="M496 110V106.2" stroke-width=".85"/>
+    <!-- mandapa -->
+    <path d="M486 180V159H506V180Z" fill="url(#gWall)" stroke-width="1.1"/>
+    <rect x="486" y="159" width="20" height="21" fill="url(#pBrick)" stroke="none" opacity=".25"/>
+    <rect x="488.2" y="162.6" width="15.6" height="17.4" fill="url(#pJaliDark)" opacity=".86" stroke="none"/>
+    <path d="M487 180V160.6M493 180V160.6M499 180V160.6M505 180V160.6" stroke-width="1.05"/>
+    <path d="M486.4 161.4h19.2M486.4 165h19.2M486.4 178.2h19.2" stroke-width=".6"/>
+    <path d="M487 164.8Q490 161.6 493 164.8M493 164.8Q496 161.6 499 164.8M499 164.8Q502 161.6 505 164.8" stroke-width=".85"/>
+    <path d="M486.2 167.6h19.6" stroke-width=".5" opacity=".7"/>
+    <!-- sloping mandapa roof -->
+    <path d="M484.4 159.4L487.4 153.4H504.6L507.6 159.4Z" fill="url(#gTile)" stroke-width="1.05"/>
+    <path d="M486.4 156.4H505.6M485.4 158.2H506.6" stroke-width=".6" opacity=".7"/>
+    <path d="M489.4 153.4L488.4 159.4M493.4 153.4L493 159.4M497.4 153.4L497.4 159.4M501.4 153.4L501.8 159.4M505.4 153.4L506.4 159.4" stroke-width=".5" opacity=".65"/>
+    <path d="M496 153.4V150.6" stroke-width=".8"/>
+    <circle cx="496" cy="149.6" r="1.1" fill="#D9B268" stroke-width=".8"/>
+    <path d="M480 180V182.6M480 185V187.2" stroke-width=".7"/>
   </g>
 
-  <!-- ================= PEDESTAL / ENGRAVED BASELINE ACCENTS ================= -->
-  <g fill="none" stroke="#A57E39" stroke-width=".7" stroke-opacity=".5">
-    <path d="M232 188h58M232 192h50M300 188h84M392 188h46M392 192h40"/>
-    <path d="M146 188h36M150 192h28M480 188h24"/>
+  <!-- ================= GROUND FINISH ================= -->
+  <g fill="none" stroke="#A87E3E" stroke-width=".7" stroke-linecap="round" opacity=".7">
+    <path d="M11 186.4c.6-2.6 1.4-4.2 2.4-5.4M12.6 186.6c-.4-2 -.4-3.6 .2-5M14 186.6c.8-2 1.8-3.4 3-4.4"/>
+    <path d="M143.6 186c.5-2 1.2-3.4 2-4.4M145 186c.7-1.8 1.6-3 2.8-3.8"/>
+    <path d="M258 186.2c.5-2 1.2-3.4 2-4.4M259.4 186.2c.7-1.8 1.6-3 2.8-3.8"/>
+    <path d="M408 186.4c.5-2 1.2-3.4 2-4.4M409.4 186.4c.7-1.8 1.6-3 2.8-3.8M411 186.6c.6-1.8 1.4-3 2.4-3.8"/>
   </g>
-
-  <!-- ================= ENGRAVED SHADING & FINE DETAILS ================= -->
-  <g fill="none" stroke="#7A511A" stroke-linecap="round">
-    <!-- clock tower: shade side + masonry courses -->
-    <path d="M96 80h3.4V117H96ZM96 124h3.4v54H96Z" fill="#D9B36A" fill-opacity=".35" stroke="none"/>
-    <path d="M97.4 86v24M95 130h4M95 136h4M95 142h4M95 170h4M95 176h4" stroke-width=".6" stroke-opacity=".6"/>
-    <path d="M77 150c3-2 6-2 9 0M78 154c2.6-1.6 5.4-1.6 8 0M78 162c2.6-1.6 5.4-1.6 8 0M78 166c2.6-1.6 5.4-1.6 8 0" stroke-width=".55" stroke-opacity=".5"/>
-    <!-- fort wall: engraved bricks -->
-    <path d="M66 156h4M72 160h4M78 156h3M96 156h4M102 160h4M106 156h3M68 168h4M74 172h4M96 168h4M102 172h4M106 168h3" stroke-width=".55" stroke-opacity=".5"/>
-
-    <!-- Teen Darwaza: frieze, arch scallops, steps, shade -->
-    <path d="M118 122H224" stroke-width=".7" stroke-opacity=".55"/>
-    <path d="M122 122l3 2.4 3-2.4 3 2.4 3-2.4 3 2.4 3-2.4M154 122l3 2.4 3-2.4 3 2.4 3-2.4 3 2.4 3-2.4 3 2.4 3-2.4 3 2.4 3-2.4M198 122l3 2.4 3-2.4 3 2.4 3-2.4 3 2.4 3-2.4 3 2.4 3-2.4" stroke-width=".65" stroke-opacity=".7"/>
-    <path d="M158 146c2-4 6-7 10-9M170 141c1-3 1-6 0-9M182 146c-2-4-6-7-10-9M162 156c1-4 4-7 7-9M180 156c-1-4-4-7-7-9" stroke-width=".55" stroke-opacity=".6"/>
-    <path d="M186 121h40v57h-4V122Z" fill="#D9B36A" fill-opacity=".28" stroke="none"/>
-    <path d="M148 150h-4M148 156h-4M148 162h-4M194 150h4M194 156h4M194 162h4" stroke-width=".55" stroke-opacity=".55"/>
-    <!-- side niche lamps -->
-    <path d="M146 126v4M144.6 128.4h2.8l-1.4 2.2ZM198 126v4M196.6 128.4h2.8l-1.4 2.2Z" stroke-width=".6"/>
-    <!-- steps -->
-    <path d="M140 184h62M134 188h74M130 192h82" stroke-width=".8" stroke-opacity=".65"/>
-    <path d="M146 185.6h50M140 189.6h62" stroke-width=".45" stroke-opacity=".5"/>
-
-    <!-- Jhulta Minara: fluting, balcony brackets, base steps -->
-    <path d="M251.4 112v88M254 112v88M257 112v88M260 112v88M279.4 112v88M282 112v88M285 112v88M288 112v88" stroke-width=".45" stroke-opacity=".5"/>
-    <path d="M248 148l2 3M252 148l2 3M258 148l2 3M262 148l2 3M276 148l2 3M280 148l2 3M286 148l2 3M290 148l2 3" stroke-width=".55" stroke-opacity=".6"/>
-    <path d="M247 132h16M276 132h16" stroke-width=".5" stroke-opacity=".55"/>
-    <path d="M264 104h16v2h-16ZM264 120h16v2h-16Z" fill="#D9B36A" fill-opacity=".3" stroke="none"/>
-    <path d="M244 184h50M248 188h42" stroke-width=".8" stroke-opacity=".65"/>
-
-    <!-- Sidi Saiyyed: jali highlights, panel dots, shade -->
-    <path d="M358 128h24v50h-3v-48Z" fill="#D9B36A" fill-opacity=".3" stroke="none"/>
-    <path d="M340 156l4-4M342 160l6-6M342 168l8-8M342 176l8-8M356 156l-4 4M356 164l-6 6M356 172l-8 8" stroke-width=".5" stroke-opacity=".55"/>
-    <path d="M316 154l3 2.4 3-2.4 3 2.4 3-2.4M370 154l3 2.4 3-2.4 3 2.4 3-2.4" stroke-width=".6" stroke-opacity=".7"/>
-    <path d="M312 128h72" stroke-width=".55" stroke-dasharray="1.5 2.6" stroke-opacity=".6"/>
-    <path d="M302 142h2v34h-2ZM390 142h2v34h-2Z" fill="#D9B36A" fill-opacity=".35" stroke="none"/>
-
-    <!-- Grand Haveli: carved bands, brackets, shade side, jharokha detail -->
-    <path d="M474 132h8v44h-3v-42Z" fill="#D9B36A" fill-opacity=".35" stroke="none"/>
-    <path d="M414 108h60" stroke-width=".6" stroke-dasharray="2 2.4" stroke-opacity=".65"/>
-    <path d="M408 132h76M412 146h68" stroke-width=".7" stroke-opacity=".5"/>
-    <path d="M409 134l3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6" stroke-width=".55" stroke-opacity=".65"/>
-    <path d="M421 127l-2-4M426 127l-2-4M431 127l-2-4M435 127l-2-4M439 127l-2-4M455 127l-2-4M460 127l-2-4M465 127l-2-4M469 127l-2-4M473 127l-2-4" stroke-width=".55" stroke-opacity=".6"/>
-    <path d="M442 155h4M442 160h4M442 165h4M442 170h4M442 175h4" stroke-width=".5" stroke-opacity=".55"/>
-    <path d="M429 158c2-2 5-2 7 0M452 158c2-2 5-2 7 0" stroke-width=".55" stroke-opacity=".6"/>
-    <path d="M489 184h50M493 188h42" stroke-width=".8" stroke-opacity=".6"/>
-
-    <!-- rear skyline hints & low roofs for depth -->
-    <path d="M104 164h4v18h-4ZM224 156h4v24h-4ZM386 162h4v18h-4Z" fill="#E4C68C" fill-opacity=".55" stroke="none"/>
-    <path d="M102 164h7M222 156h7M384 162h7" stroke-width=".8" stroke-opacity=".55"/>
-
-    <!-- ground foliage: tufts, leaves, pebbles -->
-    <path d="M28 186c1-5 3-8 5-10M36 186c0-4 2-7 4-9M52 186c1-5 3-7 5-9M58 186c1-4 2-6 4-8M98 186c1-4 2-7 4-9M162 186c1-4 2-7 4-9M190 186c1-4 2-7 4-9M244 186c1-4 2-7 4-9M292 186c1-4 2-7 4-9M348 186c1-4 2-7 4-9M394 186c1-4 2-7 4-9M430 186c1-4 2-7 4-9M486 186c1-4 2-7 4-9M506 186c1-4 2-7 4-9" stroke-width=".8" stroke-opacity=".7"/>
-    <path d="M30 184c-2-2-4-3-6-2M38 183c2-2 4-2 6-1M54 184c-2-2-4-2-6-1M100 184c-2-2-4-3-6-2M164 184c-2-2-4-3-6-2M192 183c2-2 4-2 6-1M246 184c-2-2-4-2-6-1M294 184c1-2 3-3 5-2M350 184c-2-2-4-2-6-1M396 183c2-2 4-2 6-1M432 184c-2-2-4-3-6-2M488 183c2-2 4-2 6-1M508 184c-2-2-4-3-6-2" stroke-width=".6" stroke-opacity=".6"/>
-    <circle cx="80" cy="188" r="1" fill="#B98A3C" stroke="none"/>
-    <circle cx="140" cy="190" r="1.2" fill="#B98A3C" stroke="none"/>
-    <circle cx="226" cy="189" r="1" fill="#B98A3C" stroke="none"/>
-    <circle cx="272" cy="191" r="1.1" fill="#B98A3C" stroke="none"/>
-    <circle cx="332" cy="190" r="1" fill="#B98A3C" stroke="none"/>
-    <circle cx="412" cy="189" r="1.2" fill="#B98A3C" stroke="none"/>
-    <circle cx="458" cy="191" r="1" fill="#B98A3C" stroke="none"/>
-  </g>
-
-  <!-- subtle engraving dot halo around skyline -->
-  <g fill="#B78C3F" fill-opacity=".5">
-    <circle cx="56" cy="96" r=".9"/>
-    <circle cx="108" cy="58" r=".8"/>
-    <circle cx="172" cy="86" r=".8"/>
-    <circle cx="268" cy="78" r=".8"/>
-    <circle cx="316" cy="66" r=".8"/>
-    <circle cx="334" cy="96" r=".9"/>
-    <circle cx="398" cy="78" r=".8"/>
-    <circle cx="468" cy="46" r=".8"/>
-    <circle cx="496" cy="96" r=".8"/>
+  <g fill="none" stroke="#B78C48" stroke-width=".6" stroke-linecap="round" opacity=".5">
+    <path d="M24 190.8c10-2 22-2 32 0M72 191.8c8-1.4 16-1.4 24 0M118 191c12-2 26-2 38 0M182 191.6c14-1.8 30-1.8 44 0M250 190.8c10-1.6 22-1.6 32 0M318 191.6c12-1.8 26-1.8 38 0M382 191c12-2 26-2 38 0M446 191.8c10-1.6 22-1.6 32 0M492 191c6-1.2 14-1.2 20 0"/>
   </g>
 </svg>

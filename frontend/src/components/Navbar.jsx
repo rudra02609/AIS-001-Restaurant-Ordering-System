@@ -108,7 +108,7 @@ export default function Navbar() {
         aria-hidden="true"
       />
       <div className="site-nav__inner">
-        <Logo heritage header />
+        <Logo dark />
         <nav className="site-nav__links" aria-label="Primary">
           {links.map((link, index) => (
             <Fragment key={link.label}>

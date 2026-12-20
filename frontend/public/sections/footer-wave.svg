@@ -62,17 +62,4 @@
   <!-- fine lower flourish -->
   <path d="M0 92C130 78 240 72 360 86C480 100 560 118 700 116C840 114 920 90 1050 80C1190 70 1320 78 1440 90" fill="none" stroke="url(#fwGoldSoft)" stroke-width="1.2"/>
   <path d="M0 100C134 90 240 86 360 98C480 110 562 124 700 122C840 120 922 100 1052 92C1190 84 1320 90 1440 100" fill="none" stroke="#C29343" stroke-width=".7" stroke-opacity=".45"/>
-
-  <g fill="#D4AF67" opacity=".7">
-    <circle cx="168" cy="42" r="1.5"/>
-    <circle cx="512" cy="88" r="1.4"/>
-    <circle cx="820" cy="70" r="1.5"/>
-    <circle cx="1150" cy="40" r="1.4"/>
-    <circle cx="1372" cy="68" r="1.3"/>
-  </g>
-  <g fill="#FFF6DE" opacity=".8">
-    <path d="M300 30l1.6 3.4l3.4 1.6l-3.4 1.6L300 40l-1.6-3.4L295 35l3.4-1.6Z"/>
-    <path d="M930 46l1.4 3l3 1.4l-3 1.4l-1.4 3l-1.4-3l-3-1.4l3-1.4Z"/>
-    <path d="M1236 34l1.2 2.6l2.6 1.2l-2.6 1.2l-1.2 2.6l-1.2-2.6l-2.6-1.2l2.6-1.2Z"/>
-  </g>
 </svg>
