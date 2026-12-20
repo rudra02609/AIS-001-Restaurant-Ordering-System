@@ -6063,7 +6063,7 @@ html.reduce-motion *::after {
   background: var(--sf-ivory);
   color: var(--sf-ink);
   font-family: var(--sans);
-  scroll-margin-top: 100px;
+  scroll-margin-top: calc(var(--nav-offset, 100px) + 18px);
 }
 
 .site-footer__backdrop {
@@ -6092,7 +6092,7 @@ html.reduce-motion *::after {
   z-index: 1;
   display: block;
   width: 100%;
-  height: 84px;
+  height: 72px;
   object-fit: fill;
   pointer-events: none;
   user-select: none;
@@ -6100,10 +6100,10 @@ html.reduce-motion *::after {
 
 .site-footer__leaves {
   position: absolute;
-  top: 4px;
+  top: 0;
   z-index: 4;
   display: block;
-  width: clamp(160px, 17vw, 252px);
+  width: clamp(140px, 15.5vw, 228px);
   height: auto;
   opacity: 0.92;
   pointer-events: none;
@@ -6133,12 +6133,12 @@ html.reduce-motion *::after {
   grid-template-columns: 330px minmax(0, 1fr) minmax(0, 470px);
   align-items: center;
   column-gap: 26px;
-  padding: 76px 0 20px;
+  padding: 96px 0 20px;
 }
 
 .site-footer__art {
   position: relative;
-  width: 100%;
+  width: calc(100% + 50px);
   margin-left: -64px;
   align-self: end;
   padding-bottom: 4px;
@@ -6461,10 +6461,11 @@ html.reduce-motion *::after {
   .site-footer__main {
     grid-template-columns: 268px minmax(0, 1fr);
     row-gap: 18px;
-    padding: 70px 0 18px;
+    padding: 82px 0 18px;
   }
 
   .site-footer__art {
+    width: calc(100% + 40px);
     margin-left: -40px;
   }
 
@@ -6713,12 +6714,12 @@ html.reduce-motion *::after {
   }
 
   .site-footer .site-footer__wave {
-    height: 58px;
+    height: 54px;
   }
 
   .site-footer__leaves {
     top: 0;
-    width: 132px;
+    width: 120px;
   }
 
   .site-footer .site-footer__inner {
@@ -6728,7 +6729,7 @@ html.reduce-motion *::after {
   .site-footer__main {
     grid-template-columns: 1fr;
     row-gap: 14px;
-    padding: 50px 0 16px;
+    padding: 78px 0 16px;
   }
 
   .site-footer__art {
@@ -6893,11 +6894,11 @@ html.reduce-motion *::after {
   }
 
   .site-footer .site-footer__wave {
-    height: 46px;
+    height: 42px;
   }
 
   .site-footer__main {
-    padding-top: 42px;
+    padding-top: 64px;
   }
 
   .site-footer__title {
