@@ -1,3 +1,5 @@
+import { resolveDishImage } from './dishImages'
+
 export const TAX_RATE = 0.05
 export const DELIVERY_FEE = 45
 
@@ -281,7 +283,7 @@ export const homeFavorites = [
     name: 'Khandvi',
     price: 149,
     description: 'Soft gram-flour rolls with mustard seeds and fresh coconut.',
-    image: '/images/fav-khandvi.jpg',
+    image: resolveDishImage('khandvi', '/images/fav-khandvi.jpg'),
     meta: 'Six pieces · Coconut & mustard',
   },
   {
@@ -289,18 +291,18 @@ export const homeFavorites = [
     name: 'Fafda-Jalebi',
     price: 169,
     description: 'Crisp ribbons of fafda, paired with syrupy spirals.',
-    image: '/images/fav-fafda-jalebi.jpg',
+    image: resolveDishImage('fafda-jalebi', '/images/fav-fafda-jalebi.jpg'),
     meta: 'The classic pairing',
   },
 ]
 
 export const homeCategories = [
-  { slug: 'gujarati-nasta', name: 'Gujarati Nasta', count: 4, image: '/images/cat-gujarati-nasta.jpg' },
-  { slug: 'breakfast', name: 'Breakfast', count: 4, image: '/images/cat-breakfast.jpg' },
-  { slug: 'snacks', name: 'Snacks', count: 4, image: '/images/cat-snacks.jpg' },
-  { slug: 'meals', name: 'Meals', count: 3, image: '/images/cat-meals.jpg' },
-  { slug: 'drinks', name: 'Drinks', count: 4, image: '/images/cat-drinks.jpg' },
-  { slug: 'sweets', name: 'Sweets', count: 3, image: '/images/cat-sweets.jpg' },
+  { slug: 'gujarati-nasta', name: 'Gujarati Nasta', count: 4, image: resolveDishImage('khandvi') },
+  { slug: 'breakfast', name: 'Breakfast', count: 4, image: resolveDishImage('poha') },
+  { slug: 'snacks', name: 'Snacks', count: 4, image: resolveDishImage('samosa') },
+  { slug: 'meals', name: 'Meals', count: 3, image: resolveDishImage('gujarati-thali') },
+  { slug: 'drinks', name: 'Drinks', count: 4, image: resolveDishImage('masala-chaas') },
+  { slug: 'sweets', name: 'Sweets', count: 3, image: resolveDishImage('mohanthal') },
 ]
 
 export const guestNotes = [

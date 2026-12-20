@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 236" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="hpGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7E8C1"/>
+      <stop offset=".4" stop-color="#E0BE76"/>
+      <stop offset=".78" stop-color="#C4953F"/>
+      <stop offset="1" stop-color="#A87A2F"/>
+    </linearGradient>
+    <linearGradient id="hpSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF0D5" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#D7AE5E" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="hpDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A87B31"/>
+      <stop offset="1" stop-color="#7E591E"/>
+    </linearGradient>
+    <g id="hpWindow">
+      <path d="M0 26V12C0 5 4 1 8 -2C12 1 16 5 16 12V26Z" fill="#8C6325" fill-opacity=".36" stroke="#8C6325" stroke-width="1"/>
+      <path d="M4 26V12C4 8 6 6 8 4C10 6 12 8 12 12V26" stroke="#F6E4B8" stroke-opacity=".55" stroke-width=".6"/>
+    </g>
+  </defs>
+
+  <g stroke="#916725" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Distant birds -->
+    <g fill="none" stroke="#8C6325" stroke-width="1.1" stroke-opacity=".8">
+      <path d="M268 32c4-5 8-6 12-3c4-3 8-2 12 3"/>
+      <path d="M294 46c3-4 6-5 9-2c3-3 6-2 9 2"/>
+      <path d="M76 42c3-4 6-5 9-2c3-3 6-2 9 2"/>
+    </g>
+
+    <!-- Minaret left -->
+    <g>
+      <path d="M42 198V96H58V198Z" fill="url(#hpGold)"/>
+      <path d="M42 92C42 82 46 76 50 70C54 76 58 82 58 92Z" fill="url(#hpGold)"/>
+      <path d="M50 70V58" stroke-width="1.2"/>
+      <circle cx="50" cy="56" r="2.4" fill="url(#hpGold)"/>
+      <path d="M38 110H62V116H38ZM37 142H63V148H37ZM36 172H64V178H36Z" fill="url(#hpSoft)"/>
+      <path d="M38 116l4 4l4-4l4 4l4-4l4 4l4-4M37 148l4 4l5-4l4 4l5-4l4 4l4-4M36 178l5 4l6-4l5 4l6-4l5 4" fill="none" stroke-width=".7" stroke-opacity=".8"/>
+      <path d="M46 122V140M54 122V140M46 154V170M54 154V170" stroke-width=".65" stroke-opacity=".75"/>
+      <path d="M44 198V182H56V198Z" fill="#8C6325" fill-opacity=".3"/>
+    </g>
+
+    <!-- Minaret right -->
+    <g>
+      <path d="M322 198V92H338V198Z" fill="url(#hpGold)"/>
+      <path d="M322 88C322 78 326 72 330 66C334 72 338 78 338 88Z" fill="url(#hpGold)"/>
+      <path d="M330 66V54" stroke-width="1.2"/>
+      <circle cx="330" cy="52" r="2.4" fill="url(#hpGold)"/>
+      <path d="M318 106H342V112H318ZM317 138H343V144H317ZM316 168H344V174H316Z" fill="url(#hpSoft)"/>
+      <path d="M318 112l4 4l4-4l4 4l4-4l4 4l4-4M317 144l4 4l5-4l4 4l5-4l4 4l4-4M316 174l5 4l6-4l5 4l6-4l5 4" fill="none" stroke-width="1.1" stroke-opacity=".8"/>
+      <path d="M326 118V136M334 118V136M326 150V166M334 150V166" stroke-width=".65" stroke-opacity=".75"/>
+      <path d="M324 198V180H336V198Z" fill="#8C6325" fill-opacity=".3"/>
+    </g>
+
+    <!-- Side chhatris -->
+    <g>
+      <path d="M100 168V144H146V168Z" fill="url(#hpGold)"/>
+      <path d="M98 144C98 126 108 116 120 108C125 104 129 98 132 88C135 98 139 104 144 108C156 116 164 126 164 144Z" fill="url(#hpGold)"/>
+      <path d="M132 88V72" stroke-width="1.2"/>
+      <circle cx="132" cy="70" r="2.4" fill="url(#hpGold)"/>
+      <path d="M103 168V152C103 145 106 140 110 137C114 140 117 145 117 152V168Z" fill="#8C6325" fill-opacity=".32"/>
+      <path d="M131 168V152C131 145 134 140 138 137C142 140 145 145 145 152V168Z" fill="#8C6325" fill-opacity=".32"/>
+      <path d="M132 100C130 118 126 130 120 140M132 100C134 118 138 130 144 140" fill="none" stroke="#FFF1D0" stroke-opacity=".5" stroke-width=".8"/>
+      <path d="M94 168H152" stroke-width="1.4"/>
+    </g>
+    <g>
+      <path d="M216 168V144H262V168Z" fill="url(#hpGold)"/>
+      <path d="M214 144C214 126 222 116 232 108C237 104 241 98 244 88C247 98 251 104 256 108C268 116 278 126 278 144Z" fill="url(#hpGold)"/>
+      <path d="M244 88V72" stroke-width="1.2"/>
+      <circle cx="244" cy="70" r="2.4" fill="url(#hpGold)"/>
+      <path d="M221 168V152C221 145 224 140 228 137C232 140 235 145 235 152V168Z" fill="#8C6325" fill-opacity=".32"/>
+      <path d="M249 168V152C249 145 252 140 256 137C260 140 263 145 263 152V168Z" fill="#8C6325" fill-opacity=".32"/>
+      <path d="M244 100C242 118 238 130 232 140M244 100C246 118 250 130 256 140" fill="none" stroke="#FFF1D0" stroke-opacity=".5" stroke-width="1.3"/>
+      <path d="M208 168H268" stroke-width="1.4"/>
+    </g>
+
+    <!-- Side wings -->
+    <path d="M58 198V170H100V198Z" fill="url(#hpSoft)"/>
+    <path d="M262 198V170H312V198Z" fill="url(#hpSoft)"/>
+    <use href="#hpWindow" x="68" y="172" transform="scale(.95) translate(4 9)"/>
+    <use href="#hpWindow" x="272" y="172"/>
+    <use href="#hpWindow" x="294" y="172"/>
+    <path d="M56 170H100M262 170H314" stroke-width="1.4"/>
+
+    <!-- Central dome -->
+    <path d="M190 46V58" stroke-width="1.4"/>
+    <path d="M184 52C187 47 193 47 196 52" fill="none" stroke-width="1.2"/>
+    <circle cx="190" cy="44" r="2.8" fill="url(#hpGold)"/>
+    <path d="M148 152C142 126 150 102 166 87C176 78 184 68 190 46C196 68 204 78 214 87C230 102 238 126 232 152Z" fill="url(#hpGold)"/>
+    <path d="M158 152C154 128 162 108 176 94C182 88 187 80 190 68" fill="none" stroke="#FFF3D6" stroke-opacity=".62" stroke-width="1.4"/>
+    <path d="M190 52C190 92 180 122 168 138C162 146 158 150 158 152M190 52C190 92 200 122 212 138C218 146 222 150 222 152" fill="none" stroke="#8C6325" stroke-opacity=".65" stroke-width=".8"/>
+    <path d="M190 58V152" fill="none" stroke="#8C6325" stroke-opacity=".5" stroke-width=".75"/>
+    <path d="M144 152C162 144 174 141 190 141C206 141 218 144 236 152" fill="none" stroke="#7E591E" stroke-width="1.2"/>
+    <path d="M142 152H238V160H142Z" fill="url(#hpSoft)"/>
+    <path d="M148 156H232" stroke-width=".7" stroke-dasharray="2 4" stroke-opacity=".8"/>
+
+    <!-- Main facade -->
+    <rect x="84" y="158" width="212" height="40" fill="url(#hpSoft)"/>
+    <path d="M82 160H298" stroke-width="1.8"/>
+    <path d="M82 166H298" stroke-width="1.1"/>
+    <path d="M88 166V158M100 166V158M112 166V158M124 166V158M136 166V158M148 166V158M160 166V158M172 166V158M184 166V158M196 166V158M208 166V158M220 166V158M232 166V158M244 166V158M256 166V158M268 166V158M280 166V158M292 166V158" stroke-width=".65" stroke-opacity=".8"/>
+
+    <!-- Arcade -->
+    <g>
+      <path d="M96 198V178C96 170 102 166 108 164C114 166 120 170 120 178V198Z" fill="#8C6325" fill-opacity=".34"/>
+      <path d="M130 198V178C130 170 136 166 142 164C148 166 154 170 154 178V198Z" fill="#8C6325" fill-opacity=".34"/>
+      <path d="M164 198V178C164 170 174 164 190 160C206 164 216 170 216 178V198Z" fill="#8C6325" fill-opacity=".4"/>
+      <path d="M226 198V178C226 170 232 166 238 164C244 166 250 170 250 178V198Z" fill="#8C6325" fill-opacity=".34"/>
+      <path d="M260 198V178C260 170 266 166 272 164C278 166 284 170 284 178V198Z" fill="#8C6325" fill-opacity=".34"/>
+      <path d="M91 198V174M125 198V174M159 198V170M221 198V174M255 198V174M289 198V174" stroke-width="1.7"/>
+      <path d="M101 198V180M147 198V180M233 198V180M279 198V180" stroke-width=".7" stroke-opacity=".65"/>
+      <path d="M190 172V198" stroke-width=".8" stroke-opacity=".6"/>
+      <path d="M104 178C104 174 106 172 108 170C110 172 112 174 112 178M138 178C138 174 140 172 142 170C144 172 146 174 146 178M232 178C232 174 234 172 236 170C238 172 240 174 240 178M266 178C266 174 268 172 270 170C272 172 274 174 274 178" fill="none" stroke="#FFF1D0" stroke-opacity=".5" stroke-width=".7"/>
+    </g>
+
+    <!-- Plinth and steps -->
+    <path d="M48 198H328" stroke-width="1.6"/>
+    <path d="M42 204H334M36 210H340M30 216H346" stroke-width="1.4"/>
+    <path d="M154 204H226M148 210H232M142 216H238" stroke-width=".85" stroke-opacity=".8"/>
+    <path d="M60 222H320" stroke-width="1" stroke-dasharray="1 6" stroke-opacity=".65"/>
+
+    <!-- Foliage at the base -->
+    <g fill="url(#hpGold)" fill-opacity=".85">
+      <path d="M6 206C14 194 24 186 36 182C32 192 36 198 44 202C30 204 18 206 6 210Z"/>
+      <path d="M22 210C28 198 40 192 52 190C46 198 46 204 50 210Z"/>
+      <path d="M356 208C350 196 342 188 330 184C334 194 332 200 324 204C338 206 348 208 356 212Z"/>
+      <path d="M352 212C346 200 336 194 324 192C330 200 330 206 326 212Z"/>
+    </g>
+    <path d="M8 212C30 208 52 206 76 204M358 214C336 210 314 208 292 206" fill="none" stroke-width="1.1"/>
+  </g>
+</svg>

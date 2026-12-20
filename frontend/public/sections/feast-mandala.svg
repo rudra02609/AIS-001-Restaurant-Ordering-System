@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="fmGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1DCA8"/>
+      <stop offset=".5" stop-color="#D4AF67"/>
+      <stop offset="1" stop-color="#A97C31"/>
+    </linearGradient>
+    <g id="fmPetal">
+      <path d="M56 0C72 -12 92 -8 108 0C92 8 72 12 56 0Z" fill="url(#fmGold)" fill-opacity=".18" stroke="url(#fmGold)" stroke-width="1.1"/>
+      <path d="M62 0H104" stroke="url(#fmGold)" stroke-width=".6" stroke-opacity=".7"/>
+    </g>
+    <g id="fmDrop">
+      <path d="M0 -9C5 -3 6 2 0 9C-6 2 -5 -3 0 -9Z" fill="url(#fmGold)" fill-opacity=".32" stroke="url(#fmGold)" stroke-width=".9"/>
+    </g>
+  </defs>
+  <g stroke="url(#fmGold)" stroke-linecap="round">
+    <circle cx="0" cy="0" r="158" stroke-width="1.5" stroke-opacity=".7"/>
+    <circle cx="0" cy="0" r="150" stroke-width=".7" stroke-opacity=".55" stroke-dasharray="2 7"/>
+    <circle cx="0" cy="0" r="126" stroke-width="1" stroke-opacity=".6"/>
+    <circle cx="0" cy="0" r="118" stroke-width=".6" stroke-opacity=".45"/>
+    <circle cx="0" cy="0" r="88" stroke-width="1.1" stroke-opacity=".65"/>
+    <circle cx="0" cy="0" r="80" stroke-width=".6" stroke-opacity=".45"/>
+    <circle cx="0" cy="0" r="50" stroke-width="1.2" stroke-opacity=".75"/>
+    <circle cx="0" cy="0" r="18" stroke-width="1.1" stroke-opacity=".85"/>
+    <circle cx="0" cy="0" r="8" fill="url(#fmGold)" fill-opacity=".4" stroke-width=".9"/>
+  </g>
+  <g>
+    <use href="#fmPetal" transform="rotate(7)"/>
+    <use href="#fmPetal" transform="rotate(20)"/>
+    <use href="#fmPetal" transform="rotate(33)"/>
+    <use href="#fmPetal" transform="rotate(46)"/>
+    <use href="#fmPetal" transform="rotate(59)"/>
+    <use href="#fmPetal" transform="rotate(72)"/>
+    <use href="#fmPetal" transform="rotate(85)"/>
+  </g>
+  <g transform="scale(1.62)">
+    <use href="#fmPetal" transform="rotate(7)"/>
+    <use href="#fmPetal" transform="rotate(20)"/>
+    <use href="#fmPetal" transform="rotate(33)"/>
+    <use href="#fmPetal" transform="rotate(46)"/>
+    <use href="#fmPetal" transform="rotate(59)"/>
+    <use href="#fmPetal" transform="rotate(72)"/>
+    <use href="#fmPetal" transform="rotate(85)"/>
+  </g>
+  <g>
+    <use href="#fmDrop" transform="translate(138 0)"/>
+    <use href="#fmDrop" transform="translate(130 28)"/>
+    <use href="#fmDrop" transform="translate(110 50) rotate(12)"/>
+    <use href="#fmDrop" transform="translate(84 22) rotate(12)"/>
+    <use href="#fmDrop" transform="translate(44 96) rotate(20)"/>
+    <use href="#fmDrop" transform="translate(16 120) rotate(20)"/>
+  </g>
+  <g stroke="url(#fmGold)" stroke-width=".8" stroke-opacity=".55">
+    <path d="M0 14V150M14 0H150"/>
+    <path d="M14 14L108 108" stroke-dasharray="2 6"/>
+    <path d="M0 60C14 36 36 14 60 0"/>
+    <path d="M0 100C26 62 62 26 100 0"/>
+  </g>
+</svg>

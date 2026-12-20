@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="pcrGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD5A2"/>
+      <stop offset=".38" stop-color="#D4AF67"/>
+      <stop offset=".72" stop-color="#B88A36"/>
+      <stop offset="1" stop-color="#D9B86F"/>
+    </linearGradient>
+    <linearGradient id="pcrWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3E2B8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#C99B4A" stop-opacity=".08"/>
+    </linearGradient>
+    <g id="pcrBirds">
+      <path d="M0 6C4 1 8 0 12 3C16 0 20 1 24 6"/>
+      <path d="M28 14C31 10 34 9 37 12C40 9 43 10 46 14" stroke-width=".9" stroke-opacity=".8"/>
+    </g>
+    <g id="pcrBell">
+      <path d="M0 0V8M-3 8H3L4 15C4 17 2 18 0 18C-2 18 -4 17 -4 15Z" fill="url(#pcrWash)"/>
+      <circle cx="0" cy="20" r="1.4"/>
+    </g>
+  </defs>
+
+  <g stroke="url(#pcrGold)" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#pcrBirds" x="30" y="48"/>
+    <use href="#pcrBirds" x="236" y="62" transform="scale(.82)" opacity=".8"/>
+
+    <g fill="#D4AF67" fill-opacity=".4" stroke="none">
+      <circle cx="62" cy="92" r="1.2"/>
+      <circle cx="258" cy="108" r="1.3"/>
+      <circle cx="92" cy="42" r="1"/>
+      <circle cx="224" cy="36" r="1.1"/>
+      <circle cx="40" cy="176" r="1.1"/>
+    </g>
+
+    <!-- Temple shikhara above the arch -->
+    <path d="M160 12V26" stroke-width="1.1"/>
+    <path d="M152 18C155 14 165 14 168 18L164 15H156Z" fill="url(#pcrWash)" stroke-width="1"/>
+    <circle cx="160" cy="13" r="2.6" stroke-width="1"/>
+    <path d="M148 58C150 50 153 45 157 40C159 34 160 29 160 24C160 29 161 34 163 40C167 45 170 50 172 58Z" fill="url(#pcrWash)" stroke-width="1.2"/>
+    <path d="M138 78C143 68 150 64 157 58H163C170 64 177 68 182 78Z" fill="url(#pcrWash)" stroke-width="1.2"/>
+    <path d="M124 102C131 90 140 84 150 78H170C180 84 189 90 196 102Z" fill="url(#pcrWash)" stroke-width="1.3"/>
+    <path d="M108 132C117 116 131 108 146 100H174C189 108 203 116 212 132Z" fill="url(#pcrWash)" stroke-width="1.4"/>
+    <path d="M150 78V100M170 78V100M136 104V128M184 104V128M160 40V58M160 62V76" stroke-width=".8" stroke-opacity=".75"/>
+    <path d="M138 78C148 80 172 80 182 78M124 102C138 106 182 106 196 102M108 132C130 138 190 138 212 132" stroke-width="1"/>
+    <path d="M116 120l4-5l4 5l-4 5ZM132 114l4-5l4 5l-4 5ZM148 110l4-5l4 5l-4 5ZM164 110l4-5l4 5l-4 5ZM180 114l4-5l4 5l-4 5ZM196 120l4-5l4 5l-4 5Z" stroke-width=".7" stroke-opacity=".8"/>
+
+    <!-- Torana pillars -->
+    <g>
+      <path d="M100 334V150H118V334" fill="url(#pcrWash)" stroke-width="1.4"/>
+      <path d="M96 190H122M96 196H122M98 326H120M94 332H124" stroke-width="1.2"/>
+      <path d="M105 202V318M113 202V318" stroke-width=".7" stroke-opacity=".7"/>
+      <path d="M99 160H119M98 170H120M96 180H122" stroke-width="1"/>
+      <path d="M99 132l10-10l10 10" stroke-width="1.1"/>
+      <path d="M100 216l9 10l9-10M100 250l9 10l9-10M100 284l9 10l9-10" stroke-width=".8" stroke-opacity=".8"/>
+      <path d="M100 214H118M100 266H118" stroke-width=".8"/>
+    </g>
+    <g>
+      <path d="M202 334V150H220V334" fill="url(#pcrWash)" stroke-width="1.4"/>
+      <path d="M198 190H224M198 196H224M200 326H222M196 332H226" stroke-width="1.2"/>
+      <path d="M207 202V318M215 202V318" stroke-width="1.2" stroke-opacity=".7"/>
+      <path d="M201 160H221M200 170H222M198 180H224" stroke-width="1"/>
+      <path d="M201 132l10-10l10 10" stroke-width="1.1"/>
+      <path d="M202 216l9 10l9-10M202 250l9 10l9-10M202 284l9 10l9-10" stroke-width=".8" stroke-opacity=".8"/>
+      <path d="M202 214H220M202 266H220" stroke-width=".8"/>
+    </g>
+
+    <!-- Gateway arch -->
+    <path d="M118 160C118 124 136 88 160 62C184 88 202 124 202 160V334H192V164C192 134 178 106 160 86C142 106 128 134 128 164V334H118Z" fill="url(#pcrWash)" stroke-width="1.6"/>
+    <path d="M126 172C126 140 140 108 160 88C180 108 194 140 194 172" fill="none" stroke-width=".9" stroke-opacity=".8"/>
+    <path d="M134 190C134 158 144 130 160 108C176 130 186 158 186 190" fill="none" stroke-width=".75" stroke-opacity=".55" stroke-dasharray="2 5"/>
+
+    <!-- Scalloped arch frills -->
+    <g stroke-width=".9">
+      <path d="M126 120C131 124 136 126 142 126C145 132 149 137 154 141C158 147 163 151 169 154C170 160 172 166 175 171C180 172 186 173 191 172"/>
+      <path d="M194 120C189 124 184 126 178 126C175 132 171 137 166 141C162 147 157 151 151 154C150 160 148 166 145 171"/>
+      <path d="M135 120C142 128 150 133 160 136C170 133 178 128 185 120" stroke-width=".7" stroke-opacity=".7"/>
+      <circle cx="160" cy="126" r="3.2" stroke-width=".85"/>
+      <circle cx="145" cy="140" r="2.6" stroke-width=".8"/>
+      <circle cx="175" cy="140" r="2.6" stroke-width=".8"/>
+    </g>
+
+    <!-- Hanging bells -->
+    <use href="#pcrBell" x="132" y="168"/>
+    <use href="#pcrBell" x="188" y="168"/>
+    <use href="#pcrBell" x="146" y="146" transform="scale(.88) translate(20 20)"/>
+    <use href="#pcrBell" x="174" y="146" transform="scale(.88) translate(-2 20)"/>
+
+    <!-- Side shrines -->
+    <g>
+      <path d="M38 334V228H88V334" fill="url(#pcrWash)" stroke-width="1.3"/>
+      <path d="M32 228H94M34 236H92" stroke-width="1.1"/>
+      <path d="M42 228C42 210 50 200 63 192C72 188 77 184 81 176C85 184 90 188 98 192C104 198 108 208 108 220H42" fill="none" stroke-width="0"/>
+      <path d="M44 228C44 210 52 200 63 192C71 188 75 182 78 174C81 182 85 188 93 192C104 200 108 212 108 228" fill="url(#pcrWash)" stroke-width="1.3"/>
+      <path d="M78 174V162" stroke-width="1"/>
+      <circle cx="78" cy="160" r="2.2" stroke-width=".85"/>
+      <path d="M54 334V272C54 258 60 248 63 244C68 250 74 258 74 272V334Z" stroke-width="1"/>
+      <path d="M46 248H50V258H46ZM82 248H86V258H82Z" stroke-width=".75"/>
+      <path d="M42 252V318M84 252V318" stroke-width=".7" stroke-opacity=".65"/>
+      <path d="M38 332H88" stroke-width="1.3"/>
+    </g>
+    <g>
+      <path d="M232 334V228H282V334" fill="url(#pcrWash)" stroke-width="1.3"/>
+      <path d="M226 228H288M228 236H286" stroke-width="1.1"/>
+      <path d="M232 228C232 212 238 200 249 192C257 188 261 182 264 174C267 182 271 188 279 192C290 200 296 212 296 228" fill="url(#pcrWash)" stroke-width="1.3"/>
+      <path d="M264 174V162" stroke-width="1"/>
+      <circle cx="264" cy="160" r="2.2" stroke-width=".85"/>
+      <path d="M252 334V272C252 258 258 250 262 244C267 250 272 258 272 272V334Z" stroke-width="1"/>
+      <path d="M238 248H242V258H238ZM276 248H280V258H276Z" stroke-width="1.1"/>
+      <path d="M240 252V318M280 252V318" stroke-width=".7" stroke-opacity=".65"/>
+      <path d="M232 332H282" stroke-width="1.3"/>
+    </g>
+
+    <!-- Plinth steps -->
+    <path d="M56 334H264M50 340H270M44 346H276" stroke-width="1.3"/>
+    <path d="M26 352H294" stroke-width="1.1" stroke-dasharray="1 5" stroke-opacity=".7"/>
+
+    <!-- Lotus scrolls -->
+    <g stroke-width="1.1">
+      <path d="M22 342C40 352 60 350 72 340C78 350 64 360 44 358C30 356 22 342 22 342Z" fill="url(#pcrWash)"/>
+      <path d="M248 340C260 350 280 352 298 342C298 342 290 356 276 358C256 360 242 350 248 340Z" fill="url(#pcrWash)"/>
+      <circle cx="52" cy="350" r="1.8" fill="#D4AF67" fill-opacity=".35"/>
+      <circle cx="268" cy="350" r="1.8" fill="#D4AF67" fill-opacity=".35"/>
+    </g>
+  </g>
+</svg>

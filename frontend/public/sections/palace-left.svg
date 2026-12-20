@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="pclGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD5A2"/>
+      <stop offset=".38" stop-color="#D4AF67"/>
+      <stop offset=".72" stop-color="#B88A36"/>
+      <stop offset="1" stop-color="#D9B86F"/>
+    </linearGradient>
+    <linearGradient id="pclWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3E2B8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#C99B4A" stop-opacity=".08"/>
+    </linearGradient>
+    <g id="pclJali">
+      <path d="M0 0L12 10M12 0L0 10M0 5H12M6 0V10" stroke-width=".65" stroke-opacity=".65"/>
+    </g>
+    <g id="pclBirds">
+      <path d="M0 6C4 1 8 0 12 3C16 0 20 1 24 6" stroke-width="1.1"/>
+      <path d="M28 14C31 10 34 9 37 12C40 9 43 10 46 14" stroke-width=".9" stroke-opacity=".8"/>
+    </g>
+  </defs>
+
+  <g stroke="url(#pclGold)" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#pclBirds" x="26" y="44"/>
+    <use href="#pclBirds" x="238" y="32" transform="scale(.85)" opacity=".8"/>
+
+    <g fill="#D4AF67" fill-opacity=".45" stroke="none">
+      <circle cx="74" cy="82" r="1.4"/>
+      <circle cx="252" cy="96" r="1.2"/>
+      <circle cx="40" cy="118" r="1.1"/>
+      <circle cx="286" cy="150" r="1.3"/>
+      <circle cx="132" cy="46" r="1.1"/>
+      <circle cx="198" cy="30" r="1"/>
+    </g>
+
+    <!-- Central dome -->
+    <path d="M160 46V68" stroke-width="1.3"/>
+    <circle cx="160" cy="44" r="3.4" stroke-width="1.1"/>
+    <path d="M156 36C158 38 162 38 164 36" stroke-width="1"/>
+    <path d="M116 174C112 148 121 122 139 105C148 96 155 84 160 66C165 84 172 96 181 105C199 122 208 148 204 174Z" fill="url(#pclWash)" stroke-width="1.7"/>
+    <path d="M160 68C160 104 150 134 138 148C131 156 126 164 125 174" stroke-width="1"/>
+    <path d="M160 68C160 104 170 134 182 148C189 156 194 164 195 174" stroke-width="1"/>
+    <path d="M160 72V174" stroke-width=".85" stroke-opacity=".8"/>
+    <path d="M143 174C145 148 152 126 160 108M177 174C175 148 168 126 160 108" stroke-width=".7" stroke-opacity=".6"/>
+    <path d="M112 174C128 165 145 161 160 161C175 161 192 165 208 174" stroke-width="1"/>
+    <path d="M114 180H206" stroke-width="1.6"/>
+    <path d="M114 180V188M126 180V188M138 180V188M150 180V188M170 180V188M182 180V188M194 180V188M206 180V188" stroke-width=".8" stroke-opacity=".75"/>
+    <path d="M118 188H202" stroke-width="1.3"/>
+
+    <!-- Small chhatris flanking dome -->
+    <g>
+      <path d="M88 202C88 188 95 180 106 173C111 169 115 165 118 158C121 165 125 169 130 173C141 180 148 188 148 202Z" fill="url(#pclWash)" stroke-width="1.2"/>
+      <path d="M118 158V148" stroke-width="1"/>
+      <circle cx="118" cy="146" r="2.2" stroke-width=".9"/>
+      <path d="M92 202H144M94 207H142" stroke-width="1.1"/>
+      <path d="M98 202V218M108 202V218M128 202V218M138 202V218" stroke-width=".9"/>
+    </g>
+    <g>
+      <path d="M172 202C172 188 179 180 190 173C195 169 199 165 202 158C205 165 209 169 214 173C225 180 232 188 232 202Z" fill="url(#pclWash)" stroke-width="1.2"/>
+      <path d="M202 158V148" stroke-width="1"/>
+      <circle cx="202" cy="146" r="2.2" stroke-width=".9"/>
+      <path d="M176 202H228M178 207H226" stroke-width="1.1"/>
+      <path d="M182 202V218M192 202V218M212 202V218M222 202V218" stroke-width="1.1"/>
+    </g>
+
+    <!-- Side towers / minarets -->
+    <g>
+      <path d="M22 312V166C22 152 25 142 32 132C39 142 42 152 42 166V312" fill="url(#pclWash)" stroke-width="1.3"/>
+      <path d="M32 112V132" stroke-width="1"/>
+      <circle cx="32" cy="110" r="2.4" stroke-width=".9"/>
+      <path d="M18 160H46M18 168H46M22 152H42" stroke-width="1"/>
+      <path d="M22 130C26 126 38 126 42 130" stroke-width="1"/>
+      <path d="M27 176V300" stroke-width=".8" stroke-opacity=".8"/>
+      <path d="M37 176V300" stroke-width="8" stroke-opacity="0"/>
+      <path d="M24 198H40M24 226H40M24 254H40M24 282H40" stroke-width=".75" stroke-opacity=".7"/>
+      <path d="M22 208l5-6l5 6M22 236l5-6l5 6M22 264l5-6l5 6" stroke-width=".8"/>
+    </g>
+    <g>
+      <path d="M278 312V166C278 152 281 142 288 132C295 142 298 152 298 166V312" fill="url(#pclWash)" stroke-width="1.3"/>
+      <path d="M288 112V132" stroke-width="1"/>
+      <circle cx="288" cy="110" r="2.4" stroke-width="1.1"/>
+      <path d="M274 160H302M274 168H302M278 152H298" stroke-width="1"/>
+      <path d="M278 130C282 126 294 126 298 130" stroke-width="1"/>
+      <path d="M283 176V300" stroke-width=".8" stroke-opacity=".8"/>
+      <path d="M280 198H296M280 226H296M280 254H296M280 282H296" stroke-width=".75" stroke-opacity=".7"/>
+      <path d="M283 208l5-6l5 6M283 236l5-6l5 6M283 264l5-6l5 6" stroke-width="1"/>
+    </g>
+
+    <!-- Main facade -->
+    <rect x="90" y="188" width="140" height="124" fill="url(#pclWash)" stroke-width="1.5"/>
+    <path d="M88 200H232M88 204H232" stroke-width="1.2"/>
+    <path d="M96 200V194H104V200M112 200V194H120V200M128 200V194H136V200M144 200V194H152V200M160 200V194H168V200M176 200V194H184V200M192 200V194H200V200M208 200V194H216V200M224 200V194H232V200" stroke-width=".75" stroke-opacity=".8"/>
+
+    <!-- Pillars -->
+    <path d="M96 204V304M102 204V304M122 204V304M128 204V304" stroke-width="1.1"/>
+    <path d="M192 204V304M198 204V304M218 204V304M224 204V304" stroke-width="1.1"/>
+    <path d="M94 222H104M120 222H130M190 222H200M216 222H226M94 286H104M120 286H130M190 286H200M216 286H226" stroke-width="1"/>
+    <path d="M92 304H130M190 304H228" stroke-width="1.4"/>
+
+    <!-- Central jharokha -->
+    <path d="M128 304V248C128 230 141 218 160 210C179 218 192 230 192 248V304Z" fill="#FFF8E8" fill-opacity=".55" stroke-width="1.5"/>
+    <path d="M136 304V250C136 236 146 226 160 219C174 226 184 236 184 250V304Z" stroke-width="1"/>
+    <path d="M142 304V252C142 242 150 234 160 229C170 234 178 242 178 252V304Z" stroke-width=".85" stroke-opacity=".85"/>
+    <path d="M160 236V304M150 252V304M170 252V304" stroke-width=".7" stroke-opacity=".6"/>
+    <path d="M148 270H172M146 284H174" stroke-width=".65" stroke-opacity=".55"/>
+    <path d="M160 210V198" stroke-width=".9"/>
+    <path d="M156 204C157 208 163 208 164 204L162 209H158Z" fill="#D4AF67" fill-opacity=".45" stroke-width=".8"/>
+
+    <!-- Side jharokhas -->
+    <path d="M106 304V254C106 242 112 233 113 232C114 233 120 242 120 254V304Z" stroke-width="1.1"/>
+    <path d="M200 304V254C200 242 206 233 207 232C208 233 214 242 214 254V304Z" stroke-width="1.1"/>
+    <path d="M110 274H116M204 274H210M110 288H116M204 288H210" stroke-width=".65" stroke-opacity=".65"/>
+
+    <!-- Spandrel jali motifs -->
+    <use href="#pclJali" x="132" y="210" transform="scale(.9) translate(14 22)"/>
+    <use href="#pclJali" x="172" y="210" transform="scale(.9) translate(18 22)"/>
+    <circle cx="139" cy="221" r="4.5" stroke-width=".7" stroke-opacity=".7"/>
+    <circle cx="181" cy="221" r="4.5" stroke-width=".7" stroke-opacity=".7"/>
+
+    <!-- Side wings -->
+    <g>
+      <rect x="46" y="224" width="46" height="88" fill="url(#pclWash)" stroke-width="1.3"/>
+      <path d="M44 224H94M46 232H94" stroke-width="1"/>
+      <path d="M48 224V218M56 224V218M64 224V218M72 224V218M80 224V218M88 224V218" stroke-width=".8"/>
+      <path d="M57 312V262C57 250 62 242 69 238C76 242 81 250 81 262V312Z" stroke-width="1.1"/>
+      <path d="M63 312V264C63 255 66 249 69 246C72 249 75 255 75 264V312Z" stroke-width=".8" stroke-opacity=".85"/>
+      <path d="M50 246H54V254H50ZM84 246H88V254H84Z" stroke-width=".75"/>
+    </g>
+    <g>
+      <rect x="226" y="224" width="46" height="88" fill="url(#pclWash)" stroke-width="1.3"/>
+      <path d="M224 224H274M226 232H274" stroke-width="1"/>
+      <path d="M230 224V218M238 224V218M246 224V218M254 224V218M262 224V218M270 224V218" stroke-width=".8"/>
+      <path d="M237 312V262C237 250 242 242 249 238C256 242 261 250 261 262V312Z" stroke-width="1.1"/>
+      <path d="M243 312V264C243 255 246 249 249 246C252 249 255 255 255 264V312Z" stroke-width=".8" stroke-opacity=".85"/>
+      <path d="M230 246H234V254H230ZM264 246H268V254H264Z" stroke-width=".75"/>
+    </g>
+
+    <!-- Steps and plinth -->
+    <path d="M74 312H244M68 318H250M62 324H256" stroke-width="1.4"/>
+    <path d="M112 318H206M108 324H210" stroke-width=".9" stroke-opacity=".75"/>
+    <path d="M30 330H288" stroke-width="1.3" stroke-dasharray="1 5" stroke-opacity=".7"/>
+
+    <!-- Lotus scrolls at base -->
+    <g stroke-width="1.1">
+      <path d="M42 338C64 336 78 328 86 316C92 326 86 338 70 342C54 345 42 338 42 338Z" fill="url(#pclWash)"/>
+      <path d="M22 334C36 344 54 346 66 340"/>
+      <path d="M250 316C258 328 272 336 292 338C292 338 282 345 266 342C252 338 246 326 250 316Z" fill="url(#pclWash)"/>
+      <path d="M292 334C278 344 262 346 250 340"/>
+      <circle cx="74" cy="330" r="2" fill="#D4AF67" fill-opacity=".35"/>
+      <circle cx="262" cy="330" r="2" fill="#D4AF67" fill-opacity=".35"/>
+    </g>
+  </g>
+</svg>
