@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, Search, ShoppingBag, X } from 'lucide-react'
 import Logo from './Logo.jsx'
@@ -9,12 +9,41 @@ export default function Navbar() {
   const navigate = useNavigate()
   const { openBag, itemCount } = useShop()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const headerRef = useRef(null)
   const isHome = pathname === '/'
   const isOrderSection = pathname.startsWith('/order')
 
   useEffect(() => {
     setMobileOpen(false)
   }, [pathname, hash])
+
+  useLayoutEffect(() => {
+    const header = headerRef.current
+    if (!header) return undefined
+    const measure = () => {
+      const headerRect = header.getBoundingClientRect()
+      const wave = header.querySelector('.site-nav__wave')
+      const bottom = Math.max(
+        headerRect.bottom,
+        wave ? wave.getBoundingClientRect().bottom : headerRect.bottom,
+      )
+      const offset = Math.max(0, Math.round(bottom - headerRect.top))
+      document.documentElement.style.setProperty('--nav-offset', `${offset}px`)
+    }
+    measure()
+    const observer =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
+    if (observer) {
+      observer.observe(header)
+      const wave = header.querySelector('.site-nav__wave')
+      if (wave) observer.observe(wave)
+    }
+    window.addEventListener('resize', measure)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [pathname])
 
   const links = [
     { label: 'Home', to: '/', end: true },
@@ -56,6 +85,7 @@ export default function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`site-nav site-nav--heritage${isHome ? ' site-nav--heritage--home' : ''}${isOrderSection ? ' site-nav--heritage--order' : ''}`}
     >
       <div className="site-nav__surface" aria-hidden="true" />

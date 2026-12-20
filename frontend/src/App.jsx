@@ -21,7 +21,13 @@ function ScrollManager() {
     if (hash) {
       const target = document.querySelector(hash)
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        const reduceMotion =
+          document.documentElement.classList.contains('reduce-motion') ||
+          window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        target.scrollIntoView({
+          behavior: reduceMotion ? 'auto' : 'smooth',
+          block: 'start',
+        })
         return
       }
     }
