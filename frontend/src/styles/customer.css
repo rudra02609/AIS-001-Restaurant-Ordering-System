@@ -5059,7 +5059,7 @@ html.reduce-motion *::after {
 .home-canvas::before {
   content: "";
   position: absolute;
-  top: 4.5vw;
+  top: min(4.5vw, 68px);
   right: 0;
   bottom: 0;
   left: 0;
@@ -5084,8 +5084,7 @@ html.reduce-motion *::after {
   z-index: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1440 / 72;
+  height: min(5vw, 72px);
   object-fit: fill;
   pointer-events: none;
   user-select: none;
