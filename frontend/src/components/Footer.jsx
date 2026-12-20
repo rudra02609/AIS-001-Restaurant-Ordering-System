@@ -1,32 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { ArrowUpRight, CalendarX, Clock, Leaf, MapPin } from 'lucide-react'
-import Logo from './Logo.jsx'
+import { ArrowUpRight, CalendarX, Clock, EyeOff, MapPin } from 'lucide-react'
 
 const REDUCE_MOTION_KEY = 'aangan-reduce-motion'
 
-const FOOTER_ART = {
-  haveli: '/footer/ivory/footer-haveli-ivory.svg',
-  lotus: '/footer/ivory/footer-lotus-ivory.svg',
-  culinary: '/footer/ivory/footer-culinary-ivory.svg',
-  bandhani: '/footer/ivory/footer-bandhani-ivory.svg',
-  patola: '/footer/ivory/footer-patola-ivory.svg',
-  celebration: '/footer/ivory/footer-celebration-ivory.svg',
-  skyline: '/footer/ivory/footer-skyline-ivory.svg',
-}
-
-function getFooterVariant(pathname) {
-  const path = (pathname || '/').replace(/\/+$/, '') || '/'
-
-  if (path === '/') return 'haveli'
-  if (path === '/menu') return 'lotus'
-  if (path.startsWith('/menu/')) return 'culinary'
-  if (path === '/cart') return 'bandhani'
-  if (path === '/checkout') return 'patola'
-  if (/^\/order\/(placed|confirmation|confirmed|success)(\/|$)/.test(path)) return 'celebration'
-  if (/^\/order\/(tracking|status)(\/|$)/.test(path)) return 'skyline'
-  return 'haveli'
-}
+const DIRECTIONS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Navrangpura%2C+Ahmedabad%2C+Gujarat'
 
 function readReduceMotion() {
   try {
@@ -38,9 +16,6 @@ function readReduceMotion() {
 
 export function SiteFooter() {
   const [reduceMotion, setReduceMotion] = useState(readReduceMotion)
-  const { pathname } = useLocation()
-  const variant = getFooterVariant(pathname)
-  const artwork = FOOTER_ART[variant]
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reduceMotion)
@@ -52,77 +27,101 @@ export function SiteFooter() {
   }, [reduceMotion])
 
   return (
-    <footer className={`site-footer site-footer--${variant}`} data-footer-variant={variant}>
-      <img className="site-footer__wave" src="/footer/ivory/footer-golden-wave.svg" alt="" aria-hidden="true" />
-      <div className="site-footer__surface" aria-hidden="true" />
+    <footer className="site-footer" id="visit">
+      <div className="site-footer__backdrop" aria-hidden="true" />
+      <img className="site-footer__wave" src="/sections/footer-wave.svg" alt="" aria-hidden="true" />
       <img
-        key={variant}
-        className="site-footer__art"
-        src={artwork}
+        className="site-footer__leaves site-footer__leaves--left"
+        src="/sections/footer-leaves.svg"
         alt=""
         aria-hidden="true"
-        draggable="false"
+      />
+      <img
+        className="site-footer__leaves site-footer__leaves--right"
+        src="/sections/footer-leaves.svg"
+        alt=""
+        aria-hidden="true"
       />
 
-      <div className="container site-footer__inner">
-        <div className="site-footer__top">
-          <div className="site-footer__brand">
-            <Logo heritage />
-            <span className="site-footer__brand-divider" aria-hidden="true" />
-            <p>Good food has a home.</p>
+      <div className="site-footer__inner">
+        <div className="site-footer__main">
+          <div className="site-footer__art" aria-hidden="true">
+            <img src="/sections/footer-ahmedabad.svg" alt="" draggable="false" />
           </div>
 
-          <div className="site-footer__col">
-            <span className="site-footer__label">Explore</span>
-            <nav className="site-footer__nav" aria-label="Footer">
-              <Link to="/menu" className="site-footer__link">
-                Our menu <ArrowUpRight size={13} aria-hidden="true" />
-              </Link>
-              <Link to="/#story" className="site-footer__link">
-                Our story <ArrowUpRight size={13} aria-hidden="true" />
-              </Link>
-              <Link to="/#visit" className="site-footer__link">
-                Visit us <ArrowUpRight size={13} aria-hidden="true" />
-              </Link>
-            </nav>
+          <div className="site-footer__intro">
+            <h2 className="site-footer__title">See you in Ahmedabad.</h2>
+            <p className="site-footer__sub">Experience the true taste of Gujarat at AANGAN.</p>
+            <p className="site-footer__demo">
+              Illustrative location and opening hours for this fictional restaurant demo.
+            </p>
           </div>
 
-          <div className="site-footer__col">
-            <span className="site-footer__label">Say nam chho</span>
+          <div className="site-footer__details">
+            <span className="site-footer__divider" aria-hidden="true" />
             <ul className="site-footer__info">
               <li>
-                <MapPin size={15} aria-hidden="true" />
+                <MapPin size={18} aria-hidden="true" />
                 <span>Navrangpura, Ahmedabad, Gujarat</span>
               </li>
               <li>
-                <Clock size={15} aria-hidden="true" />
-                <span>Tue–Sun: 8:00 AM–9:30 PM</span>
+                <Clock size={18} aria-hidden="true" />
+                <span>Tue &ndash; Sun: 8:00 AM &ndash; 9:30 PM</span>
               </li>
               <li>
-                <CalendarX size={15} aria-hidden="true" />
-                <span>Mon: Closed</span>
+                <CalendarX size={18} aria-hidden="true" />
+                <span>Monday: Closed</span>
               </li>
             </ul>
+            <a
+              className="site-footer__directions"
+              href={DIRECTIONS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Demo only: opens a Google Maps search for Navrangpura, Ahmedabad. AANGAN is a fictional restaurant with no real address."
+            >
+              Get Directions <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
         </div>
 
         <div className="site-footer__bottom">
-          <span>© AANGAN · Fictional restaurant demo</span>
-          <span>
-            Built by <span className="site-footer__credit">Ace Intelligence Systems</span>
+          <span className="site-footer__copy">&copy; AANGAN &middot; Fictional restaurant demo</span>
+          <span className="site-footer__credit">
+            <svg className="site-footer__peak" viewBox="0 0 30 18" aria-hidden="true" focusable="false">
+              <path
+                d="M1 17L8.5 4L13 11.5L17.5 6L29 17"
+                fill="none"
+                stroke="#0b3d2a"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+              <path
+                d="M8.5 4L13 11.5L17.5 6L22 12"
+                fill="none"
+                stroke="#C99B4A"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+              <circle cx="8.5" cy="3.4" r="1.5" fill="#C99B4A" />
+            </svg>
+            Built by Ace Intelligence Systems
           </span>
           <button
             type="button"
             className="site-footer__reduce-btn"
             aria-pressed={reduceMotion}
+            title={`Reduce motion: ${reduceMotion ? 'On' : 'Off'}`}
             onClick={() => setReduceMotion((value) => !value)}
           >
-            <Leaf size={12} aria-hidden="true" />
-            Reduce motion: {reduceMotion ? 'On' : 'Off'}
+            <EyeOff size={13} aria-hidden="true" />
+            <span>Reduce Motion</span>
+            <span className="site-footer__reduce-dot" aria-hidden="true" />
           </button>
         </div>
       </div>
-      <div className="site-footer__ornament" aria-hidden="true" />
     </footer>
   )
 }

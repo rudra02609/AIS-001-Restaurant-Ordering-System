@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="faGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5E3B6"/>
+      <stop offset=".42" stop-color="#DFBD77"/>
+      <stop offset=".78" stop-color="#C2913F"/>
+      <stop offset="1" stop-color="#A5742B"/>
+    </linearGradient>
+    <linearGradient id="faSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCF1D7"/>
+      <stop offset=".55" stop-color="#E7C988"/>
+      <stop offset="1" stop-color="#C89A4B"/>
+    </linearGradient>
+    <linearGradient id="faDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B98A3C"/>
+      <stop offset="1" stop-color="#855C20"/>
+    </linearGradient>
+    <linearGradient id="faShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E4C18" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#4E350F" stop-opacity=".86"/>
+    </linearGradient>
+    <linearGradient id="faFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3C383" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#C19344" stop-opacity=".22"/>
+    </linearGradient>
+    <g id="faCrenel">
+      <path d="M0 0H5V5H0ZM8 0H13V5H8ZM16 0H21V5H16ZM24 0H29V5H24ZM32 0H37V5H32Z"/>
+    </g>
+    <g id="faMiniDome">
+      <path d="M0 14C0 8 4 5 8 2C10 0 12 -2 13 -6C14 -2 16 0 18 2C22 5 26 8 26 14Z"/>
+      <path d="M13 -6V-12" stroke-width="1"/>
+      <circle cx="13" cy="-13.5" r="1.6"/>
+    </g>
+  </defs>
+
+  <!-- thin background skyline and birds -->
+  <g fill="url(#faFar)" stroke="#B4883C" stroke-width=".7" stroke-opacity=".55">
+    <path d="M126 172V146H140V172ZM128 146C128 136 134 130 133 122C136 128 140 134 140 142Z"/>
+    <path d="M300 166V140H312V166ZM302 140C302 132 307 126 306 118C309 124 312 130 312 138Z"/>
+    <path d="M508 168V142H514V168Z"/>
+  </g>
+  <g fill="none" stroke="#A97C33" stroke-width="1" stroke-linecap="round" stroke-opacity=".7">
+    <path d="M32 62c4-5 8-6 12-3c4-3 8-2 12 3"/>
+    <path d="M66 74c3-4 6-5 9-2c3-3 6-2 9 2"/>
+    <path d="M176 52c4-5 8-6 12-3c4-3 8-2 12 3"/>
+    <path d="M242 58c3-4 6-5 9-2c3-3 6-2 9 2"/>
+    <path d="M402 46c4-5 8-6 12-3c4-3 8-2 12 3"/>
+    <path d="M448 58c3-4 6-5 9-2c3-3 6-2 9 2"/>
+    <path d="M474 84c3-3 5-4 7-2c2-2 4-1 7 2"/>
+  </g>
+
+  <!-- ================= BHADRA FORT GATEWAY ================= -->
+  <g stroke="#8A5E1F" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 186H130V148H4Z" fill="url(#faGold)"/>
+    <path d="M4 148H130V140H4Z" fill="url(#faSoft)"/>
+    <g fill="url(#faSoft)" stroke-width=".75">
+      <use href="#faCrenel" x="6" y="135" transform="translate(0 0) scale(1 .8)"/>
+      <use href="#faCrenel" x="48" y="135" transform="scale(1 .8) translate(0 33.75)"/>
+      <use href="#faCrenel" x="96" y="135" transform="scale(1 .8) translate(0 33.75)"/>
+    </g>
+    <path d="M4 156H130M4 178H130" stroke-width=".8" stroke-opacity=".75"/>
+    <path d="M8 162H124" stroke-width=".6" stroke-dasharray="2 5" stroke-opacity=".7"/>
+
+    <!-- central gate -->
+    <path d="M50 186V164C50 152 58 144 70 138C82 144 90 152 90 164V186Z" fill="url(#faShade)"/>
+    <path d="M54 186V166C54 156 61 149 70 144C79 149 86 156 86 166V186Z" fill="none" stroke="#F7E8C4" stroke-opacity=".65" stroke-width="1"/>
+    <path d="M62 186V168C62 160 66 156 70 152C74 156 78 160 78 168V186Z" fill="#5A3D12" fill-opacity=".55" stroke="#E9CF98" stroke-opacity=".5" stroke-width=".7"/>
+    <path d="M70 138V128" stroke-width=".9"/>
+    <circle cx="70" cy="126" r="2" fill="url(#faSoft)"/>
+
+    <!-- side arches -->
+    <path d="M18 186V170C18 163 23 159 30 157C37 159 42 163 42 170V186Z" fill="url(#faShade)"/>
+    <path d="M98 186V170C98 163 103 159 110 157C117 159 122 163 122 170V186Z" fill="url(#faShade)"/>
+    <path d="M22 186V172C22 166 25 163 30 161C35 163 38 166 38 172V186ZM102 186V172C102 166 105 163 110 161C115 163 118 166 118 172V186Z" fill="none" stroke="#F7E8C4" stroke-opacity=".5" stroke-width=".7"/>
+
+    <!-- chhatri above central gate -->
+    <path d="M56 140V130H84V140Z" fill="url(#faGold)"/>
+    <path d="M54 130C54 120 60 114 66 110C68 108 69 106 70 102C71 106 72 108 74 110C80 114 86 120 86 130Z" fill="url(#faSoft)"/>
+    <path d="M70 102V94" stroke-width="1"/>
+    <circle cx="70" cy="92.5" r="2" fill="url(#faSoft)"/>
+    <path d="M60 140V130M80 140V130M64 132H76" stroke-width=".8"/>
+    <path d="M70 112C68 118 66 122 64 126M70 112C72 118 74 122 76 126" stroke-width=".65" stroke-opacity=".75"/>
+
+    <!-- corner turrets -->
+    <g>
+      <path d="M4 186V154H22V186Z" fill="url(#faGold)"/>
+      <path d="M2 154C2 144 8 138 13 134C15 132 16 130 17 127C18 130 19 132 21 134C26 138 32 144 32 154Z" fill="url(#faSoft)" transform="translate(-6 0)"/>
+      <path d="M11 128V120" stroke-width=".9"/>
+      <circle cx="11" cy="118.5" r="1.8" fill="url(#faSoft)"/>
+      <path d="M8 158H18M8 176H18" stroke-width=".7" stroke-opacity=".8"/>
+      <path d="M13 160V174" stroke-width=".7" stroke-opacity=".6"/>
+    </g>
+    <g>
+      <path d="M112 186V154H130V186Z" fill="url(#faGold)"/>
+      <path d="M108 154C108 144 114 138 119 134C121 132 122 130 123 127C124 130 125 132 127 134C132 138 138 144 138 154Z" fill="url(#faSoft)"/>
+      <path d="M123 128V120" stroke-width=".9"/>
+      <circle cx="123" cy="118.5" r="1.8" fill="url(#faSoft)"/>
+      <path d="M116 158H126M116 176H126" stroke-width=".7" stroke-opacity=".8"/>
+      <path d="M121 160V174" stroke-width=".7" stroke-opacity=".6"/>
+    </g>
+
+    <!-- texture lines -->
+    <path d="M8 166H46M94 166H126M8 172H46M94 172H126" stroke-width=".6" stroke-opacity=".45"/>
+    <path d="M28 150H40M102 150H114" stroke-width=".7" stroke-opacity=".6"/>
+  </g>
+
+  <!-- ================= JHULTA MINARA (SWINGING MINARETS) ================= -->
+  <g stroke="#8A5E1F" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <!-- tower 1 (leaning) -->
+    <g transform="rotate(3.2 150 186)">
+      <path d="M136 186L146 76H166L160 186Z" fill="url(#faGold)"/>
+      <path d="M146 76C146 66 151 60 156 54C158 52 159 50 160 46C161 50 162 52 164 54C169 60 172 66 172 76Z" fill="url(#faSoft)" transform="translate(-8 0)"/>
+      <path d="M156 54V42" stroke-width="1.1"/>
+      <circle cx="156" cy="40" r="2.2" fill="url(#faSoft)"/>
+      <path d="M147 64C150 62 162 62 170 64" stroke-width=".9"/>
+      <!-- balconies -->
+      <path d="M140 142H166V148H140ZM139 112H165V118H139ZM138 86H164V92H138Z" fill="url(#faSoft)"/>
+      <path d="M138 142l4 4l5-4l4 4l5-4l4 4l5-4M137 112l4 4l5-4l4 4l5-4l4 4l5-4M136 86l4 4l5-4l4 4l5-4l4 4l5-4" fill="none" stroke-width=".7" stroke-opacity=".85"/>
+      <path d="M148 150V176M156 150V178M162 150V176" stroke-width=".65" stroke-opacity=".7"/>
+      <path d="M148 122V138M155 122V138M162 122V138M147 96V110M154 96V110M161 96V110" stroke-width=".6" stroke-opacity=".7"/>
+      <path d="M145 168C147 160 150 156 152 152C154 156 157 160 159 168Z" fill="url(#faShade)"/>
+      <path d="M148 186V170H158V186Z" fill="url(#faShade)" fill-opacity=".7"/>
+      <path d="M151 90V94M154 90V94M157 90V94" stroke-width=".8"/>
+    </g>
+    <!-- tower 2 -->
+    <g transform="rotate(-2.4 198 186)">
+      <path d="M184 186L192 96H212L208 186Z" fill="url(#faGold)"/>
+      <path d="M192 96C192 86 196 80 200 74C202 72 203 70 204 66C205 70 206 72 208 74C212 80 216 86 216 96Z" fill="url(#faSoft)" transform="translate(-6 0)"/>
+      <path d="M203 74V62" stroke-width="1.1"/>
+      <circle cx="203" cy="60" r="2.2" fill="url(#faSoft)"/>
+      <path d="M193 88C197 86 208 86 214 88" stroke-width=".9"/>
+      <path d="M186 148H212V154H186ZM186 122H212V128H186ZM187 102H213V108H187Z" fill="url(#faSoft)"/>
+      <path d="M186 148l4 4l5-4l4 4l5-4l4 4l4-4M186 122l4 4l5-4l4 4l5-4l4 4l4-4M187 102l4 4l4-4l4 4l5-4l4 4l3-4" fill="none" stroke-width=".7" stroke-opacity=".85"/>
+      <path d="M192 156V178M199 156V180M205 156V178" stroke-width=".65" stroke-opacity=".7"/>
+      <path d="M193 130V144M199 130V144M205 130V144M193 110V120M199 110V120M205 110V120" stroke-width=".6" stroke-opacity=".7"/>
+      <path d="M194 172C196 166 198 162 200 158C202 162 204 166 206 172Z" fill="url(#faShade)"/>
+      <path d="M196 186V174H204V186Z" fill="url(#faShade)" fill-opacity=".7"/>
+    </g>
+    <path d="M132 186H216" stroke-width="1.6"/>
+  </g>
+
+  <!-- ================= TEEN DARWAZA ================= -->
+  <g stroke="#8A5E1F" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M226 188V136H352V188Z" fill="url(#faGold)"/>
+    <path d="M224 136H354V128H224Z" fill="url(#faSoft)"/>
+    <g fill="url(#faSoft)" stroke-width=".7">
+      <use href="#faCrenel" x="228" y="122" transform="scale(1 .82) translate(0 26.8)"/>
+      <use href="#faCrenel" x="264" y="122" transform="scale(1 .82) translate(0 26.8)"/>
+      <use href="#faCrenel" x="300" y="122" transform="scale(1 .82) translate(0 26.8)"/>
+      <use href="#faCrenel" x="336" y="122" transform="scale(1 .82) translate(0 26.8)"/>
+    </g>
+    <path d="M226 144H352M226 178H352" stroke-width=".8" stroke-opacity=".75"/>
+    <path d="M230 150H348" stroke-width=".6" stroke-dasharray="2 5" stroke-opacity=".7"/>
+
+    <!-- three arches -->
+    <path d="M244 188V170C244 162 250 157 258 153C266 157 272 162 272 170V188Z" fill="url(#faShade)"/>
+    <path d="M306 188V170C306 162 312 157 320 153C328 157 334 162 334 170V188Z" fill="url(#faShade)"/>
+    <path d="M274 188V168C274 156 282 148 290 142C298 148 306 156 306 168V188Z" fill="url(#faShade)"/>
+
+    <path d="M248 188V172C248 166 252 162 258 159C264 162 268 166 268 172V188ZM310 188V172C310 166 314 162 320 159C326 162 330 166 330 172V188Z" fill="none" stroke="#F7E8C4" stroke-opacity=".55" stroke-width=".75"/>
+    <path d="M280 188V170C280 160 286 154 290 150C294 154 300 160 300 170V188Z" fill="none" stroke="#F7E8C4" stroke-opacity=".65" stroke-width=".85"/>
+    <path d="M290 142V132" stroke-width=".9"/>
+    <circle cx="290" cy="130" r="2.1" fill="url(#faSoft)"/>
+
+    <!-- top chhatri -->
+    <path d="M268 128V116H312V128Z" fill="url(#faGold)"/>
+    <path d="M266 116C266 106 274 100 282 96C286 94 288 90 290 84C292 90 294 94 298 96C306 100 314 106 314 116Z" fill="url(#faSoft)"/>
+    <path d="M290 84V74" stroke-width="1.1"/>
+    <circle cx="290" cy="72" r="2.3" fill="url(#faSoft)"/>
+    <path d="M274 128V116M282 128V116M298 128V116M306 128V116M274 120H306" stroke-width=".8"/>
+    <path d="M290 96C287 102 284 108 282 112M290 96C293 102 296 108 298 112" stroke-width=".65" stroke-opacity=".75"/>
+
+    <!-- side chhatris -->
+    <g transform="translate(230 116) scale(.72)">
+      <path d="M2 18V8H32V18Z" fill="url(#faGold)"/>
+      <path d="M0 8C0 0 8 -6 14 -9C16 -11 17 -13 17 -17C17 -13 18 -11 20 -9C26 -6 34 0 34 8Z" fill="url(#faSoft)"/>
+      <path d="M17 -17V-24" stroke-width="1.2"/>
+      <circle cx="17" cy="-26" r="2" fill="url(#faSoft)"/>
+    </g>
+    <g transform="translate(318 116) scale(.72)">
+      <path d="M2 18V8H32V18Z" fill="url(#faGold)"/>
+      <path d="M0 8C0 0 8 -6 14 -9C16 -11 17 -13 17 -17C17 -13 18 -11 20 -9C26 -6 34 0 34 8Z" fill="url(#faSoft)"/>
+      <path d="M17 -17V-24" stroke-width="1.2"/>
+      <circle cx="17" cy="-26" r="2" fill="url(#faSoft)"/>
+    </g>
+
+    <!-- corner turrets -->
+    <path d="M218 188V142H232V188ZM348 188V142H360V188Z" fill="url(#faDeep)"/>
+    <path d="M216 142C216 132 221 126 225 122C226 120 227 118 228 115C229 118 230 120 231 122C235 126 240 132 240 142Z" fill="url(#faSoft)" transform="translate(-8 0)"/>
+    <path d="M346 142C346 132 351 126 355 122C356 120 357 118 358 115C359 118 360 120 361 122C365 126 370 132 370 142Z" fill="url(#faSoft)" transform="translate(-1 0)"/>
+    <path d="M226 144V180M352 144V180" stroke-width=".75" stroke-opacity=".75"/>
+    <path d="M230 158H244M272 158H306M334 158H348" stroke-width=".7" stroke-opacity=".65"/>
+  </g>
+
+  <!-- ================= GRAND MOSQUE / PALACE ================= -->
+  <g stroke="#8A5E1F" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <!-- minarets -->
+    <g>
+      <path d="M362 188V120H376V188Z" fill="url(#faGold)"/>
+      <path d="M362 116C362 106 366 100 369 94C371 92 372 90 373 86C374 90 375 92 377 94C380 100 384 106 384 116Z" fill="url(#faSoft)" transform="translate(-4 0)"/>
+      <path d="M369 94V82" stroke-width="1"/>
+      <circle cx="369" cy="80" r="2" fill="url(#faSoft)"/>
+      <path d="M358 142H380V148H358ZM358 164H380V170H358Z" fill="url(#faSoft)"/>
+      <path d="M364 150V162M370 150V162M376 150V162" stroke-width=".6" stroke-opacity=".7"/>
+      <path d="M366 176V188M372 176V188" stroke-width=".65" stroke-opacity=".7"/>
+    </g>
+    <g>
+      <path d="M486 188V112H500V188Z" fill="url(#faGold)"/>
+      <path d="M486 108C486 98 490 92 493 86C495 84 496 82 497 78C498 82 499 84 501 86C504 92 508 98 508 108Z" fill="url(#faSoft)" transform="translate(-4 0)"/>
+      <path d="M493 86V74" stroke-width="1"/>
+      <circle cx="493" cy="72" r="2" fill="url(#faSoft)"/>
+      <path d="M482 134H504V140H482ZM482 158H504V164H482Z" fill="url(#faSoft)"/>
+      <path d="M488 142V156M494 142V156M500 142V156" stroke-width=".6" stroke-opacity=".7"/>
+      <path d="M490 172V188M496 172V188" stroke-width="1.1" stroke-opacity=".7"/>
+    </g>
+
+    <!-- main block -->
+    <path d="M374 188V142H488V188Z" fill="url(#faGold)"/>
+    <path d="M372 142H490V134H372Z" fill="url(#faSoft)"/>
+    <path d="M376 150H486M376 180H486" stroke-width=".8" stroke-opacity=".75"/>
+    <path d="M380 156H482" stroke-width=".6" stroke-dasharray="2 5" stroke-opacity=".7"/>
+
+    <!-- arcade -->
+    <path d="M384 188V170C384 164 388 160 393 158C398 160 402 164 402 170V188ZM408 188V170C408 164 412 160 417 158C422 160 426 164 426 170V188ZM436 188V170C436 164 440 160 445 158C450 160 454 164 454 170V188ZM460 188V170C460 164 464 160 469 158C474 160 478 164 478 170V188Z" fill="url(#faShade)"/>
+    <path d="M430 188V166C430 156 438 148 445 142C452 148 460 156 460 166V188Z" fill="url(#faShade)"/>
+    <path d="M389 188V172C389 167 391 164 393 162C395 164 397 167 397 172V188ZM413 188V172C413 167 415 164 417 162C419 164 421 167 421 172V188ZM441 188V172C441 167 443 164 445 162C447 164 449 167 449 172V188ZM465 188V172C465 167 467 164 469 162C471 164 473 167 473 172V188Z" fill="none" stroke="#F7E8C4" stroke-opacity=".5" stroke-width=".7"/>
+    <path d="M435 188V168C435 160 440 155 445 150C450 155 455 160 455 168V188Z" fill="none" stroke="#F7E8C4" stroke-opacity=".6" stroke-width=".8"/>
+    <path d="M445 142V132" stroke-width=".9"/>
+    <circle cx="445" cy="130" r="2.1" fill="url(#faSoft)"/>
+
+    <!-- side domes -->
+    <g>
+      <path d="M382 142V128H410V142Z" fill="url(#faGold)"/>
+      <path d="M380 128C380 116 388 110 394 104C396 102 398 99 400 94C402 99 404 102 406 104C412 110 420 116 420 128Z" fill="url(#faSoft)" transform="translate(-8 0)"/>
+      <path d="M396 100V88" stroke-width="1"/>
+      <circle cx="396" cy="86" r="2" fill="url(#faSoft)"/>
+      <path d="M390 128V142M404 128V142" stroke-width=".75"/>
+    </g>
+    <g>
+      <path d="M456 142V128H484V142Z" fill="url(#faGold)"/>
+      <path d="M454 128C454 116 462 110 468 104C470 102 472 99 474 94C476 99 478 102 480 104C486 110 494 116 494 128Z" fill="url(#faSoft)" transform="translate(-8 0)"/>
+      <path d="M470 100V88" stroke-width="1"/>
+      <circle cx="470" cy="86" r="2" fill="url(#faSoft)"/>
+      <path d="M464 128V142M478 128V142" stroke-width="1.1"/>
+    </g>
+
+    <!-- central onion dome -->
+    <path d="M445 60V74" stroke-width="1.3"/>
+    <path d="M438 64C442 58 448 58 452 64" fill="none" stroke-width="1.1"/>
+    <circle cx="445" cy="57" r="2.5" fill="url(#faSoft)"/>
+    <path d="M416 146C408 126 414 108 428 96C436 88 442 80 445 56C448 80 454 88 462 96C476 108 482 126 474 146Z" fill="url(#faGold)"/>
+    <path d="M426 146C420 128 426 112 436 102C440 97 443 90 445 80" fill="none" stroke="#FFF3D6" stroke-opacity=".6" stroke-width="1.3"/>
+    <path d="M445 62C445 96 436 120 426 136C422 142 418 144 418 146M445 62C445 96 454 120 464 136C468 142 472 144 472 146" fill="none" stroke="#8C6325" stroke-opacity=".65" stroke-width=".75"/>
+    <path d="M445 70V146" fill="none" stroke="#8C6325" stroke-opacity=".45" stroke-width=".7"/>
+    <path d="M414 146H476V154H414Z" fill="url(#faSoft)"/>
+    <path d="M420 150H470" stroke-width=".65" stroke-dasharray="2 4" stroke-opacity=".8"/>
+    <path d="M418 154V160M430 154V160M442 154V160M458 154V160M470 154V160" stroke-width=".7" stroke-opacity=".7"/>
+  </g>
+
+  <!-- foreground foliage and ground -->
+  <g stroke="#8A5E1F" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="url(#faGold)" fill-opacity=".85">
+      <path d="M2 200C8 184 20 174 36 170C30 180 32 188 42 192C28 194 14 198 4 204Z"/>
+      <path d="M18 202C24 190 36 182 50 180C44 188 44 196 48 202Z"/>
+      <path d="M518 202C512 186 500 176 484 172C490 182 488 190 478 194C492 196 506 200 516 206Z"/>
+      <path d="M500 204C494 192 482 184 468 182C474 190 474 198 470 204Z"/>
+      <path d="M108 190C112 182 122 178 132 178C126 182 124 186 126 190Z"/>
+      <path d="M210 190C214 182 224 178 234 178C228 182 226 186 228 190Z"/>
+      <path d="M356 190C360 182 370 178 380 178C374 182 372 186 374 190Z"/>
+    </g>
+    <g fill="none" stroke-width=".9" stroke-opacity=".75">
+      <path d="M10 188C18 180 28 176 36 176M16 190C24 184 32 182 40 182"/>
+      <path d="M510 190C502 182 492 178 484 178M504 192C496 186 488 184 480 184"/>
+      <path d="M60 190C66 184 72 182 78 182M444 190C450 184 456 182 462 182"/>
+    </g>
+    <path d="M0 198C90 194 180 194 260 196C340 198 430 196 520 194" fill="none" stroke-width="1.5"/>
+    <path d="M0 204C100 200 190 200 270 202C360 204 440 202 520 200" fill="none" stroke-width=".8" stroke-opacity=".6" stroke-dasharray="1 6"/>
+    <g fill="none" stroke-width=".9" stroke-opacity=".7">
+      <path d="M70 198l3-6l3 6M74 198l4-8l3 8M116 198l3-6l3 6M138 198l4-7l3 7M232 198l3-6l3 6M340 198l4-7l3 7M390 198l3-6l3 6M466 198l4-7l3 7"/>
+      <path d="M296 198l3-6l3 6M318 198l4-7l3 7"/>
+    </g>
+  </g>
+</svg>
