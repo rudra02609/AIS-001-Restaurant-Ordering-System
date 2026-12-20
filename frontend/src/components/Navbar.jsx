@@ -101,12 +101,6 @@ export default function Navbar() {
         alt=""
         aria-hidden="true"
       />
-      <img
-        className="site-nav__ornament"
-        src="/header/golden-lotus-ornament.svg"
-        alt=""
-        aria-hidden="true"
-      />
       <div className="site-nav__inner">
         <Logo dark />
         <nav className="site-nav__links" aria-label="Primary">
