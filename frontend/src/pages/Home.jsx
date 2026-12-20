@@ -8,7 +8,7 @@ import { formatINR, guestNotes, homeCategories, homeFavorites, getDish } from '.
 import { handleDishImageError } from '../data/dishImages'
 
 const favoriteImageStyles = {
-  'gujarati-thali': { objectFit: 'cover', objectPosition: 'center top' },
+  'gujarati-thali': { objectFit: 'cover', objectPosition: 'center' },
   khandvi: { objectFit: 'cover', objectPosition: 'center 52%' },
   'fafda-jalebi': { objectFit: 'cover', objectPosition: 'center top' },
 }
