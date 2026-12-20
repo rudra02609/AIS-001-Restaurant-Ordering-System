@@ -5270,6 +5270,7 @@ html.reduce-motion *::after {
   aspect-ratio: 345 / 152;
   overflow: hidden;
   background: #efe2c8;
+  container-type: inline-size;
 }
 
 .hf-fav__media img {
@@ -5281,15 +5282,21 @@ html.reduce-motion *::after {
 .hf-badge {
   position: absolute;
   top: 10px;
+  top: 2.7cqw;
   left: 10px;
+  left: 2.7cqw;
   z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
+  gap: 1.45cqw;
   min-width: 126px;
+  min-width: 36.5cqw;
   height: 27px;
+  height: 8cqw;
   padding: 0 11px;
+  padding: 0 3.2cqw;
   border: 1px solid rgba(196, 157, 86, 0.7);
   border-radius: 999px;
   background: #fff9ec;
@@ -5297,6 +5304,7 @@ html.reduce-motion *::after {
   color: #17382c;
   font-family: var(--sans);
   font-size: 9px;
+  font-size: 2.6cqw;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.1em;
@@ -5306,6 +5314,10 @@ html.reduce-motion *::after {
 
 .hf-badge svg {
   flex: none;
+  width: 11px;
+  width: 3.2cqw;
+  height: 11px;
+  height: 3.2cqw;
 }
 
 .hf-badge--gold svg {
