@@ -10,6 +10,7 @@ import {
   toUiOrder,
 } from '../api/orders'
 import { DELIVERY_FEE, TAX_RATE } from '../data/menu'
+import { getVariantKey, resolveDishImage, resolveVariantImage } from '../data/dishImages'
 
 const ShopContext = createContext(null)
 
@@ -53,7 +54,11 @@ function toUiItem(line) {
     name: line.name,
     price: line.unitPrice,
     qty: line.quantity,
-    image: line.imageUrl || FALLBACK_IMAGE,
+    image: resolveVariantImage(
+      line.slug,
+      getVariantKey(line.variantName || ''),
+      resolveDishImage(line.slug, line.imageUrl || FALLBACK_IMAGE),
+    ),
     meta: buildMeta(line),
     note: line.instructions || '',
   }
@@ -97,7 +102,7 @@ export function ShopProvider({ children }) {
   const applyCart = useCallback((cart) => {
     if (!cart) return
     linesRef.current = cart.items || []
-    setCartLines(cart.items || [])
+    setCartLines((cart.items || []).map(toUiItem))
     setPricing(cart.pricing || null)
     setCartToken(cart.token)
     writeCartToken(cart.token)
@@ -155,7 +160,7 @@ export function ShopProvider({ children }) {
     (dish, qty = 1, extras = {}) => {
       const key = extras.key || dish.slug
       const price = extras.price ?? dish.price
-      const image = extras.image || dish.image || FALLBACK_IMAGE
+      const image = extras.image || resolveDishImage(dish.slug, dish.image) || FALLBACK_IMAGE
       const meta = extras.meta || dish.meta || 'Made to order'
 
       const isQuick = extras.quick ?? !THALI_SLUGS.includes(dish.slug)

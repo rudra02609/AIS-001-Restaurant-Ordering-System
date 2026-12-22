@@ -5,11 +5,11 @@ import Navbar from '../components/Navbar.jsx'
 import { SlimFooter } from '../components/Footer.jsx'
 import Stepper from '../components/Stepper.jsx'
 import { formatINR } from '../data/menu'
+import { getVariantKey, handleDishImageError, resolveVariantImage } from '../data/dishImages'
 import { useMenu } from '../context/MenuContext.jsx'
 import { useShop } from '../context/ShopContext.jsx'
 
 const FALLBACK_VARIANT = { id: 'regular', label: 'Regular', note: 'Just as it comes', price: 0 }
-const THALI_IMAGE = '/images/dish-detail-thali.jpg'
 
 export default function Customize() {
   const { slug = 'gujarati-thali' } = useParams()
@@ -33,6 +33,17 @@ export default function Customize() {
   }, [slug, dish?.id])
 
   const variant = variants.find((entry) => entry.id === variantId) || variants[0]
+  const variantKey =
+    variant.key || getVariantKey(variant.label, variant.id === 'classic' || variant.id === 'regular')
+  const productImage = dish ? resolveVariantImage(dish.slug, variantKey, dish.image) : ''
+  const mediaImages = dish
+    ? variants.reduce((shots, entry) => {
+        const key = entry.key || getVariantKey(entry.label, entry.id === 'classic' || entry.id === 'regular')
+        const src = resolveVariantImage(dish.slug, key, dish.image)
+        if (src && !shots.some((shot) => shot.src === src)) shots.push({ src, variantKey: key })
+        return shots
+      }, [])
+    : []
   const addOnTotal = addOns
     .filter((addOn) => selectedAddOns.includes(addOn.id))
     .reduce((sum, addOn) => sum + addOn.price, 0)
@@ -54,7 +65,6 @@ export default function Customize() {
   function handleAdd() {
     if (!dish) return
     const key = [dish.slug, variant.id, ...selectedAddOns].join('|')
-    const productImage = dish.slug === 'gujarati-thali' ? THALI_IMAGE : dish.image
     addItem(
       {
         id: dish.id,
@@ -116,8 +126,6 @@ export default function Customize() {
     )
   }
 
-  const productImage = dish.slug === 'gujarati-thali' ? THALI_IMAGE : dish.image
-
   return (
     <div className="page page--customize">
       <Navbar />
@@ -128,8 +136,22 @@ export default function Customize() {
           </Link>
           <div className="customize__grid">
             <article className="product-card">
-              <div className="product-card__media">
-                <img src={productImage} alt={dish.name} />
+              <div className={`product-card__media${mediaImages.length > 1 ? ' product-card__media--variants' : ''}`}>
+                {mediaImages.map((shot) => {
+                  const active = shot.src === productImage
+                  return (
+                    <img
+                      key={shot.src}
+                      src={shot.src}
+                      alt={active ? dish.name : ''}
+                      aria-hidden={active ? undefined : 'true'}
+                      data-variant={shot.variantKey}
+                      className={active ? 'product-card__photo--active' : undefined}
+                      onError={handleDishImageError}
+                      draggable="false"
+                    />
+                  )
+                })}
               </div>
               <div className="product-card__body">
                 <div className="product-card__meta">

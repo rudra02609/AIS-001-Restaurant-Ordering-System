@@ -1923,6 +1923,29 @@ html.reduce-motion *::after {
   object-fit: contain;
 }
 
+.product-card__media.product-card__media--variants {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  height: auto;
+}
+
+.product-card__media.product-card__media--variants img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.product-card__media.product-card__media--variants img[data-variant="kathiyawadi"] {
+  object-position: left center;
+}
+
+.product-card__media.product-card__media--variants img.product-card__photo--active {
+  opacity: 1;
+}
+
 .product-card__body {
   padding: 28px 30px 30px;
 }
@@ -6901,6 +6924,7 @@ html.reduce-motion *::after {
   .hf-viewall,
   .hf-feast__btn,
   .hf-addbtn,
+  .product-card__media img,
   .site-footer__directions,
   .site-footer .site-footer__reduce-btn {
     transition: none;

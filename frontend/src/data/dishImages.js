@@ -36,6 +36,33 @@ export function resolveDishImage(slug, fallback = '') {
 }
 
 /**
+ * Variant photography for dishes whose variants are served differently.
+ * Keys are stable variant keys derived from the variant name, never DB ids.
+ */
+const VARIANT_IMAGES = {
+  'gujarati-thali': {
+    classic: '/images/gujarati-thali-classic.png',
+    kathiyawadi: '/images/dish-kathiyawadi-thali.jpg',
+  },
+}
+
+/** Derives a stable, DB-independent key for a variant from its label. */
+export function getVariantKey(name = '', isDefault = false) {
+  const value = String(name).toLowerCase()
+  if (value.includes('kathiyawadi')) return 'kathiyawadi'
+  if (value.includes('classic')) return 'classic'
+  if (value.includes('regular')) return 'regular'
+  return isDefault ? 'classic' : value.trim().replace(/[^a-z0-9]+/g, '-')
+}
+
+/** Returns the variant-specific photo, falling back to the dish photo. */
+export function resolveVariantImage(slug, variantKey, fallback = '') {
+  const photos = VARIANT_IMAGES[slug]
+  if (!photos) return fallback
+  return photos[variantKey] || photos.classic || fallback
+}
+
+/**
  * Per-dish framing for Menu cards (`~1.67:1` container) so each photograph
  * shows the full dish cleanly without awkward cropping, watermarks, or empty bars.
  */

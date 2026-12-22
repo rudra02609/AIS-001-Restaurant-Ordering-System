@@ -1,5 +1,6 @@
 import { apiFetch } from './client'
 import { categoryTaglines, dishMeta, variantNotes } from '../data/menu'
+import { getVariantKey, resolveDishImage } from '../data/dishImages'
 
 let catalog = { categories: [], items: [] }
 let catalogPromise = null
@@ -8,6 +9,7 @@ let catalogPromise = null
 export function normalizeItem(item) {
   const variants = (item.variants || []).map((variant) => ({
     id: variant.id,
+    key: getVariantKey(variant.name, variant.isDefault),
     label: variant.name,
     note: variantNotes[`${item.slug}|${variant.name}`] || '',
     price: variant.priceDelta,
@@ -25,7 +27,7 @@ export function normalizeItem(item) {
     slug: item.slug,
     name: item.name,
     description: item.description,
-    image: item.slug === 'gujarati-thali' ? '/images/gujarati-thali.jpg' : item.imageUrl,
+    image: resolveDishImage(item.slug, item.imageUrl),
     price: item.price,
     popular: Boolean(item.isPopular),
     available: item.isAvailable !== false,
