@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
-const roots = ["src", "tests", "prisma", "scripts"];
+const roots = ["src", "../tests/b_tests", "prisma", "scripts"];
 const extraFiles = ["vitest.config.ts", "eslint.config.mjs"];
 const skipDirs = new Set(["node_modules", "dist", "coverage", "migrations"]);
 const extensions = new Set([".ts", ".mjs", ".js", ".prisma"]);
