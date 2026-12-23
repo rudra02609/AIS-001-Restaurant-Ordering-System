@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-export const LOGO_ASSETS = {
+const LOGO_ASSETS = {
   emeraldGold: '/logo/aangan-logo-emerald-gold.png',
   ivory: '/logo/aangan-logo-ivory.png',
 }
