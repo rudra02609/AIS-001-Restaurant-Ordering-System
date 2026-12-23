@@ -36,29 +36,6 @@ function requestSignature({ slug, variantId, addOnIds, note }) {
   return [slug, variantId || '', [...(addOnIds || [])].sort().join(','), note || ''].join('~')
 }
 
-function buildMeta(line) {
-  const parts = []
-  if (line.variantName) parts.push(line.variantName)
-  const addOnNames = (line.addOns || []).map((entry) => entry.name)
-  if (addOnNames.length) parts.push(addOnNames.join(', '))
-  if (line.instructions) parts.push(line.instructions)
-  return parts.length ? parts.join(' · ') : 'Made to order'
-}
-
-function toUiItem(line) {
-  return {
-    key: line.id,
-    id: line.id,
-    slug: line.slug,
-    name: line.name,
-    price: line.unitPrice,
-    qty: line.quantity,
-    image: line.imageUrl || FALLBACK_IMAGE,
-    meta: buildMeta(line),
-    note: line.instructions || '',
-  }
-}
-
 async function resolveMenuItem(dish) {
   if (dish.id) return dish
   await loadMenu()

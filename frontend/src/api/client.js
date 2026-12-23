@@ -38,7 +38,7 @@ export async function apiFetch(path, { method = 'GET', body, headers = {}, cartT
     })
   }
 
-  let payload = null
+  let payload
   try {
     payload = await response.json()
   } catch {
