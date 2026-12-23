@@ -18,7 +18,7 @@ export function getApiBase() {
  * Calls the AIS-001 API and unwraps the `{ success, data | error }` envelope.
  * Throws an ApiError carrying the server message so callers can show it verbatim.
  */
-export async function apiFetch(path, { method = 'GET', body, headers = {}, cartToken, signal } = {}) {
+export async function apiFetch(path, { method = 'GET', body, headers = {}, cartToken, signal, cache } = {}) {
   const requestHeaders = { Accept: 'application/json', ...headers }
   if (body !== undefined) requestHeaders['Content-Type'] = 'application/json'
   if (cartToken) requestHeaders['x-cart-token'] = cartToken
@@ -30,6 +30,7 @@ export async function apiFetch(path, { method = 'GET', body, headers = {}, cartT
       headers: requestHeaders,
       body: body === undefined ? undefined : JSON.stringify(body),
       signal,
+      ...(cache ? { cache } : {}),
     })
   } catch {
     throw new ApiError('Could not reach the server. Check your connection and try again.', {

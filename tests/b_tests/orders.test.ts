@@ -1,9 +1,27 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import request from "supertest";
-import { app } from "./helpers/api";
+import { app, bearer, getAdminToken } from "./helpers/api";
 import { getItemBySlug, resetOrdersAndCarts } from "./helpers/db";
 
+let adminToken = "";
+
+async function createPickupOrder() {
+  const item = await getItemBySlug("tea");
+  const response = await request(app).post("/api/v1/orders").send({
+    customerName: "Tracking Customer",
+    customerPhone: "9123456789",
+    orderType: "PICKUP",
+    paymentMethod: "COD",
+    items: [{ menuItemId: item.id, quantity: 1 }],
+  });
+  return response.body.data;
+}
+
 describe("order creation and secure tracking", () => {
+  beforeAll(async () => {
+    adminToken = await getAdminToken();
+  });
+
   beforeEach(async () => {
     await resetOrdersAndCarts();
   });
@@ -47,6 +65,28 @@ describe("order creation and secure tracking", () => {
     expect(tracking.body.data.reference).toBe(created.body.data.reference);
     expect(tracking.body.data.status).toBe("PLACED");
     expect(tracking.body.data.trackingToken).toBeUndefined();
+  });
+
+  it("returns the latest persisted status and history without caching", async () => {
+    const order = await createPickupOrder();
+    const update = await request(app)
+      .patch(`/api/v1/admin/orders/${order.id}/status`)
+      .set("Authorization", bearer(adminToken))
+      .send({ status: "CONFIRMED", note: "Kitchen confirmed" });
+    expect(update.status).toBe(200);
+    expect(update.body.data.status).toBe("CONFIRMED");
+
+    const tracking = await request(app).get(`/api/v1/orders/track/${order.trackingToken}`);
+    expect(tracking.status).toBe(200);
+    expect(tracking.body.data.status).toBe("CONFIRMED");
+    expect(tracking.body.data.statusHistory.map((entry: { status: string }) => entry.status)).toEqual([
+      "PLACED",
+      "CONFIRMED",
+    ]);
+    expect(tracking.headers["cache-control"]).toContain("no-store");
+
+    const missing = await request(app).get(`/api/v1/orders/track/${"x".repeat(32)}`);
+    expect(missing.status).toBe(404);
   });
 
   it("applies zero delivery fee for pickup orders", async () => {

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
@@ -6,47 +5,16 @@ import { SlimFooter } from '../components/Footer.jsx'
 import { OrderDetails, OrderTimeline } from '../components/OrderBlocks.jsx'
 import {
   STATUS_STEP,
-  fetchTrackedOrder,
   readTrackingToken,
+  statusBannerText,
   statusHeadline,
   statusLabel,
 } from '../api/orders'
-import { useShop } from '../context/ShopContext.jsx'
-
-const TERMINAL = ['COMPLETED', 'CANCELLED']
+import { useTrackedOrder } from '../hooks/useTrackedOrder'
 
 export default function Tracking() {
-  const { order } = useShop()
   const token = readTrackingToken()
-  const contextToken = order?.trackingToken || ''
-  const contextMatch = contextToken && contextToken === token ? order : null
-
-  const [tracked, setTracked] = useState(null)
-  const [fetchError, setFetchError] = useState('')
-  const [fetching, setFetching] = useState(Boolean(token) && !contextMatch)
-  const [attempt, setAttempt] = useState(0)
-
-  useEffect(() => {
-    if (!token || contextMatch) return undefined
-    let cancelled = false
-    setFetching(true)
-    setFetchError('')
-    fetchTrackedOrder(token)
-      .then((data) => {
-        if (!cancelled) setTracked(data)
-      })
-      .catch((error) => {
-        if (!cancelled) setFetchError(error.message)
-      })
-      .finally(() => {
-        if (!cancelled) setFetching(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [token, contextMatch, attempt])
-
-  const data = tracked || contextMatch
+  const { order: data, error: fetchError, isLoading, retry } = useTrackedOrder(token)
 
   if (!token && !data) {
     return (
@@ -71,7 +39,7 @@ export default function Tracking() {
     )
   }
 
-  if (!data && fetching) {
+  if (!data && isLoading) {
     return (
       <div className="page page--tracking">
         <Navbar />
@@ -103,7 +71,7 @@ export default function Tracking() {
               <span className="eyebrow">Order unavailable</span>
               <h2>We couldn’t load that order.</h2>
               <p>{fetchError}</p>
-              <button type="button" className="btn btn--forest" onClick={() => setAttempt((value) => value + 1)}>
+              <button type="button" className="btn btn--forest" onClick={retry}>
                 Try again
               </button>
             </div>
@@ -114,15 +82,7 @@ export default function Tracking() {
     )
   }
 
-  const isPickup = data.fulfillment === 'pickup'
-  const isTerminal = TERMINAL.includes(data.status)
-  const bannerText = isTerminal
-    ? data.status === 'COMPLETED'
-      ? 'Thanks for ordering from AANGAN Gujarati Restaurant.'
-      : 'Nothing further will happen with this order.'
-    : isPickup
-      ? 'Pickup estimate · 15–25 min'
-      : 'Delivery estimate · 30–40 min'
+  const bannerText = statusBannerText(data.status, data.fulfillment)
 
   return (
     <div className="page page--tracking">
@@ -143,7 +103,11 @@ export default function Tracking() {
                 <h2 className="status-banner__title">{statusHeadline(data.status)}</h2>
                 <p className="status-banner__text">{bannerText}</p>
               </section>
-              <OrderTimeline current={STATUS_STEP[data.status] ?? 0} />
+              <OrderTimeline
+                current={STATUS_STEP[data.status] ?? 0}
+                status={data.status}
+                fulfillment={data.fulfillment}
+              />
             </div>
             <div className="order-aside">
               <OrderDetails order={data} />

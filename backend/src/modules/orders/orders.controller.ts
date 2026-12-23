@@ -18,6 +18,7 @@ export const handleCreateOrder = asyncHandler(async (req, res) => {
 });
 
 export const handleTrackOrder = asyncHandler(async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
   const order = await trackOrder(req.params.trackingToken as string);
   sendSuccess(res, order);
 });

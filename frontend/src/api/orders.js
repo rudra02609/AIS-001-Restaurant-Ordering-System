@@ -43,6 +43,14 @@ export function statusHeadline(status) {
   return headlines[status] || headlines.PLACED
 }
 
+export function statusBannerText(status, fulfillment = 'delivery') {
+  if (status === 'COMPLETED') return 'Thanks for ordering from AANGAN Gujarati Restaurant.'
+  if (status === 'CANCELLED') return 'Nothing further will happen with this order.'
+  return fulfillment === 'pickup'
+    ? 'Pickup estimate · 15–25 min'
+    : 'Delivery estimate · 30–40 min'
+}
+
 /** Converts the API order payload into the shape OrderDetails renders. */
 export function toUiOrder(order) {
   const payment = order.payments?.[0]
@@ -98,8 +106,11 @@ export async function confirmSandboxPayment({ paymentId, trackingToken, outcome 
   })
 }
 
-export async function fetchTrackedOrder(trackingToken) {
-  const order = await apiFetch(`/orders/track/${encodeURIComponent(trackingToken)}`)
+export async function fetchTrackedOrder(trackingToken, { signal } = {}) {
+  const order = await apiFetch(`/orders/track/${encodeURIComponent(trackingToken)}`, {
+    signal,
+    cache: 'no-store',
+  })
   return toUiOrder(order)
 }
 
