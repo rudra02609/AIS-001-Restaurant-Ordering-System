@@ -3,16 +3,28 @@ import { ArrowRight } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import { SlimFooter } from '../components/Footer.jsx'
 import { OrderDetails, OrderTimeline } from '../components/OrderBlocks.jsx'
-import { STATUS_STEP, statusHeadline, statusLabel } from '../api/orders'
+import {
+  STATUS_STEP,
+  readTrackingToken,
+  statusBannerText,
+  statusHeadline,
+  statusLabel,
+} from '../api/orders'
 import { useShop } from '../context/ShopContext.jsx'
+import { useTrackedOrder } from '../hooks/useTrackedOrder'
 
 export default function OrderPlaced() {
-  const { order } = useShop()
+  const { order: contextOrder } = useShop()
+  const token = contextOrder?.trackingToken || readTrackingToken()
+  const { order: trackedOrder } = useTrackedOrder(token, contextOrder)
+  const data = trackedOrder || contextOrder
 
-  if (!order) return <Navigate to="/menu" replace />
+  if (!data) return <Navigate to="/menu" replace />
 
-  const data = order
   const isPlaced = data.status === 'PLACED'
+  const bannerText = isPlaced
+    ? 'The kitchen will confirm your order shortly.'
+    : statusBannerText(data.status, data.fulfillment)
 
   return (
     <div className="page page--order">
@@ -33,13 +45,13 @@ export default function OrderPlaced() {
                 <h2 className="status-banner__title">
                   {isPlaced ? 'Order received.' : statusHeadline(data.status)}
                 </h2>
-                <p className="status-banner__text">
-                  {isPlaced
-                    ? 'The kitchen will confirm your order shortly.'
-                    : 'Follow your order below for live updates.'}
-                </p>
+                <p className="status-banner__text">{bannerText}</p>
               </section>
-              <OrderTimeline current={STATUS_STEP[data.status] ?? 0} />
+              <OrderTimeline
+                current={STATUS_STEP[data.status] ?? 0}
+                status={data.status}
+                fulfillment={data.fulfillment}
+              />
             </div>
             <div className="order-aside">
               <OrderDetails order={data} />
