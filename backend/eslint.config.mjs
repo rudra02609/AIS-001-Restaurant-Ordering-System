@@ -5,10 +5,10 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    ignores: ["dist/**", "node_modules/**", "coverage/**", "prisma/migrations/**"],
+    ignores: ["backend/dist/**", "**/node_modules/**", "backend/coverage/**", "backend/prisma/migrations/**"],
   },
   {
-    files: ["src/**/*.ts", "tests/**/*.ts", "prisma/**/*.ts"],
+    files: ["backend/src/**/*.ts", "tests/b_tests/**/*.ts", "backend/prisma/**/*.ts"],
     rules: {
       "max-lines": ["error", { max: 150, skipBlankLines: false, skipComments: false }],
       "@typescript-eslint/no-explicit-any": "off",

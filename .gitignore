@@ -17,6 +17,12 @@ dist-ssr
 .env.*
 !.env.example
 !.env.*.example
+.frontend_env
+.frontend_env.*
+!.frontend_env.example
+.backend_env
+.backend_env.*
+!.backend_env.example
 
 # Prisma / local tooling
 backend/prisma/generated
