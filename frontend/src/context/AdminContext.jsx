@@ -36,7 +36,6 @@ export function AdminProvider({ children }) {
 
   const login = useCallback(
     async (email, password) => {
-      setIsLoading(true)
       setError(null)
       try {
         const response = await apiLogin(email, password)
@@ -45,8 +44,6 @@ export function AdminProvider({ children }) {
       } catch (err) {
         setError(err.message)
         throw err
-      } finally {
-        setIsLoading(false)
       }
     },
     [],

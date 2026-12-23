@@ -5,7 +5,7 @@ import { useAdmin } from '../context/AdminContext.jsx'
 
 export default function AdminLoginDialog({ open, onClose }) {
   const { login, error } = useAdmin()
-  const [email, setEmail] = useState('admin@ais001.local')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [localError, setLocalError] = useState('')
@@ -55,7 +55,7 @@ export default function AdminLoginDialog({ open, onClose }) {
             className="admin-input"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@ais001.local"
+            placeholder="Enter your email"
             disabled={isSubmitting}
             autoFocus
           />
@@ -73,7 +73,6 @@ export default function AdminLoginDialog({ open, onClose }) {
             placeholder="Enter your password"
             disabled={isSubmitting}
           />
-          <p className="admin-hint">Default: ChangeMe123!</p>
         </div>
         <div className="admin-actions">
           <button type="button" className="btn btn--ghost-dark" onClick={onClose} disabled={isSubmitting}>

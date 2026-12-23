@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Check, X } from 'lucide-react'
 import { useShop } from '../context/ShopContext.jsx'
 import { formatINR } from '../data/menu'
+import { handleDishImageError } from '../data/dishImages'
 import Logo from './Logo.jsx'
 
 export function ToastLayer() {
@@ -55,7 +56,7 @@ export function ToastLayer() {
         <h3 className="toast__title">Good choice.</h3>
         <p className="toast__text">Your {toast.name} is in the bag.</p>
         <div className="toast__item">
-          <img src={toast.image} alt="" className="toast__thumb" />
+          <img src={toast.image} alt="" className="toast__thumb" onError={handleDishImageError} />
           <div className="toast__item-text">
             <strong>{toast.name}</strong>
             <span>Made to order</span>
@@ -112,7 +113,7 @@ export function BagDrawer() {
               <ul className="bag-drawer__list">
                 {items.map((item) => (
                   <li key={item.key} className="bag-drawer__row">
-                    <img src={item.image} alt="" />
+                    <img src={item.image} alt="" onError={handleDishImageError} />
                     <div className="bag-drawer__row-text">
                       <strong>{item.name}</strong>
                       <span>{item.meta}</span>

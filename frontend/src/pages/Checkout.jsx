@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import { SlimFooter } from '../components/Footer.jsx'
 import Modal from '../components/Modal.jsx'
-import { PICKUP_POINT } from '../api/orders'
+import { PICKUP_POINT, buildPickupPoint, fetchPublicSettings } from '../api/settings'
 import { useShop } from '../context/ShopContext.jsx'
 import { formatINR } from '../data/menu'
 
@@ -25,10 +25,23 @@ export default function Checkout() {
   const [errors, setErrors] = useState({})
   const [submitError, setSubmitError] = useState('')
   const [placing, setPlacing] = useState(false)
+  const [pickupPoint, setPickupPoint] = useState(PICKUP_POINT)
 
   useEffect(() => {
     setOrderType(fulfillment === 'delivery' ? 'DELIVERY' : 'PICKUP')
   }, [fulfillment, setOrderType])
+
+  useEffect(() => {
+    let active = true
+    fetchPublicSettings()
+      .then((settings) => {
+        if (active && settings) setPickupPoint(buildPickupPoint(settings))
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
 
   const delivery = fulfillment === 'delivery' ? totals.delivery : 0
   const total = totals.total
@@ -194,8 +207,8 @@ export default function Checkout() {
                   </div>
                 ) : (
                   <div className="pickup-point">
-                    <strong>{PICKUP_POINT.title}</strong>
-                    <span>{PICKUP_POINT.detail}</span>
+                    <strong>{pickupPoint.title}</strong>
+                    <span>{pickupPoint.detail}</span>
                   </div>
                 )}
 

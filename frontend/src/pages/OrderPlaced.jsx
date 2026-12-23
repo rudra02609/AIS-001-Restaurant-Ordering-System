@@ -21,7 +21,7 @@ export default function OrderPlaced() {
         <div className="container">
           <span className="eyebrow">03 / Order status</span>
           <h1 className="flow-title">Order placed.</h1>
-          <p className="flow-sub">Thanks for ordering from Sona &amp; Sons. Follow your order below.</p>
+          <p className="flow-sub">Thanks for ordering from AANGAN Gujarati Restaurant. Follow your order below.</p>
 
           <div className="order-layout">
             <div className="order-main">

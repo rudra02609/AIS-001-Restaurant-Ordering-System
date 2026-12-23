@@ -637,6 +637,11 @@
 
 /* ---------- Menu table ---------- */
 
+.admin-table__row--categories {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  min-width: 0;
+}
+
 .admin-table--menu {
   overflow-x: auto;
 }
@@ -954,6 +959,10 @@
   flex: 1;
 }
 
+.admin-order-detail__actions--payment {
+  margin-top: 8px;
+}
+
 .admin-status-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1193,6 +1202,12 @@
   background: #fdf2f2;
   border: 1px solid #f4c7c7;
   color: #9b2c2c;
+}
+
+.admin-alert--success {
+  background: #edf6ef;
+  border: 1px solid #c5e0cc;
+  color: #2e6a45;
 }
 
 .admin-hint {

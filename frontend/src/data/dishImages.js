@@ -35,6 +35,18 @@ export function resolveDishImage(slug, fallback = '') {
   return file ? encodePath(`/menu/${file}`) : fallback
 }
 
+const THALI_DISPLAY_IMAGES = {
+  'gujarati-thali': '/menu/display/gujarati-thali.png',
+  'kathiyawadi-thali': '/menu/display/kathiyawadi-thali.png',
+  'mini-gujarati-thali': '/menu/display/mini-gujarati-thali.png',
+}
+
+export function resolveMenuItemImage(slug, fallback = '') {
+  const display = THALI_DISPLAY_IMAGES[slug]
+  if (display) return display
+  return resolveDishImage(slug, fallback)
+}
+
 /**
  * Variant photography for dishes whose variants are served differently.
  * Keys are stable variant keys derived from the variant name, never DB ids.
@@ -67,7 +79,9 @@ export function resolveVariantImage(slug, variantKey, fallback = '') {
  * shows the full dish cleanly without awkward cropping, watermarks, or empty bars.
  */
 const DISH_IMAGE_FIT = {
-  'gujarati-thali': { objectFit: 'cover', objectPosition: 'center 74%' },
+  'gujarati-thali': { objectFit: 'cover', objectPosition: 'center' },
+  'kathiyawadi-thali': { objectFit: 'cover', objectPosition: 'center' },
+  'mini-gujarati-thali': { objectFit: 'cover', objectPosition: 'center' },
   'white-dhokla': { objectFit: 'cover', objectPosition: 'center 54%' },
   'nylon-khaman': { objectFit: 'cover', objectPosition: 'center 48%' },
   'khandvi': { objectFit: 'cover', objectPosition: 'center 50%' },

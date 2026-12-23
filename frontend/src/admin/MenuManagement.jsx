@@ -2,11 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Plus, Search } from 'lucide-react'
 import AdminDialog, { AdminBadge, AdminHeader } from './AdminDialog.jsx'
 import {
+  createCategory,
   createMenuItem,
+  deleteCategory,
   deleteMenuItem,
   listAdminCategories,
   listAdminMenuItems,
   toggleItemAvailability,
+  updateCategory,
   updateMenuItem,
 } from '../api/admin'
 import { useMenu } from '../context/MenuContext.jsx'
@@ -21,6 +24,16 @@ function makeBlankDraft(categories) {
     imageUrl: '',
     isAvailable: true,
     isPopular: false,
+  }
+}
+
+function makeBlankCategoryDraft() {
+  return {
+    name: '',
+    description: '',
+    imageUrl: '',
+    sortOrder: '0',
+    isActive: true,
   }
 }
 
@@ -48,6 +61,15 @@ export default function MenuManagement() {
   const [formError, setFormError] = useState('')
   const [isSaving, setIsSaving] = useState(false)
   const [savedMessage, setSavedMessage] = useState('')
+
+  const [categoryOpen, setCategoryOpen] = useState(false)
+  const [categoryDraft, setCategoryDraft] = useState(makeBlankCategoryDraft)
+  const [editingCategoryId, setEditingCategoryId] = useState('')
+  const [categoryFormError, setCategoryFormError] = useState('')
+  const [categoryNotice, setCategoryNotice] = useState('')
+  const [categorySaving, setCategorySaving] = useState(false)
+  const [categoryDeleteTarget, setCategoryDeleteTarget] = useState(null)
+  const [categoryDeleteError, setCategoryDeleteError] = useState('')
 
   const loadData = useCallback(async () => {
     try {
@@ -82,6 +104,126 @@ export default function MenuManagement() {
     if (sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price)
     return list
   }, [items, search, filter, sort])
+
+  function openCategories() {
+    setCategoryFormError('')
+    setCategoryNotice('')
+    setEditingCategoryId('')
+    setCategoryDraft(makeBlankCategoryDraft())
+    setCategoryOpen(true)
+  }
+
+  function resetCategoryForm() {
+    setCategoryFormError('')
+    setEditingCategoryId('')
+    setCategoryDraft(makeBlankCategoryDraft())
+  }
+
+  function startEditCategory(category) {
+    setCategoryFormError('')
+    setCategoryNotice('')
+    setEditingCategoryId(category.id)
+    setCategoryDraft({
+      name: category.name,
+      description: category.description || '',
+      imageUrl: category.imageUrl || '',
+      sortOrder: String(category.sortOrder ?? 0),
+      isActive: category.isActive !== false,
+    })
+  }
+
+  async function refreshCategories() {
+    const cats = (await listAdminCategories()) || []
+    setCategories(cats)
+    return cats
+  }
+
+  async function saveCategory(event) {
+    event.preventDefault()
+    setCategoryFormError('')
+    setCategoryNotice('')
+    const editingId = editingCategoryId
+    const name = categoryDraft.name.trim()
+    const description = categoryDraft.description.trim()
+    const imageUrl = categoryDraft.imageUrl.trim()
+    const sortOrder = Number(categoryDraft.sortOrder)
+    if (name.length < 2) {
+      setCategoryFormError('Category name must be at least 2 characters.')
+      return
+    }
+    if (!Number.isInteger(sortOrder) || sortOrder < 0 || sortOrder > 999) {
+      setCategoryFormError('Sort order must be a whole number between 0 and 999.')
+      return
+    }
+
+    setCategorySaving(true)
+    try {
+      if (editingId) {
+        await updateCategory(editingId, {
+          name,
+          description: description || null,
+          imageUrl: imageUrl || null,
+          sortOrder,
+          isActive: categoryDraft.isActive,
+        })
+      } else {
+        await createCategory({
+          name,
+          ...(description ? { description } : {}),
+          ...(imageUrl ? { imageUrl } : {}),
+          sortOrder,
+          isActive: categoryDraft.isActive,
+        })
+      }
+      const cats = await refreshCategories()
+      if (editingId) {
+        const updatedCategory = cats.find((category) => category.id === editingId)
+        if (updatedCategory) {
+          setItems((prev) =>
+            prev.map((item) =>
+              item.category?.id === updatedCategory.id
+                ? {
+                    ...item,
+                    category: {
+                      id: updatedCategory.id,
+                      name: updatedCategory.name,
+                      slug: updatedCategory.slug,
+                    },
+                  }
+                : item,
+            ),
+          )
+        }
+      }
+      setCategoryNotice(editingId ? `"${name}" has been updated.` : `"${name}" has been added.`)
+      resetCategoryForm()
+      reloadPublicMenu()
+    } catch (err) {
+      setCategoryFormError(err.message || 'Failed to save category.')
+    } finally {
+      setCategorySaving(false)
+    }
+  }
+
+  async function confirmDeleteCategory() {
+    if (!categoryDeleteTarget) return
+    setCategoryDeleteError('')
+    setCategorySaving(true)
+    try {
+      const deleted = categoryDeleteTarget
+      await deleteCategory(deleted.id)
+      await refreshCategories()
+      setCategoryDeleteTarget(null)
+      if (filter === deleted.id) setFilter('ALL')
+      if (editingCategoryId === deleted.id) resetCategoryForm()
+      setCategoryNotice(`"${deleted.name}" has been deleted.`)
+      reloadPublicMenu()
+    } catch (err) {
+      setCategoryDeleteError(err.message || 'Failed to delete category.')
+    } finally {
+      setCategorySaving(false)
+    }
+  }
 
   function openAdd() {
     setFormError('')
@@ -227,9 +369,14 @@ export default function MenuManagement() {
         title="Menu management"
         subtitle="Manage dishes, prices and availability."
         action={
-          <button type="button" className="admin-btn admin-btn--primary" onClick={openAdd}>
-            <Plus size={14} /> Add new item
-          </button>
+          <div className="admin-actions">
+            <button type="button" className="admin-btn admin-btn--ghost" onClick={openCategories}>
+              Manage categories
+            </button>
+            <button type="button" className="admin-btn admin-btn--primary" onClick={openAdd}>
+              <Plus size={14} /> Add new item
+            </button>
+          </div>
         }
       />
 
@@ -338,6 +485,149 @@ export default function MenuManagement() {
           {!isLoading && visible.length === 0 && <div className="admin-empty">No dishes match this search.</div>}
         </div>
       </section>
+
+      <AdminDialog
+        open={categoryOpen}
+        onClose={() => setCategoryOpen(false)}
+        title="Manage categories"
+        subtitle="Add, edit and organize the menu categories."
+        drawer
+      >
+        {categoryNotice && <div className="admin-alert admin-alert--success">{categoryNotice}</div>}
+        <form className="admin-form" onSubmit={saveCategory}>
+          {categoryFormError && <div className="admin-alert admin-alert--error">{categoryFormError}</div>}
+          <label className="admin-field">
+            <span>{editingCategoryId ? 'Editing category' : 'New category'}</span>
+            <input
+              value={categoryDraft.name}
+              onChange={(event) => setCategoryDraft({ ...categoryDraft, name: event.target.value })}
+              placeholder="e.g. Gujarati Thali"
+              disabled={categorySaving}
+            />
+          </label>
+          <label className="admin-field">
+            <span>Description (optional)</span>
+            <textarea
+              rows={2}
+              value={categoryDraft.description}
+              onChange={(event) => setCategoryDraft({ ...categoryDraft, description: event.target.value })}
+              placeholder="Short category description"
+              disabled={categorySaving}
+            />
+          </label>
+          <label className="admin-field">
+            <span>Image URL (optional)</span>
+            <input
+              value={categoryDraft.imageUrl}
+              onChange={(event) => setCategoryDraft({ ...categoryDraft, imageUrl: event.target.value })}
+              placeholder="/menu/category-image.jpg"
+              disabled={categorySaving}
+            />
+          </label>
+          <label className="admin-field">
+            <span>Sort order</span>
+            <input
+              type="number"
+              min="0"
+              max="999"
+              step="1"
+              value={categoryDraft.sortOrder}
+              onChange={(event) => setCategoryDraft({ ...categoryDraft, sortOrder: event.target.value })}
+              disabled={categorySaving}
+            />
+          </label>
+          <label className="admin-field">
+            <span>Visibility</span>
+            <select
+              value={categoryDraft.isActive ? 'active' : 'hidden'}
+              onChange={(event) => setCategoryDraft({ ...categoryDraft, isActive: event.target.value === 'active' })}
+              disabled={categorySaving}
+            >
+              <option value="active">Active</option>
+              <option value="hidden">Hidden</option>
+            </select>
+          </label>
+          <div className="admin-dialog__actions">
+            {editingCategoryId && (
+              <button type="button" className="admin-btn admin-btn--ghost" onClick={resetCategoryForm} disabled={categorySaving}>
+                Cancel edit
+              </button>
+            )}
+            <button type="submit" className="admin-btn admin-btn--primary" disabled={categorySaving}>
+              {categorySaving ? 'Saving…' : editingCategoryId ? 'Save category' : 'Add category'}
+            </button>
+          </div>
+        </form>
+
+        <hr className="admin-rule" />
+        <h3 className="admin-subhead">Menu categories</h3>
+        {categories.length === 0 ? (
+          <div className="admin-empty">No categories yet.</div>
+        ) : (
+          <div className="admin-table admin-table--categories">
+            {categories.map((category) => (
+              <div className="admin-table__row admin-table__row--categories" key={category.id}>
+                <div className="admin-item-cell">
+                  <strong>{category.name}</strong>
+                  <span>
+                    {category.itemCount ?? 0} {category.itemCount === 1 ? 'item' : 'items'} · Sort {category.sortOrder ?? 0}
+                  </span>
+                </div>
+                <AdminBadge tone={category.isActive ? 'green' : 'amber'} dot>
+                  {category.isActive ? 'Active' : 'Hidden'}
+                </AdminBadge>
+                <span className="admin-actions">
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--ghost admin-btn--xs"
+                    onClick={() => startEditCategory(category)}
+                    disabled={categorySaving}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--danger admin-btn--xs"
+                    onClick={() => {
+                      setCategoryDeleteError('')
+                      setCategoryDeleteTarget(category)
+                    }}
+                    disabled={categorySaving}
+                  >
+                    Delete
+                  </button>
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </AdminDialog>
+
+      <AdminDialog
+        open={Boolean(categoryDeleteTarget)}
+        onClose={() => setCategoryDeleteTarget(null)}
+        title={categoryDeleteTarget ? `Delete "${categoryDeleteTarget.name}"?` : 'Delete category?'}
+        subtitle="Categories with menu items cannot be deleted until their items are moved or removed."
+      >
+        {categoryDeleteError && <div className="admin-alert admin-alert--error">{categoryDeleteError}</div>}
+        <label className="admin-field">
+          <span>Selected category</span>
+          <input value={categoryDeleteTarget?.name || ''} readOnly />
+        </label>
+        <div className="admin-dialog__actions">
+          <button
+            type="button"
+            className="admin-btn admin-btn--ghost"
+            onClick={() => setCategoryDeleteTarget(null)}
+            disabled={categorySaving}
+          >
+            Keep category
+          </button>
+          <button type="button" className="admin-btn admin-btn--danger" onClick={confirmDeleteCategory} disabled={categorySaving}>
+            {categorySaving ? 'Deleting…' : 'Delete category'}
+          </button>
+        </div>
+      </AdminDialog>
 
       <AdminDialog
         open={addOpen}

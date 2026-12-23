@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import AdminDialog, { AdminBadge, AdminHeader } from './AdminDialog.jsx'
-import { cancelOrder, listAdminOrders, updateOrderStatus } from '../api/admin'
+import { cancelOrder, listAdminOrders, updateOrderStatus, updatePaymentStatus } from '../api/admin'
 import { formatINR } from '../data/menu'
 
 const statusOptions = [
@@ -49,6 +49,28 @@ const paymentTone = {
   REFUNDED: 'red',
 }
 
+const paymentTransitions = {
+  PENDING: ['PAID', 'FAILED'],
+  PAID: ['REFUNDED'],
+  FAILED: ['PENDING'],
+  REFUNDED: [],
+}
+
+const paymentActionLabel = {
+  PENDING: 'Retry payment',
+  PAID: 'Mark as paid',
+  FAILED: 'Mark as failed',
+  REFUNDED: 'Mark as refunded',
+}
+
+function nextPaymentStatusesFor(payment) {
+  return payment ? paymentTransitions[payment.status] || [] : []
+}
+
+function paymentMethodLabel(method) {
+  return method === 'SANDBOX_ONLINE' ? 'Sandbox online' : 'Cash on delivery'
+}
+
 function nextStatusesFor(order) {
   if (!order) return []
   switch (order.status) {
@@ -89,6 +111,7 @@ export default function Orders() {
   const [selectedId, setSelectedId] = useState('')
   const [updateOpen, setUpdateOpen] = useState(false)
   const [cancelOpen, setCancelOpen] = useState(false)
+  const [paymentOpen, setPaymentOpen] = useState(false)
   const [actionError, setActionError] = useState('')
   const [isSaving, setIsSaving] = useState(false)
   const [savedMessage, setSavedMessage] = useState('')
@@ -129,6 +152,7 @@ export default function Orders() {
   const selected = orders.find((order) => order.id === selectedId) || visible[0] || null
   const primaryPayment = selected?.payments?.[0] || null
   const nextStatuses = nextStatusesFor(selected)
+  const nextPaymentStatuses = nextPaymentStatusesFor(primaryPayment)
 
   async function handleUpdateStatus(nextStatus) {
     if (!selected) return
@@ -141,6 +165,35 @@ export default function Orders() {
       setSavedMessage(`Order #${updated.reference} is now ${statusLabel[updated.status] || updated.status}.`)
     } catch (err) {
       setActionError(err.message || 'Failed to update status.')
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  async function handleUpdatePayment(nextStatus) {
+    if (!selected || !primaryPayment) return
+    setActionError('')
+    setIsSaving(true)
+    try {
+      const updatedPayment = await updatePaymentStatus(primaryPayment.id, nextStatus)
+      setOrders((prev) =>
+        prev.map((order) =>
+          order.id === selected.id
+            ? {
+                ...order,
+                payments: (order.payments || []).map((payment) =>
+                  payment.id === updatedPayment.id ? updatedPayment : payment,
+                ),
+              }
+            : order,
+        ),
+      )
+      setPaymentOpen(false)
+      setSavedMessage(
+        `Payment for order #${selected.reference} is now ${paymentLabel[updatedPayment.status] || updatedPayment.status}.`,
+      )
+    } catch (err) {
+      setActionError(err.message || 'Failed to update payment status.')
     } finally {
       setIsSaving(false)
     }
@@ -302,9 +355,9 @@ export default function Orders() {
               <span className="admin-label">Payment status</span>
               <input
                 className="admin-input"
-                value={`${paymentLabel[primaryPayment?.status || 'PENDING'] || 'Due'} · ${
-                  primaryPayment?.method === 'SANDBOX_ONLINE' ? 'Sandbox online' : 'Cash on delivery'
-                }`}
+                value={`${paymentLabel[primaryPayment?.status || 'PENDING'] || 'Due'} · ${paymentMethodLabel(
+                  primaryPayment?.method,
+                )}`}
                 readOnly
               />
               <div className="admin-order-detail__actions">
@@ -329,6 +382,19 @@ export default function Orders() {
                   }}
                 >
                   Cancel order
+                </button>
+              </div>
+              <div className="admin-order-detail__actions admin-order-detail__actions--payment">
+                <button
+                  type="button"
+                  className="admin-btn admin-btn--ghost"
+                  disabled={nextPaymentStatuses.length === 0}
+                  onClick={() => {
+                    setActionError('')
+                    setPaymentOpen(true)
+                  }}
+                >
+                  Update payment
                 </button>
               </div>
             </>
@@ -357,6 +423,41 @@ export default function Orders() {
               onClick={() => handleUpdateStatus(status)}
             >
               {statusLabel[status] || status}
+            </button>
+          ))}
+        </div>
+      </AdminDialog>
+
+      <AdminDialog
+        open={paymentOpen}
+        onClose={() => setPaymentOpen(false)}
+        title="Update payment"
+        subtitle={selected ? `Set the payment status for #${selected.reference}.` : ''}
+      >
+        {actionError && <div className="admin-alert admin-alert--error">{actionError}</div>}
+        <label className="admin-field">
+          <span>Current payment status</span>
+          <input
+            value={
+              primaryPayment
+                ? `${paymentLabel[primaryPayment.status] || primaryPayment.status} · ${paymentMethodLabel(
+                    primaryPayment.method,
+                  )}`
+                : ''
+            }
+            readOnly
+          />
+        </label>
+        <div className="admin-status-grid">
+          {nextPaymentStatuses.map((status) => (
+            <button
+              key={status}
+              type="button"
+              className="admin-btn admin-btn--ghost"
+              disabled={isSaving}
+              onClick={() => handleUpdatePayment(status)}
+            >
+              {paymentActionLabel[status] || status}
             </button>
           ))}
         </div>

@@ -1,12 +1,24 @@
 import { Link } from 'react-router-dom'
 import { Plus } from 'lucide-react'
-import { formatINR } from '../data/menu'
+import { THALI_SLUGS, formatINR } from '../data/menu'
+import { getDishImageStyle, handleDishImageError } from '../data/dishImages'
 
 export default function DishCard({ dish, onAdd }) {
+  const isThali = THALI_SLUGS.includes(dish.slug)
   return (
     <article className="dish-card">
-      <Link to={`/menu/${dish.slug}`} className="dish-card__media" aria-label={`View ${dish.name}`}>
-        <img src={dish.image} alt={dish.name} loading="lazy" />
+      <Link
+        to={`/menu/${dish.slug}`}
+        className={`dish-card__media${isThali ? ' dish-card__media--thali' : ''}`}
+        aria-label={`View ${dish.name}`}
+      >
+        <img
+          src={dish.image}
+          alt={dish.name}
+          loading="lazy"
+          style={getDishImageStyle(dish.slug)}
+          onError={handleDishImageError}
+        />
       </Link>
       <div className="dish-card__body">
         <span className="veg-label">

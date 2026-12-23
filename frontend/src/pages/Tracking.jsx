@@ -118,7 +118,7 @@ export default function Tracking() {
   const isTerminal = TERMINAL.includes(data.status)
   const bannerText = isTerminal
     ? data.status === 'COMPLETED'
-      ? 'Thanks for ordering from Sona & Sons.'
+      ? 'Thanks for ordering from AANGAN Gujarati Restaurant.'
       : 'Nothing further will happen with this order.'
     : isPickup
       ? 'Pickup estimate · 15–25 min'

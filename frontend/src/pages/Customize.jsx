@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, Sparkle } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import { SlimFooter } from '../components/Footer.jsx'
 import Stepper from '../components/Stepper.jsx'
-import { formatINR } from '../data/menu'
+import { THALI_SLUGS, formatINR, thaliAllergens } from '../data/menu'
 import { getVariantKey, handleDishImageError, resolveVariantImage } from '../data/dishImages'
 import { useMenu } from '../context/MenuContext.jsx'
 import { useShop } from '../context/ShopContext.jsx'
@@ -13,9 +13,24 @@ const FALLBACK_VARIANT = { id: 'regular', label: 'Regular', note: 'Just as it co
 
 export default function Customize() {
   const { slug = 'gujarati-thali' } = useParams()
-  const { itemBySlug, isLoading, isError, error, reload } = useMenu()
+  const { items, itemBySlug, isLoading, isError, error, reload } = useMenu()
   const { addItem } = useShop()
-  const dish = itemBySlug(slug)
+  const isThaliPage = THALI_SLUGS.includes(slug)
+  const [thaliSlug, setThaliSlug] = useState(isThaliPage ? slug : '')
+
+  useEffect(() => {
+    if (THALI_SLUGS.includes(slug)) setThaliSlug(slug)
+  }, [slug])
+
+  const thaliItems = useMemo(
+    () =>
+      THALI_SLUGS.map((entry) => items.find((item) => item.slug === entry)).filter(Boolean),
+    [items],
+  )
+  const activeSlug = isThaliPage ? thaliSlug || slug : slug
+  const dish = isThaliPage
+    ? thaliItems.find((item) => item.slug === activeSlug) || itemBySlug(activeSlug)
+    : itemBySlug(slug)
 
   const variants = dish?.options?.variants?.length ? dish.options.variants : [FALLBACK_VARIANT]
   const addOns = dish?.options?.addOns || []
@@ -24,19 +39,36 @@ export default function Customize() {
   const [selectedAddOns, setSelectedAddOns] = useState([])
   const [note, setNote] = useState('')
   const [qty, setQty] = useState(1)
+  const previousDishRef = useRef({ id: null, isThali: false })
 
   useEffect(() => {
-    setVariantId((dish?.options?.variants?.[0] || FALLBACK_VARIANT).id)
+    if (!dish) return
+    const previous = previousDishRef.current
+    if (previous.id === dish.id) return
+    previousDishRef.current = { id: dish.id, isThali: isThaliPage }
+
+    if (previous.isThali && isThaliPage) {
+      setSelectedAddOns((current) => current.filter((id) => addOns.some((addOn) => addOn.id === id)))
+      return
+    }
+
+    setVariantId((dish.options?.variants?.[0] || FALLBACK_VARIANT).id)
     setSelectedAddOns([])
     setNote('')
     setQty(1)
-  }, [slug, dish?.id])
+  }, [dish?.id, isThaliPage])
 
-  const variant = variants.find((entry) => entry.id === variantId) || variants[0]
+  const selectedVariant = variants.find((entry) => entry.id === variantId) || variants[0]
+  const variant = isThaliPage ? FALLBACK_VARIANT : selectedVariant
   const variantKey =
     variant.key || getVariantKey(variant.label, variant.id === 'classic' || variant.id === 'regular')
-  const productImage = dish ? resolveVariantImage(dish.slug, variantKey, dish.image) : ''
-  const mediaImages = dish
+  const productImage = dish
+    ? isThaliPage
+      ? dish.image
+      : resolveVariantImage(dish.slug, variantKey, dish.image)
+    : ''
+
+  const variantShots = dish
     ? variants.reduce((shots, entry) => {
         const key = entry.key || getVariantKey(entry.label, entry.id === 'classic' || entry.id === 'regular')
         const src = resolveVariantImage(dish.slug, key, dish.image)
@@ -44,19 +76,39 @@ export default function Customize() {
         return shots
       }, [])
     : []
-  const addOnTotal = addOns
-    .filter((addOn) => selectedAddOns.includes(addOn.id))
-    .reduce((sum, addOn) => sum + addOn.price, 0)
+  const thaliShots = thaliItems.map((item) => ({
+    src: item.image,
+    key: item.slug,
+    thaliSlug: item.slug,
+  }))
+  const mediaImages = isThaliPage
+    ? thaliShots.length
+      ? thaliShots
+      : dish
+        ? [{ src: productImage, key: dish.slug, thaliSlug: dish.slug }]
+        : []
+    : variantShots
 
-  const unitPrice = (dish?.price || 0) + variant.price + addOnTotal
+  const activeSelectedAddOns = addOns
+    .filter((addOn) => selectedAddOns.includes(addOn.id))
+    .map((addOn) => addOn.id)
+  const chosenAddOns = addOns.filter((addOn) => activeSelectedAddOns.includes(addOn.id))
+  const addOnTotal = chosenAddOns.reduce((sum, addOn) => sum + addOn.price, 0)
+  const unitPrice = (dish?.price || 0) + (isThaliPage ? 0 : variant.price) + addOnTotal
   const total = unitPrice * qty
 
-  const meta = useMemo(() => {
-    const parts = [variant.label]
-    const chosen = addOns.filter((addOn) => selectedAddOns.includes(addOn.id)).map((addOn) => addOn.label)
-    if (chosen.length) parts.push(chosen.join(', '))
-    return parts.join(' · ')
-  }, [variant, addOns, selectedAddOns])
+  const metaParts = []
+  if (!isThaliPage) metaParts.push(variant.label)
+  if (chosenAddOns.length) metaParts.push(chosenAddOns.map((addOn) => addOn.label).join(', '))
+  const baseMeta = metaParts.join(' · ')
+  const displayMeta = note ? [baseMeta, note].filter(Boolean).join(' · ') : baseMeta || 'Made to order'
+
+  const dietaryLabel =
+    dish?.foodType === 'NON_VEG'
+      ? 'Non-vegetarian'
+      : dish?.foodType === 'EGG'
+        ? 'Contains egg'
+        : 'Vegetarian'
 
   function toggleAddOn(id) {
     setSelectedAddOns((prev) => (prev.includes(id) ? prev.filter((entry) => entry !== id) : [...prev, id]))
@@ -64,7 +116,12 @@ export default function Customize() {
 
   function handleAdd() {
     if (!dish) return
-    const key = [dish.slug, variant.id, ...selectedAddOns].join('|')
+    const cartVariantId = isThaliPage
+      ? null
+      : dish.options?.variants?.length
+        ? variant.id
+        : null
+    const key = [dish.slug, isThaliPage ? 'thali' : variant.id, ...activeSelectedAddOns].join('|')
     addItem(
       {
         id: dish.id,
@@ -72,18 +129,18 @@ export default function Customize() {
         name: dish.name,
         price: unitPrice,
         image: productImage,
-        meta,
+        meta: baseMeta || 'Made to order',
       },
       qty,
       {
         key,
         price: unitPrice,
-        meta: note ? `${meta} · ${note}` : meta,
+        meta: displayMeta,
         note,
         quick: false,
         image: productImage,
-        variantId: dish.options?.variants?.length ? variant.id : null,
-        addOnIds: selectedAddOns,
+        variantId: cartVariantId,
+        addOnIds: activeSelectedAddOns,
       },
     )
   }
@@ -136,15 +193,24 @@ export default function Customize() {
           </Link>
           <div className="customize__grid">
             <article className="product-card">
-              <div className={`product-card__media${mediaImages.length > 1 ? ' product-card__media--variants' : ''}`}>
+              <div
+                className={`product-card__media${
+                  isThaliPage
+                    ? ' product-card__media--thali'
+                    : mediaImages.length > 1
+                      ? ' product-card__media--variants'
+                      : ''
+                }`}
+              >
                 {mediaImages.map((shot) => {
-                  const active = shot.src === productImage
+                  const active = isThaliPage ? shot.key === dish.slug : shot.src === productImage
                   return (
                     <img
-                      key={shot.src}
+                      key={shot.key || shot.src}
                       src={shot.src}
                       alt={active ? dish.name : ''}
                       aria-hidden={active ? undefined : 'true'}
+                      data-thali={shot.thaliSlug}
                       data-variant={shot.variantKey}
                       className={active ? 'product-card__photo--active' : undefined}
                       onError={handleDishImageError}
@@ -155,60 +221,91 @@ export default function Customize() {
               </div>
               <div className="product-card__body">
                 <div className="product-card__meta">
-                  <span className="eyebrow">The Sona Table</span>
-                  <span className="tag tag--green product-card__veg">● Vegetarian</span>
+                  <span className="eyebrow">AANGAN Gujarati Restaurant</span>
+                  <span className="tag tag--green product-card__veg">● {dietaryLabel}</span>
                 </div>
                 <h1 className="product-card__title">{dish.name}</h1>
-                <p className="product-card__desc">
-                  {dish.slug === 'gujarati-thali'
-                    ? 'A generous brass platter of seasonal shaak, dal, kadhi, rice, rotli and something sweet. A little of everything, just as it should be.'
-                    : dish.description}
-                </p>
+                <p className="product-card__desc">{dish.description}</p>
                 <div className="product-card__allergens">
                   <span className="eyebrow">Ask before ordering</span>
-                  <p>Contains dairy, wheat and mustard. Tell us about any allergies before ordering.</p>
+                  <p>
+                    {thaliAllergens[dish.slug] ||
+                      'Contains dairy, wheat and mustard. Tell us about any allergies before ordering.'}
+                  </p>
                 </div>
               </div>
             </article>
 
             <aside className="options-card">
               <h2 className="options-card__title">Make it yours</h2>
-              <p className="options-card__sub">Choose a size and add a little extra.</p>
+              <p className="options-card__sub">
+                {isThaliPage ? 'Choose a thali and add a little extra.' : 'Choose a size and add a little extra.'}
+              </p>
 
-              <div className="options-card__section">
-                <span className="eyebrow">01 / Size &amp; variant</span>
-                <div className="option-list">
-                  {variants.map((entry) => (
-                    <label
-                      key={entry.id}
-                      className={`option-row ${variantId === entry.id ? 'option-row--selected' : ''}`}
-                    >
-                      <input
-                        type="radio"
-                        name="variant"
-                        value={entry.id}
-                        checked={variantId === entry.id}
-                        onChange={() => setVariantId(entry.id)}
-                      />
-                      <span className="option-row__radio" aria-hidden="true" />
-                      <span className="option-row__text">
-                        <strong>{entry.label}</strong>
-                        {entry.note && <span>{entry.note}</span>}
-                      </span>
-                      <span className="option-row__price">
-                        {entry.price === 0 ? formatINR(dish.price) : `+ ${formatINR(entry.price)}`}
-                      </span>
-                    </label>
-                  ))}
+              {isThaliPage ? (
+                <div className="options-card__section">
+                  <span className="eyebrow">01 / Choose your thali</span>
+                  <div className="option-list">
+                    {thaliItems.map((entry) => {
+                      const selected = entry.slug === dish.slug
+                      return (
+                        <label
+                          key={entry.slug}
+                          className={`option-row ${selected ? 'option-row--selected' : ''}`}
+                        >
+                          <input
+                            type="radio"
+                            name="thali"
+                            value={entry.slug}
+                            checked={selected}
+                            onChange={() => setThaliSlug(entry.slug)}
+                          />
+                          <span className="option-row__radio" aria-hidden="true" />
+                          <span className="option-row__text">
+                            <strong>{entry.name}</strong>
+                          </span>
+                          <span className="option-row__price">{formatINR(entry.price)}</span>
+                        </label>
+                      )
+                    })}
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="options-card__section">
+                  <span className="eyebrow">01 / Size &amp; variant</span>
+                  <div className="option-list">
+                    {variants.map((entry) => (
+                      <label
+                        key={entry.id}
+                        className={`option-row ${variantId === entry.id ? 'option-row--selected' : ''}`}
+                      >
+                        <input
+                          type="radio"
+                          name="variant"
+                          value={entry.id}
+                          checked={variantId === entry.id}
+                          onChange={() => setVariantId(entry.id)}
+                        />
+                        <span className="option-row__radio" aria-hidden="true" />
+                        <span className="option-row__text">
+                          <strong>{entry.label}</strong>
+                          {entry.note && <span>{entry.note}</span>}
+                        </span>
+                        <span className="option-row__price">
+                          {entry.price === 0 ? formatINR(dish.price) : `+ ${formatINR(entry.price)}`}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {addOns.length > 0 && (
                 <div className="options-card__section">
                   <span className="eyebrow">02 / Add something</span>
                   <div className="option-list">
                     {addOns.map((addOn) => {
-                      const selected = selectedAddOns.includes(addOn.id)
+                      const selected = activeSelectedAddOns.includes(addOn.id)
                       return (
                         <label key={addOn.id} className={`option-row ${selected ? 'option-row--selected' : ''}`}>
                           <input

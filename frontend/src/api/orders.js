@@ -1,9 +1,7 @@
 import { apiFetch } from './client'
+import { PICKUP_POINT } from './settings'
 
-export const PICKUP_POINT = {
-  title: 'Sona & Sons · Ahmedabad',
-  detail: '12 Sona Lane, Navrangpura · Demo location',
-}
+export { PICKUP_POINT }
 
 const TRACKING_KEY = 'ais.trackingToken'
 const LAST_ORDER_KEY = 'ais.lastOrder'

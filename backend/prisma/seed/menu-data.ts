@@ -4,7 +4,11 @@ import type { SeedCategory } from "./types";
 export const demoAddOns = [
   { name: "Extra rotli", price: 25 },
   { name: "Masala Chaas", price: 59 },
+  { name: "Extra Sweet", price: 49 },
+  { name: "Extra Puri", price: 29 },
 ];
+
+const thaliAddOns = ["Extra rotli", "Masala Chaas", "Extra Sweet", "Extra Puri"];
 
 /**
  * The restaurant menu as presented by the storefront design.
@@ -58,10 +62,10 @@ export const menuSeed: SeedCategory[] = [
           { name: "Classic thali", priceDelta: 0, isDefault: true },
           { name: "Kathiyawadi style", priceDelta: 80 },
         ],
-        addOns: ["Extra rotli", "Masala Chaas"],
+        addOns: thaliAddOns,
       },
-      { name: "Mini Gujarati Thali", slug: "mini-gujarati-thali", price: 249, description: "A smaller plate of everyday Gujarati favourites.", image: "/images/dish-mini-gujarati-thali.jpg" },
-      { name: "Kathiyawadi Thali", slug: "kathiyawadi-thali", price: 389, popular: true, description: "Bold, spicy shaak with bajra rotla and garlic chutney.", image: "/images/dish-kathiyawadi-thali.jpg" },
+      { name: "Mini Gujarati Thali", slug: "mini-gujarati-thali", price: 249, description: "A smaller plate of everyday Gujarati favourites.", image: "/images/dish-mini-gujarati-thali.jpg", addOns: thaliAddOns },
+      { name: "Kathiyawadi Thali", slug: "kathiyawadi-thali", price: 389, popular: true, description: "Bold, spicy shaak with bajra rotla and garlic chutney.", image: "/images/dish-kathiyawadi-thali.jpg", addOns: thaliAddOns },
     ],
   },
   {

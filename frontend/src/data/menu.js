@@ -3,6 +3,14 @@ import { resolveDishImage } from './dishImages'
 export const TAX_RATE = 0.05
 export const DELIVERY_FEE = 45
 
+export const THALI_SLUGS = ['gujarati-thali', 'kathiyawadi-thali', 'mini-gujarati-thali']
+
+export const thaliAllergens = {
+  'gujarati-thali': 'Contains dairy, wheat and mustard. Tell us about any allergies before ordering.',
+  'kathiyawadi-thali': 'Contains dairy and wheat. Tell us about any allergies before ordering.',
+  'mini-gujarati-thali': 'Contains dairy and wheat. Tell us about any allergies before ordering.',
+}
+
 export const categories = [
   {
     slug: 'gujarati-nasta',
@@ -366,7 +374,7 @@ export const adminOrders = [
       { name: 'Chaas', qty: 1, price: 59 },
     ],
     fees: -3.5,
-    address: '12 Sona Lane, Navrangpura · Demo location',
+    address: '12 Heritage Lane, Navrangpura, Ahmedabad · Demo location',
     paymentLabel: 'Due · Cash on Delivery',
   },
   {
@@ -398,7 +406,7 @@ export const adminOrders = [
       { name: 'Tea', qty: 1, price: 49 },
     ],
     fees: -30,
-    address: '12 Sona Lane, Navrangpura · Demo location',
+    address: '12 Heritage Lane, Navrangpura, Ahmedabad · Demo location',
     paymentLabel: 'Paid · Sandbox online',
   },
   {
@@ -429,16 +437,16 @@ export const adminOrders = [
       { name: 'Chaas', qty: 1, price: 59 },
     ],
     fees: -21.5,
-    address: '12 Sona Lane, Navrangpura · Demo location',
+    address: '12 Heritage Lane, Navrangpura, Ahmedabad · Demo location',
     paymentLabel: 'Due · Cash on Delivery',
   },
 ]
 
 export const defaultSettings = {
-  restaurantName: 'Sona & Sons',
-  phone: '+91 00000 00101',
-  email: 'hello@AANGAN.example',
-  address: '24 Banyan Lane, Navrangpura, Ahmedabad 380009',
+  restaurantName: 'AANGAN Gujarati Restaurant',
+  phone: '+91 90000 00000',
+  email: 'hello@aangangujaratikitchen.example',
+  address: '12 Heritage Lane, Navrangpura, Ahmedabad',
   hoursWeek: '08:00–21:30',
   hoursMonday: 'Closed',
   delivery: 'Enabled · 5 km radius',

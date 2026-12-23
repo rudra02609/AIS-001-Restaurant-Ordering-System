@@ -9,14 +9,13 @@ import {
   saveTrackingToken,
   toUiOrder,
 } from '../api/orders'
-import { DELIVERY_FEE, TAX_RATE } from '../data/menu'
-import { getVariantKey, resolveDishImage, resolveVariantImage } from '../data/dishImages'
+import { DELIVERY_FEE, TAX_RATE, THALI_SLUGS } from '../data/menu'
+import { resolveDishImage, resolveMenuItemImage } from '../data/dishImages'
 
 const ShopContext = createContext(null)
 
 const CART_TOKEN_KEY = 'ais.cartToken'
 const FALLBACK_IMAGE = '/images/dish-detail-thali.jpg'
-const THALI_SLUGS = ['gujarati-thali', 'mini-gujarati-thali', 'kathiyawadi-thali']
 
 function readCartToken() {
   return localStorage.getItem(CART_TOKEN_KEY) || ''
@@ -30,16 +29,18 @@ function writeCartToken(token) {
 /** Identity of a configured cart line, used to merge repeat adds into one row. */
 function lineSignature(line) {
   const addOnIds = (line.addOns || []).map((entry) => entry.addOnId || entry.id).sort().join(',')
-  return [line.slug, line.variantId || '', addOnIds, line.instructions || ''].join('~')
+  const variantId = THALI_SLUGS.includes(line.slug) ? '' : line.variantId || ''
+  return [line.slug, variantId, addOnIds, line.instructions || ''].join('~')
 }
 
 function requestSignature({ slug, variantId, addOnIds, note }) {
-  return [slug, variantId || '', [...(addOnIds || [])].sort().join(','), note || ''].join('~')
+  const normalizedVariantId = THALI_SLUGS.includes(slug) ? '' : variantId || ''
+  return [slug, normalizedVariantId, [...(addOnIds || [])].sort().join(','), note || ''].join('~')
 }
 
 function buildMeta(line) {
   const parts = []
-  if (line.variantName) parts.push(line.variantName)
+  if (line.variantName && !THALI_SLUGS.includes(line.slug)) parts.push(line.variantName)
   const addOnNames = (line.addOns || []).map((entry) => entry.name)
   if (addOnNames.length) parts.push(addOnNames.join(', '))
   if (line.instructions) parts.push(line.instructions)
@@ -54,11 +55,7 @@ function toUiItem(line) {
     name: line.name,
     price: line.unitPrice,
     qty: line.quantity,
-    image: resolveVariantImage(
-      line.slug,
-      getVariantKey(line.variantName || ''),
-      resolveDishImage(line.slug, line.imageUrl || FALLBACK_IMAGE),
-    ),
+    image: resolveMenuItemImage(line.slug, line.imageUrl || FALLBACK_IMAGE),
     meta: buildMeta(line),
     note: line.instructions || '',
   }

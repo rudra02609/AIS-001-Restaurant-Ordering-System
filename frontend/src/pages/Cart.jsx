@@ -5,6 +5,7 @@ import { SlimFooter } from '../components/Footer.jsx'
 import Stepper from '../components/Stepper.jsx'
 import { useShop } from '../context/ShopContext.jsx'
 import { formatINR } from '../data/menu'
+import { handleDishImageError } from '../data/dishImages'
 
 export default function Cart() {
   const { items, totals, updateQty, removeItem, isLoadingCart } = useShop()
@@ -42,7 +43,7 @@ export default function Cart() {
                 <div className="cart-list">
                   {items.map((item) => (
                     <article className="cart-item" key={item.key}>
-                      <img src={item.image} alt="" className="cart-item__thumb" />
+                      <img src={item.image} alt="" className="cart-item__thumb" onError={handleDishImageError} />
                       <div className="cart-item__body">
                         <div className="cart-item__top">
                           <div>

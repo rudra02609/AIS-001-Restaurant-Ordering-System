@@ -1,6 +1,8 @@
 import { apiFetch } from './client'
 import { categoryTaglines, dishMeta, variantNotes } from '../data/menu'
-import { getVariantKey, resolveDishImage } from '../data/dishImages'
+import { getVariantKey, resolveMenuItemImage } from '../data/dishImages'
+
+const ADD_ON_ORDER = ['Extra rotli', 'Masala Chaas', 'Extra Sweet', 'Extra Puri']
 
 let catalog = { categories: [], items: [] }
 let catalogPromise = null
@@ -16,19 +18,29 @@ export function normalizeItem(item) {
     isDefault: variant.isDefault,
     isAvailable: variant.isAvailable,
   }))
-  const addOns = (item.addOns || []).map((addOn) => ({
-    id: addOn.id,
-    label: addOn.name,
-    price: addOn.price,
-    isAvailable: addOn.isAvailable,
-  }))
+  const addOns = (item.addOns || [])
+    .map((addOn) => ({
+      id: addOn.id,
+      label: addOn.name,
+      price: addOn.price,
+      isAvailable: addOn.isAvailable,
+    }))
+    .sort((a, b) => {
+      const aIndex = ADD_ON_ORDER.indexOf(a.label)
+      const bIndex = ADD_ON_ORDER.indexOf(b.label)
+      if (aIndex === -1 && bIndex === -1) return a.label.localeCompare(b.label)
+      if (aIndex === -1) return 1
+      if (bIndex === -1) return -1
+      return aIndex - bIndex
+    })
   return {
     id: item.id,
     slug: item.slug,
     name: item.name,
     description: item.description,
-    image: resolveDishImage(item.slug, item.imageUrl),
+    image: resolveMenuItemImage(item.slug, item.imageUrl),
     price: item.price,
+    foodType: item.foodType || 'VEG',
     popular: Boolean(item.isPopular),
     available: item.isAvailable !== false,
     categorySlug: item.category?.slug,
