@@ -5,15 +5,19 @@
     "moduleResolution": "node",
     "lib": ["ES2022"],
     "outDir": "dist",
-    "rootDir": ".",
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "types": ["node"]
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "vitest": ["node_modules/vitest"],
+      "supertest": ["node_modules/@types/supertest"]
+    }
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "prisma/**/*.ts"],
+  "include": ["src/**/*.ts", "../tests/b_tests/**/*.ts", "prisma/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }
