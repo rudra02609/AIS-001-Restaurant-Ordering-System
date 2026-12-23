@@ -1691,6 +1691,23 @@ html.reduce-motion *::after {
   transform: scale(1.04);
 }
 
+.dish-card__media.dish-card__media--thali {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #2a1b12;
+}
+
+.dish-card__media.dish-card__media--thali img {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transform: none;
+}
+
+.dish-card:hover .dish-card__media--thali img {
+  transform: none;
+}
+
 .dish-card__body {
   display: flex;
   flex-direction: column;
@@ -1943,6 +1960,29 @@ html.reduce-motion *::after {
 }
 
 .product-card__media.product-card__media--variants img.product-card__photo--active {
+  opacity: 1;
+}
+
+.product-card__media.product-card__media--thali {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: #2a1b12;
+}
+
+.product-card__media.product-card__media--thali img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.product-card__media.product-card__media--thali img.product-card__photo--active {
   opacity: 1;
 }
 
@@ -5204,22 +5244,38 @@ html.reduce-motion *::after {
   z-index: 1;
 }
 
-.hf-favorites__palace {
+.hf-favorites__decor {
   position: absolute;
-  bottom: 20px;
-  width: clamp(104px, 9.1vw, 152px);
+  z-index: 0;
+  display: block;
   height: auto;
-  opacity: 0.62;
   pointer-events: none;
   user-select: none;
 }
 
-.hf-favorites__palace--left {
-  left: max(14px, calc(50% - 720px));
+.hf-favorites__decor--leaves {
+  top: clamp(42px, 4vw, 66px);
+  width: clamp(132px, 9.4vw, 168px);
 }
 
-.hf-favorites__palace--right {
-  right: max(14px, calc(50% - 720px));
+.hf-favorites__decor--leaves-left {
+  left: 0;
+}
+
+.hf-favorites__decor--leaves-right {
+  right: 0;
+}
+
+.hf-favorites__decor--spice-bowl {
+  bottom: 14px;
+  left: 0;
+  width: clamp(160px, 11.7vw, 225px);
+}
+
+.hf-favorites__decor--mortar-pestle {
+  right: 0;
+  bottom: 14px;
+  width: clamp(166px, 11.9vw, 236px);
 }
 
 .hf-favorites .hf-head {
@@ -5707,39 +5763,6 @@ html.reduce-motion *::after {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.hf-feast__mandala {
-  position: absolute;
-  z-index: 3;
-  width: 146px;
-  height: 146px;
-  opacity: 0.42;
-  pointer-events: none;
-  user-select: none;
-}
-
-.hf-feast__mandala--tl {
-  top: 0;
-  left: 0;
-}
-
-.hf-feast__mandala--tr {
-  top: 0;
-  right: 0;
-  transform: scaleX(-1);
-}
-
-.hf-feast__mandala--bl {
-  bottom: 0;
-  left: 0;
-  transform: scaleY(-1);
-}
-
-.hf-feast__mandala--br {
-  right: 0;
-  bottom: 0;
-  transform: scale(-1, -1);
 }
 
 /* ---------- Heritage ---------- */
@@ -6374,16 +6397,8 @@ html.reduce-motion *::after {
 
 /* ---------- Homepage + footer responsive ---------- */
 
-@media (max-width: 1400px) {
-  .hf-favorites__palace {
-    width: 100px;
-    bottom: 16px;
-    opacity: 0.56;
-  }
-}
-
-@media (max-width: 1330px) {
-  .hf-favorites__palace {
+@media (max-width: 1399px) {
+  .hf-favorites__decor {
     display: none;
   }
 }
@@ -6551,12 +6566,6 @@ html.reduce-motion *::after {
 
   .hf-feast__seam {
     display: none;
-  }
-
-  .hf-feast__mandala {
-    width: 112px;
-    height: 112px;
-    opacity: 0.34;
   }
 
   .hf-heritage__card {

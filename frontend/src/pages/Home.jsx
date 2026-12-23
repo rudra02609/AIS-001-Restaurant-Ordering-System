@@ -106,14 +106,26 @@ export default function Home() {
 
           <section className="hf-favorites" aria-labelledby="hf-favorites-title">
             <img
-              className="hf-favorites__palace hf-favorites__palace--left"
-              src="/sections/palace-left.svg"
+              className="hf-favorites__decor hf-favorites__decor--leaves hf-favorites__decor--leaves-left"
+              src="/sections/favorites-upper-left.png"
               alt=""
               aria-hidden="true"
             />
             <img
-              className="hf-favorites__palace hf-favorites__palace--right"
-              src="/sections/palace-right.svg"
+              className="hf-favorites__decor hf-favorites__decor--leaves hf-favorites__decor--leaves-right"
+              src="/sections/favorites-upper-right.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              className="hf-favorites__decor hf-favorites__decor--spice-bowl"
+              src="/sections/favorites-spice-bowl.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              className="hf-favorites__decor hf-favorites__decor--mortar-pestle"
+              src="/sections/favorites-mortar-pestle.png"
               alt=""
               aria-hidden="true"
             />
@@ -233,31 +245,6 @@ export default function Home() {
           <section className="hf-feast" aria-labelledby="hf-feast-title">
             <div className="hf-wrap hf-wrap--wide">
               <div className="hf-feast__banner">
-                <img
-                  className="hf-feast__mandala hf-feast__mandala--tl"
-                  src="/sections/feast-mandala.svg"
-                  alt=""
-                  aria-hidden="true"
-                />
-                <img
-                  className="hf-feast__mandala hf-feast__mandala--bl"
-                  src="/sections/feast-mandala.svg"
-                  alt=""
-                  aria-hidden="true"
-                />
-                <img
-                  className="hf-feast__mandala hf-feast__mandala--tr"
-                  src="/sections/feast-mandala.svg"
-                  alt=""
-                  aria-hidden="true"
-                />
-                <img
-                  className="hf-feast__mandala hf-feast__mandala--br"
-                  src="/sections/feast-mandala.svg"
-                  alt=""
-                  aria-hidden="true"
-                />
-
                 <div className="hf-feast__content">
                   <span className="hf-eyebrow hf-eyebrow--left">
                     <Sparkle size={10} aria-hidden="true" />

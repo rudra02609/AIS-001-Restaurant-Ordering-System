@@ -1,4 +1,30 @@
 :root {
+  --brand-dark: #021811;
+  --brand-royal: #042319;
+  --brand-emerald-deep: #062d20;
+  --brand-emerald: #104b35;
+  --brand-champagne: #ddb66b;
+  --brand-antique-gold: #b99a55;
+  --brand-ivory: #f5efe2;
+  --brand-header-h: 84px;
+  --brand-logo-h: 58px;
+  --brand-logo-w: 174px;
+  --brand-header-gradient: linear-gradient(
+    100deg,
+    #042319 0%,
+    #062d20 28%,
+    #0d3f2d 50%,
+    #062d20 72%,
+    #042319 100%
+  );
+  --brand-footer-gradient: linear-gradient(
+    135deg,
+    #042319 0%,
+    #062d20 38%,
+    #0c3a29 64%,
+    #062d20 82%,
+    #042319 100%
+  );
   --forest: #13362b;
   --forest-deep: #0b2a1e;
   --forest-darker: #08241a;

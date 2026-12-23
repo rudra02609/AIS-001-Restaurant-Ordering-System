@@ -51,11 +51,17 @@ export default function MenuPage() {
     <div className="page page--menu">
       <Navbar />
       <main>
-        <section className="menu-hero">
-          <img src="/images/menu-arch.jpg" alt="Carved sandstone arches at a heritage haveli" className="menu-hero__img" />
-        </section>
+        <div className="menu-heritage-stage">
+          <div className="menu-heritage-bg" aria-hidden="true">
+            <img
+              src="/menu/menubackground.png"
+              alt=""
+              className="menu-heritage-bg__img"
+            />
+            <div className="menu-heritage-bg__veil" />
+          </div>
 
-        <div className="container menu-toolbar">
+          <div className="container menu-toolbar">
           <div className="menu-searchbar">
             <button
               type="button"
@@ -138,6 +144,7 @@ export default function MenuPage() {
             </div>
           )}
           <p className="menu-note">AIS-001 / Fictional restaurant demo · Prices in INR, incl. 5% tax at checkout.</p>
+          </div>
         </div>
       </main>
       <MenuFooter />
