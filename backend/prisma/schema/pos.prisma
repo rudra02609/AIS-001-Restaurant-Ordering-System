@@ -24,10 +24,15 @@ model TableSession {
   startedBy       AdminUser?         @relation("SessionStartedBy", fields: [startedByAdminId], references: [id], onDelete: SetNull)
   closedByAdminId String?
   closedBy        AdminUser?         @relation("SessionClosedBy", fields: [closedByAdminId], references: [id], onDelete: SetNull)
-  createdAt       DateTime           @default(now())
-  updatedAt       DateTime           @updatedAt
-  orders          Order[]
-  invoices        Invoice[]
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  accessCodeHash      String?
+  accessCodeSalt      String?
+  accessCodeIssuedAt  DateTime?
+  accessCodeExpiresAt DateTime?
+  accessCodeRevokedAt DateTime?
+  orders              Order[]
+  invoices            Invoice[]
 
   @@index([tableId, status])
   @@index([status])

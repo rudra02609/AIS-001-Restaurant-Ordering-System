@@ -33,6 +33,8 @@ export function serializeOrder(order: OrderWithRelations, options: { includeTrac
     ...(options.includeTrackingToken ? { trackingToken: order.trackingToken } : {}),
     status: order.status,
     orderType: order.orderType,
+    source: order.createdByAdminId ? "STAFF" : "CUSTOMER",
+    awaitingApproval: order.orderType === "DINE_IN" && order.status === "PLACED" && !order.createdByAdminId,
     tableId: order.tableId,
     tableSessionId: order.tableSessionId,
     invoiceId: order.invoiceId,
