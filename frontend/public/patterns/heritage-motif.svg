@@ -1,0 +1,44 @@
+<svg width="300" height="160" viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#DDB66B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="26" cy="80" r="68"/>
+    <circle cx="26" cy="80" r="52"/>
+    <circle cx="26" cy="80" r="36"/>
+    <circle cx="26" cy="80" r="19"/>
+    <circle cx="26" cy="80" r="6"/>
+    <g>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(30 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(60 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(90 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(120 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(150 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(180 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(210 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(240 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(270 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(300 26 80)"/>
+      <path d="M26 68C37 51 37 34 26 14C15 34 15 51 26 68Z" transform="rotate(330 26 80)"/>
+    </g>
+    <circle cx="26" cy="7" r="1.8"/>
+    <circle cx="62" cy="42" r="1.8"/>
+    <circle cx="78" cy="80" r="1.8"/>
+    <circle cx="62" cy="118" r="1.8"/>
+    <circle cx="26" cy="153" r="1.8"/>
+    <path d="M78 80C100 47 134 30 178 24"/>
+    <path d="M78 80C102 112 136 130 178 136"/>
+    <path d="M88 64C112 40 146 24 190 18" opacity=".7"/>
+    <path d="M88 96C112 120 146 136 190 142" opacity=".7"/>
+    <path d="M126 58C142 44 164 42 180 52C162 64 142 66 126 58Z"/>
+    <path d="M126 102C142 116 164 118 180 108C162 96 142 94 126 102Z"/>
+    <path d="M184 24C198 13 218 13 232 24C216 35 198 35 184 24Z"/>
+    <path d="M184 136C198 147 218 147 232 136C216 125 198 125 184 136Z"/>
+    <path d="M228 24C230 36 240 44 252 44"/>
+    <path d="M228 136C230 124 240 116 252 116"/>
+    <path d="M252 44C264 44 274 38 280 30"/>
+    <path d="M252 116C264 116 274 122 280 130"/>
+    <circle cx="282" cy="27" r="2.2"/>
+    <circle cx="282" cy="133" r="2.2"/>
+    <circle cx="264" cy="80" r="3"/>
+    <path d="M240 80H288" opacity=".55"/>
+  </g>
+</svg>
