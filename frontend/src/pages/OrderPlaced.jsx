@@ -22,9 +22,9 @@ export default function OrderPlaced() {
   if (!data) return <Navigate to="/menu" replace />
 
   const isPlaced = data.status === 'PLACED'
-  const bannerText = isPlaced
+  const bannerText = isPlaced && data.fulfillment !== 'dine-in'
     ? 'The kitchen will confirm your order shortly.'
-    : statusBannerText(data.status, data.fulfillment)
+    : statusBannerText(data.status, data.fulfillment, data.tableNumber, data.rejectionReason)
 
   return (
     <div className="page page--order">
@@ -40,10 +40,12 @@ export default function OrderPlaced() {
               <section className="status-banner">
                 <div className="status-banner__top">
                   <span className="eyebrow eyebrow--cream">Order {data.ref}</span>
-                  <span className="status-pill">{statusLabel(data.status)}</span>
+                  <span className="status-pill">{statusLabel(data.status, data.fulfillment)}</span>
                 </div>
                 <h2 className="status-banner__title">
-                  {isPlaced ? 'Order received.' : statusHeadline(data.status)}
+                  {isPlaced && data.fulfillment !== 'dine-in'
+                    ? 'Order received.'
+                    : statusHeadline(data.status, data.fulfillment)}
                 </h2>
                 <p className="status-banner__text">{bannerText}</p>
               </section>

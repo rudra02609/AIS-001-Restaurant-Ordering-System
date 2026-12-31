@@ -82,7 +82,7 @@ export default function Tracking() {
     )
   }
 
-  const bannerText = statusBannerText(data.status, data.fulfillment)
+  const bannerText = statusBannerText(data.status, data.fulfillment, data.tableNumber, data.rejectionReason)
 
   return (
     <div className="page page--tracking">
@@ -98,9 +98,9 @@ export default function Tracking() {
               <section className="status-banner">
                 <div className="status-banner__top">
                   <span className="eyebrow eyebrow--cream">Order {data.ref}</span>
-                  <span className="status-pill">{statusLabel(data.status)}</span>
+                  <span className="status-pill">{statusLabel(data.status, data.fulfillment)}</span>
                 </div>
-                <h2 className="status-banner__title">{statusHeadline(data.status)}</h2>
+                <h2 className="status-banner__title">{statusHeadline(data.status, data.fulfillment)}</h2>
                 <p className="status-banner__text">{bannerText}</p>
               </section>
               <OrderTimeline
