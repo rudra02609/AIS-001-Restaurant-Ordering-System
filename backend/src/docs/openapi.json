@@ -1234,6 +1234,20 @@
         "responses": { "201": { "description": "Session started" }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" } }
       }
     },
+    "/dine-in/tables": {
+      "get": {
+        "tags": ["Admin Dine-In"],
+        "summary": "List active restaurant tables with dine-in eligibility (no personal or billing data)",
+        "responses": { "200": { "description": "Restaurant tables and eligibility" } }
+      }
+    },
+    "/dine-in/orders": {
+      "post": {
+        "tags": ["Admin Dine-In"],
+        "summary": "Place a customer dine-in order request awaiting staff approval (Pay at Restaurant)",
+        "responses": { "201": { "description": "Dine-in order awaiting confirmation" }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" }, "429": { "description": "Too many attempts" } }
+      }
+    },
     "/admin/table-sessions/{id}/close": {
       "post": {
         "tags": ["Admin Table Sessions"],
@@ -1333,7 +1347,10 @@
         "tags": ["Admin Analytics"],
         "summary": "Popular items aggregated from non-cancelled orders",
         "security": [{ "bearerAuth": [] }],
-        "responses": { "200": { "description": "Popular items", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/PopularItem" } } } } } } } }
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 20, "default": 5 } }
+        ],
+        "responses": { "200": { "description": "Popular items", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/PopularItem" } } } } } } }, "422": { "$ref": "#/components/responses/ValidationError" } }
       }
     },
     "/admin/settings": {
