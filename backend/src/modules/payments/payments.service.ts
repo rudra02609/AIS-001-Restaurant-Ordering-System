@@ -8,7 +8,7 @@ export async function getSandboxPayment(paymentId: string, trackingToken: string
     where: { id: paymentId },
     include: { order: { select: { reference: true, trackingToken: true } } },
   });
-  if (!payment || payment.order.trackingToken !== trackingToken) throw notFound("Payment not found");
+  if (!payment || !payment.order || payment.order.trackingToken !== trackingToken) throw notFound("Payment not found");
   return { payment: serializePayment(payment), orderReference: payment.order.reference };
 }
 
@@ -21,6 +21,7 @@ export async function confirmSandboxPayment(input: ConfirmSandboxInput) {
     where: { id: input.paymentId, status: "PENDING" },
     data: {
       status,
+      ...(status === "PAID" ? { paidAt: new Date() } : {}),
       failureReason: status === "FAILED" ? input.failureReason ?? "Sandbox payment failed" : null,
     },
   });

@@ -12,12 +12,14 @@ enum FoodType {
 enum OrderType {
   DELIVERY
   PICKUP
+  DINE_IN
 }
 
 enum OrderStatus {
   PLACED
   CONFIRMED
   PREPARING
+  READY
   READY_FOR_PICKUP
   OUT_FOR_DELIVERY
   COMPLETED
@@ -27,6 +29,9 @@ enum OrderStatus {
 enum PaymentMethod {
   COD
   SANDBOX_ONLINE
+  CASH
+  UPI
+  CARD
 }
 
 enum PaymentStatus {
@@ -34,4 +39,23 @@ enum PaymentStatus {
   PAID
   FAILED
   REFUNDED
+}
+
+enum TableStatus {
+  AVAILABLE
+  OCCUPIED
+  BILL_PENDING
+  UNAVAILABLE
+}
+
+enum TableSessionStatus {
+  ACTIVE
+  BILL_PENDING
+  CLOSED
+}
+
+enum InvoiceStatus {
+  UNPAID
+  PAID
+  VOID
 }

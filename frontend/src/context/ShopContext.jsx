@@ -3,6 +3,7 @@ import { ApiError, apiFetch } from '../api/client'
 import { findMenuItem, loadMenu } from '../api/menu'
 import {
   confirmSandboxPayment,
+  createDineInOrder as createDineInOrderRequest,
   createOrder as createOrderRequest,
   readLastOrder,
   saveLastOrder,
@@ -286,10 +287,14 @@ export function ShopProvider({ children }) {
   }, [enqueue, applyCart, refreshCart])
 
   const placeOrder = useCallback(async (form) => {
-    const created = await createOrderRequest({ ...form, cartToken: readCartToken() || undefined })
+    const isDineIn = form.orderType === 'dine-in' || form.orderType === 'DINE_IN'
+    const cartTokenValue = readCartToken() || undefined
+    const created = isDineIn
+      ? await createDineInOrderRequest({ ...form, cartToken: cartTokenValue })
+      : await createOrderRequest({ ...form, cartToken: cartTokenValue })
     const nextOrder = toUiOrder(created)
 
-    if (nextOrder.trackingToken && form.paymentMethod === 'SANDBOX_ONLINE' && created.payments?.[0]) {
+    if (!isDineIn && nextOrder.trackingToken && form.paymentMethod === 'SANDBOX_ONLINE' && created.payments?.[0]) {
       try {
         const confirmed = await confirmSandboxPayment({
           paymentId: created.payments[0].id,

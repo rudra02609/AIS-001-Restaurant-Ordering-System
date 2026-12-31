@@ -2,6 +2,15 @@ import { Check } from 'lucide-react'
 import { formatINR } from '../data/menu'
 
 export function buildTimelineSteps(fulfillment = 'delivery') {
+  if (fulfillment === 'dine-in') {
+    return [
+      { title: 'Awaiting Confirmation', description: 'Waiting for our restaurant staff to confirm your order.' },
+      { title: 'Order Confirmed', description: 'The kitchen has confirmed your order.' },
+      { title: 'Preparing Your Food', description: 'Your dishes are being prepared fresh.' },
+      { title: 'Ready to Serve', description: 'Our staff will bring your food to your table.' },
+      { title: 'Order Served', description: 'Enjoy your meal at AANGAN.' },
+    ]
+  }
   const isPickup = fulfillment === 'pickup'
   return [
     { title: 'Placed', description: 'Your order has reached us.' },
@@ -55,6 +64,17 @@ export function OrderDetails({ order }) {
   const data = order
   if (!data) return null
   const isPickup = data.fulfillment === 'pickup'
+  const isDineIn = data.fulfillment === 'dine-in'
+  const fulfillmentLabel = isDineIn
+    ? `Dine-in${data.tableNumber ? ` · Table ${data.tableNumber}` : ''}`
+    : isPickup
+      ? 'Pickup'
+      : 'Delivery'
+  const paymentLabel = isDineIn
+    ? 'Pay at Restaurant'
+    : data.payment === 'online'
+      ? 'Sandbox online'
+      : 'Cash on delivery'
   return (
     <section className="details-card">
       <h2 className="details-card__title">Order details</h2>
@@ -81,7 +101,7 @@ export function OrderDetails({ order }) {
         </div>
         <div>
           <dt>Fulfilment</dt>
-          <dd>{isPickup ? 'Free' : formatINR(data.delivery, true)}</dd>
+          <dd>{isPickup || isDineIn ? 'Free' : formatINR(data.delivery, true)}</dd>
         </div>
       </dl>
       <hr className="details-card__rule" />
@@ -91,9 +111,13 @@ export function OrderDetails({ order }) {
       </div>
       <div className="details-card__fulfilment">
         <span className="eyebrow">
-          {isPickup ? 'Pickup' : 'Delivery'} · {data.payment === 'online' ? 'Sandbox online' : 'Cash on delivery'}
+          {fulfillmentLabel} · {paymentLabel}
         </span>
-        <p>{data.address}</p>
+        {isDineIn ? (
+          <p>{data.tableNumber ? `Served at Table ${data.tableNumber}` : 'Served at your assigned table'}</p>
+        ) : (
+          <p>{data.address}</p>
+        )}
       </div>
     </section>
   )

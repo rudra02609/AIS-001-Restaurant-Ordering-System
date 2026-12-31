@@ -16,6 +16,11 @@
     { "name": "Admin Auth" },
     { "name": "Admin Menu" },
     { "name": "Admin Orders" },
+    { "name": "Admin Tables" },
+    { "name": "Admin Table Sessions" },
+    { "name": "Admin Dine-In" },
+    { "name": "Admin Order Queue" },
+    { "name": "Admin Billing" },
     { "name": "Admin Analytics" },
     { "name": "Admin Settings" }
   ],
@@ -52,9 +57,12 @@
     },
     "schemas": {
       "FoodType": { "type": "string", "enum": ["VEG", "NON_VEG", "EGG"] },
-      "OrderType": { "type": "string", "enum": ["DELIVERY", "PICKUP"] },
-      "OrderStatus": { "type": "string", "enum": ["PLACED", "CONFIRMED", "PREPARING", "READY_FOR_PICKUP", "OUT_FOR_DELIVERY", "COMPLETED", "CANCELLED"] },
-      "PaymentMethod": { "type": "string", "enum": ["COD", "SANDBOX_ONLINE"] },
+      "OrderType": { "type": "string", "enum": ["DELIVERY", "PICKUP", "DINE_IN"] },
+      "OrderStatus": { "type": "string", "enum": ["PLACED", "CONFIRMED", "PREPARING", "READY", "READY_FOR_PICKUP", "OUT_FOR_DELIVERY", "COMPLETED", "CANCELLED"] },
+      "PaymentMethod": { "type": "string", "enum": ["COD", "SANDBOX_ONLINE", "CASH", "UPI", "CARD"] },
+      "TableStatus": { "type": "string", "enum": ["AVAILABLE", "OCCUPIED", "BILL_PENDING", "UNAVAILABLE"] },
+      "TableSessionStatus": { "type": "string", "enum": ["ACTIVE", "BILL_PENDING", "CLOSED"] },
+      "InvoiceStatus": { "type": "string", "enum": ["UNPAID", "PAID", "VOID"] },
       "PaymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "FAILED", "REFUNDED"] },
       "AdminRole": { "type": "string", "enum": ["ADMIN", "SUPER_ADMIN"] },
       "ErrorResponse": {
@@ -240,6 +248,25 @@
           "trackingToken": { "type": "string", "description": "Returned only when the order is created" },
           "status": { "$ref": "#/components/schemas/OrderStatus" },
           "orderType": { "$ref": "#/components/schemas/OrderType" },
+          "tableId": { "type": "string", "nullable": true },
+          "tableSessionId": { "type": "string", "nullable": true },
+          "invoiceId": { "type": "string", "nullable": true },
+          "table": {
+            "type": "object",
+            "nullable": true,
+            "properties": { "id": { "type": "string" }, "number": { "type": "string" }, "capacity": { "type": "integer" } }
+          },
+          "invoice": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "id": { "type": "string" },
+              "invoiceNumber": { "type": "string" },
+              "status": { "$ref": "#/components/schemas/InvoiceStatus" },
+              "total": { "type": "number" },
+              "paidAt": { "type": "string", "format": "date-time", "nullable": true }
+            }
+          },
           "customer": {
             "type": "object",
             "properties": { "name": { "type": "string" }, "phone": { "type": "string" } }
@@ -496,10 +523,34 @@
         "properties": {
           "totalOrders": { "type": "integer" },
           "pendingOrders": { "type": "integer" },
+          "activeOrders": { "type": "integer" },
           "completedOrders": { "type": "integer" },
+          "completedToday": { "type": "integer" },
           "cancelledOrders": { "type": "integer" },
           "ordersToday": { "type": "integer", "description": "Orders created since local midnight" },
           "recordedRevenue": { "type": "number", "description": "Sum of payments with status PAID" },
+          "todayRevenue": { "type": "number" },
+          "totalTables": { "type": "integer" },
+          "availableTables": { "type": "integer" },
+          "occupiedTables": { "type": "integer" },
+          "billPendingTables": { "type": "integer" },
+          "tableStats": {
+            "type": "object",
+            "properties": {
+              "total": { "type": "integer" },
+              "available": { "type": "integer" },
+              "occupied": { "type": "integer" },
+              "billPending": { "type": "integer" }
+            }
+          },
+          "orderTypeBreakdown": {
+            "type": "object",
+            "properties": {
+              "dineIn": { "type": "integer" },
+              "pickup": { "type": "integer" },
+              "delivery": { "type": "integer" }
+            }
+          },
           "menuStats": {
             "type": "object",
             "description": "Menu item statistics for the dashboard",
@@ -534,6 +585,167 @@
           "name": { "type": "string" },
           "quantitySold": { "type": "integer" },
           "revenue": { "type": "number" }
+        }
+      },
+      "TableInput": {
+        "type": "object",
+        "required": ["number"],
+        "properties": {
+          "number": { "type": "string", "minLength": 1, "maxLength": 20, "example": "T9" },
+          "capacity": { "type": "integer", "minimum": 1, "maximum": 50, "default": 2 }
+        }
+      },
+      "TableUpdate": {
+        "type": "object",
+        "properties": {
+          "number": { "type": "string", "minLength": 1, "maxLength": 20 },
+          "capacity": { "type": "integer", "minimum": 1, "maximum": 50 }
+        }
+      },
+      "TableStatusUpdate": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": { "type": "string", "enum": ["AVAILABLE", "UNAVAILABLE"] }
+        }
+      },
+      "Table": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "number": { "type": "string" },
+          "capacity": { "type": "integer" },
+          "status": { "$ref": "#/components/schemas/TableStatus" },
+          "isActive": { "type": "boolean" },
+          "activeSession": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "id": { "type": "string" },
+              "status": { "$ref": "#/components/schemas/TableSessionStatus" },
+              "startedAt": { "type": "string", "format": "date-time" },
+              "occupantMinutes": { "type": "integer" },
+              "orderCount": { "type": "integer" },
+              "activeOrderCount": { "type": "integer" },
+              "subtotal": { "type": "number" },
+              "openInvoice": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                  "id": { "type": "string" },
+                  "invoiceNumber": { "type": "string" },
+                  "status": { "$ref": "#/components/schemas/InvoiceStatus" },
+                  "total": { "type": "number" },
+                  "createdAt": { "type": "string", "format": "date-time" }
+                }
+              },
+              "orders": { "type": "array", "items": { "$ref": "#/components/schemas/Order" } },
+              "invoices": { "type": "array", "items": { "$ref": "#/components/schemas/InvoiceSummary" } },
+              "taxAmount": { "type": "number" },
+              "total": { "type": "number" }
+            }
+          },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "StartTableSession": {
+        "type": "object",
+        "required": ["tableId"],
+        "properties": { "tableId": { "type": "string" } }
+      },
+      "DineInOrderInput": {
+        "type": "object",
+        "required": ["tableId", "items"],
+        "properties": {
+          "tableId": { "type": "string" },
+          "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "customerPhone": { "type": "string", "example": "9876543210" },
+          "notes": { "type": "string", "maxLength": 500 },
+          "items": { "type": "array", "minItems": 1, "maxItems": 50, "items": { "$ref": "#/components/schemas/OrderItemInput" } }
+        }
+      },
+      "InvoicePayment": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "method": { "$ref": "#/components/schemas/PaymentMethod" },
+          "status": { "$ref": "#/components/schemas/PaymentStatus" },
+          "amount": { "type": "number" },
+          "provider": { "type": "string", "nullable": true },
+          "providerRef": { "type": "string", "nullable": true },
+          "paidAt": { "type": "string", "format": "date-time", "nullable": true },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "recordedBy": { "type": "object", "nullable": true, "properties": { "id": { "type": "string" }, "name": { "type": "string" } } }
+        }
+      },
+      "InvoiceSummary": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "invoiceNumber": { "type": "string", "example": "INV-20261231-1A2B3C4D" },
+          "status": { "$ref": "#/components/schemas/InvoiceStatus" },
+          "sessionId": { "type": "string" },
+          "sessionStatus": { "$ref": "#/components/schemas/TableSessionStatus" },
+          "sessionStartedAt": { "type": "string", "format": "date-time" },
+          "table": { "type": "object", "properties": { "id": { "type": "string" }, "number": { "type": "string" }, "capacity": { "type": "integer" } } },
+          "orders": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "reference": { "type": "string" }, "status": { "$ref": "#/components/schemas/OrderStatus" }, "total": { "type": "number" } } } },
+          "subtotal": { "type": "number" },
+          "taxAmount": { "type": "number" },
+          "discountAmount": { "type": "number" },
+          "total": { "type": "number" },
+          "taxPercent": { "type": "number" },
+          "currency": { "type": "string" },
+          "restaurant": { "type": "object", "properties": { "name": { "type": "string" }, "phone": { "type": "string" }, "email": { "type": "string" }, "address": { "type": "string" }, "logoUrl": { "type": "string" } } },
+          "payments": { "type": "array", "items": { "$ref": "#/components/schemas/InvoicePayment" } },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" },
+          "paidAt": { "type": "string", "format": "date-time", "nullable": true }
+        }
+      },
+      "Invoice": {
+        "allOf": [
+          { "$ref": "#/components/schemas/InvoiceSummary" },
+          {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "orderId": { "type": "string" },
+                    "orderReference": { "type": "string" },
+                    "menuItemId": { "type": "string", "nullable": true },
+                    "name": { "type": "string" },
+                    "variantName": { "type": "string", "nullable": true },
+                    "unitPrice": { "type": "number" },
+                    "quantity": { "type": "integer" },
+                    "lineTotal": { "type": "number" },
+                    "instructions": { "type": "string", "nullable": true },
+                    "addOns": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "price": { "type": "number" } } } }
+                  }
+                }
+              },
+              "voidReason": { "type": "string", "nullable": true },
+              "voidedAt": { "type": "string", "format": "date-time", "nullable": true },
+              "voidedBy": { "type": "object", "nullable": true, "properties": { "id": { "type": "string" }, "name": { "type": "string" } } },
+              "createdBy": { "type": "object", "nullable": true, "properties": { "id": { "type": "string" }, "name": { "type": "string" } } }
+            }
+          }
+        ]
+      },
+      "VoidInvoiceInput": {
+        "type": "object",
+        "properties": { "reason": { "type": "string", "minLength": 2, "maxLength": 300 } }
+      },
+      "InvoicePaymentInput": {
+        "type": "object",
+        "required": ["method", "amount"],
+        "properties": {
+          "method": { "type": "string", "enum": ["CASH", "UPI", "CARD"] },
+          "amount": { "type": "number", "description": "Must exactly match the outstanding invoice total" }
         }
       },
       "Deleted": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "object", "properties": { "deleted": { "type": "boolean" } } } } }
@@ -948,6 +1160,180 @@
         "responses": { "200": { "description": "Payment updated" }, "400": { "$ref": "#/components/responses/BadRequest" } }
       }
     },
+    "/admin/tables": {
+      "get": {
+        "tags": ["Admin Tables"],
+        "summary": "List dining tables with live session summaries",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "$ref": "#/components/schemas/TableStatus" } },
+          { "$ref": "#/components/parameters/Search" },
+          { "name": "includeInactive", "in": "query", "schema": { "type": "string", "enum": ["true", "false"] } }
+        ],
+        "responses": { "200": { "description": "Tables", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/Table" } } } } } } }, "401": { "$ref": "#/components/responses/Unauthorized" } }
+      },
+      "post": {
+        "tags": ["Admin Tables"],
+        "summary": "Create a dining table",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TableInput" } } } },
+        "responses": { "201": { "description": "Table created", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Table" } } } } } }, "409": { "$ref": "#/components/responses/Conflict" }, "422": { "$ref": "#/components/responses/ValidationError" } }
+      }
+    },
+    "/admin/tables/{id}": {
+      "get": {
+        "tags": ["Admin Tables"],
+        "summary": "Get a table with active session orders and invoices",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Table detail", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Table" } } } } } }, "404": { "$ref": "#/components/responses/NotFound" } }
+      },
+      "patch": {
+        "tags": ["Admin Tables"],
+        "summary": "Update table number or capacity",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TableUpdate" } } } },
+        "responses": { "200": { "description": "Table updated" }, "404": { "$ref": "#/components/responses/NotFound" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
+    "/admin/tables/{id}/status": {
+      "patch": {
+        "tags": ["Admin Tables"],
+        "summary": "Mark a table available or unavailable",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TableStatusUpdate" } } } },
+        "responses": { "200": { "description": "Table status updated" }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
+    "/admin/tables/{id}/archive": {
+      "post": {
+        "tags": ["Admin Tables"],
+        "summary": "Archive an idle table",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Table archived" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
+    "/admin/tables/{id}/restore": {
+      "post": {
+        "tags": ["Admin Tables"],
+        "summary": "Restore an archived table as available",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Table restored" }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/admin/table-sessions": {
+      "post": {
+        "tags": ["Admin Table Sessions"],
+        "summary": "Start a dining session on an available table",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/StartTableSession" } } } },
+        "responses": { "201": { "description": "Session started" }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
+    "/dine-in/tables": {
+      "get": {
+        "tags": ["Admin Dine-In"],
+        "summary": "List active restaurant tables with dine-in eligibility (no personal or billing data)",
+        "responses": { "200": { "description": "Restaurant tables and eligibility" } }
+      }
+    },
+    "/dine-in/orders": {
+      "post": {
+        "tags": ["Admin Dine-In"],
+        "summary": "Place a customer dine-in order request awaiting staff approval (Pay at Restaurant)",
+        "responses": { "201": { "description": "Dine-in order awaiting confirmation" }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" }, "429": { "description": "Too many attempts" } }
+      }
+    },
+    "/admin/table-sessions/{id}/close": {
+      "post": {
+        "tags": ["Admin Table Sessions"],
+        "summary": "Close a table session after bills are settled and orders resolved",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Session closed" }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
+    "/admin/dine-in/orders": {
+      "post": {
+        "tags": ["Admin Dine-In"],
+        "summary": "Create a dine-in order inside the active table session",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/DineInOrderInput" } } } },
+        "responses": { "201": { "description": "Dine-in order created", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Order" } } } } } }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
+    "/admin/order-queue": {
+      "get": {
+        "tags": ["Admin Order Queue"],
+        "summary": "List active FIFO kitchen/service queue orders oldest first",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "orderType", "in": "query", "schema": { "type": "string", "enum": ["DINE_IN", "PICKUP", "DELIVERY"] } },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["PLACED", "CONFIRMED", "PREPARING", "READY"] } },
+          { "$ref": "#/components/parameters/Limit" }
+        ],
+        "responses": { "200": { "description": "Active queue", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/Order" } } } } } } } }
+      }
+    },
+    "/admin/billing/invoices": {
+      "get": {
+        "tags": ["Admin Billing"],
+        "summary": "List generated invoices with search and status filters",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "$ref": "#/components/schemas/InvoiceStatus" } },
+          { "name": "method", "in": "query", "schema": { "type": "string", "enum": ["CASH", "UPI", "CARD"] } },
+          { "$ref": "#/components/parameters/Search" },
+          { "$ref": "#/components/parameters/From" },
+          { "$ref": "#/components/parameters/To" },
+          { "$ref": "#/components/parameters/Page" },
+          { "$ref": "#/components/parameters/Limit" }
+        ],
+        "responses": { "200": { "description": "Paginated invoices", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/InvoiceSummary" } } } } } } } }
+      }
+    },
+    "/admin/billing/invoices/{id}": {
+      "get": {
+        "tags": ["Admin Billing"],
+        "summary": "Get full invoice details for preview, print or PDF",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "responses": { "200": { "description": "Invoice detail", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Invoice" } } } } } }, "404": { "$ref": "#/components/responses/NotFound" } }
+      }
+    },
+    "/admin/billing/invoices/{id}/void": {
+      "post": {
+        "tags": ["Admin Billing"],
+        "summary": "Void an unpaid invoice and reopen its table session for re-billing",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": false, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VoidInvoiceInput" } } } },
+        "responses": { "200": { "description": "Invoice voided" }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
+    "/admin/billing/invoices/{id}/payment": {
+      "post": {
+        "tags": ["Admin Billing"],
+        "summary": "Record a manual full payment by cash, UPI or card",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "$ref": "#/components/parameters/Id" }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/InvoicePaymentInput" } } } },
+        "responses": { "200": { "description": "Payment recorded" }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
+    "/admin/billing/sessions/{sessionId}/generate": {
+      "post": {
+        "tags": ["Admin Billing"],
+        "summary": "Generate a combined invoice from all non-cancelled unbilled session orders",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "sessionId", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "201": { "description": "Invoice generated", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "$ref": "#/components/schemas/Invoice" } } } } } }, "400": { "$ref": "#/components/responses/BadRequest" }, "409": { "$ref": "#/components/responses/Conflict" } }
+      }
+    },
     "/admin/analytics/overview": {
       "get": {
         "tags": ["Admin Analytics"],
@@ -961,7 +1347,10 @@
         "tags": ["Admin Analytics"],
         "summary": "Popular items aggregated from non-cancelled orders",
         "security": [{ "bearerAuth": [] }],
-        "responses": { "200": { "description": "Popular items", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/PopularItem" } } } } } } } }
+        "parameters": [
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer", "minimum": 1, "maximum": 20, "default": 5 } }
+        ],
+        "responses": { "200": { "description": "Popular items", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "type": "boolean" }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/PopularItem" } } } } } } }, "422": { "$ref": "#/components/responses/ValidationError" } }
       }
     },
     "/admin/settings": {

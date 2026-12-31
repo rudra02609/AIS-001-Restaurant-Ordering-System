@@ -1,52 +1,52 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Check, ClipboardList, Receipt, RefreshCw, Search, X } from 'lucide-react'
 import AdminDialog, { AdminBadge, AdminHeader } from './AdminDialog.jsx'
-import { cancelOrder, listAdminOrders, updateOrderStatus, updatePaymentStatus } from '../api/admin'
-import { formatINR } from '../data/menu'
+import { cancelOrder, getAdminOrderQueue, updateOrderStatus, updatePaymentStatus } from '../api/admin.js'
+import { formatINR } from '../data/menu.js'
+import { useAdminPolling } from './pos/useAdminPolling.js'
+import {
+  ORDER_STATUS_LABELS,
+  ORDER_STATUS_TONES,
+  ORDER_TYPE_LABELS,
+  PAYMENT_METHOD_LABELS,
+  PAYMENT_STATUS_LABELS,
+  PAYMENT_STATUS_TONES,
+  formatOccupantTime,
+  formatTime,
+  orderChannelLabel,
+  tableLabel,
+} from './pos/format.js'
 
-const statusOptions = [
-  { value: 'ALL', label: 'All statuses' },
+const statusFilters = [
+  { value: 'ALL', label: 'All live' },
   { value: 'PLACED', label: 'Placed' },
   { value: 'CONFIRMED', label: 'Confirmed' },
   { value: 'PREPARING', label: 'Preparing' },
-  { value: 'READY_FOR_PICKUP', label: 'Ready' },
-  { value: 'OUT_FOR_DELIVERY', label: 'Out for delivery' },
-  { value: 'COMPLETED', label: 'Completed' },
-  { value: 'CANCELLED', label: 'Cancelled' },
+  { value: 'READY_GROUP', label: 'Ready' },
 ]
 
-const statusLabel = {
-  PLACED: 'Placed',
-  CONFIRMED: 'Confirmed',
-  PREPARING: 'Preparing',
-  READY_FOR_PICKUP: 'Ready for pickup',
-  OUT_FOR_DELIVERY: 'Out for delivery',
-  COMPLETED: 'Completed',
-  CANCELLED: 'Cancelled',
+function nextStatusesFor(order) {
+  if (!order) return []
+  if (order.status === 'PLACED') return ['CONFIRMED']
+  if (order.status === 'CONFIRMED') return ['PREPARING']
+  if (order.status === 'PREPARING') {
+    if (order.orderType === 'DINE_IN') return ['READY']
+    if (order.orderType === 'PICKUP') return ['READY_FOR_PICKUP']
+    return ['OUT_FOR_DELIVERY']
+  }
+  if (['READY', 'READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'].includes(order.status)) return ['COMPLETED']
+  return []
 }
 
-const toneByStatus = {
-  PLACED: 'amber',
-  CONFIRMED: 'blue',
-  PREPARING: 'amber',
-  READY_FOR_PICKUP: 'green',
-  OUT_FOR_DELIVERY: 'blue',
-  COMPLETED: 'green',
-  CANCELLED: 'red',
-}
-
-const paymentLabel = {
-  PENDING: 'Due',
-  PAID: 'Paid',
-  FAILED: 'Failed',
-  REFUNDED: 'Refunded',
-}
-
-const paymentTone = {
-  PAID: 'green',
-  PENDING: 'amber',
-  FAILED: 'red',
-  REFUNDED: 'red',
+function nextActionLabel(status) {
+  if (status === 'CONFIRMED') return 'Confirm order'
+  if (status === 'PREPARING') return 'Start preparing'
+  if (status === 'READY') return 'Mark ready to serve'
+  if (status === 'READY_FOR_PICKUP') return 'Mark ready for pickup'
+  if (status === 'OUT_FOR_DELIVERY') return 'Send out for delivery'
+  if (status === 'COMPLETED') return 'Complete order'
+  return status
 }
 
 const paymentTransitions = {
@@ -56,181 +56,244 @@ const paymentTransitions = {
   REFUNDED: [],
 }
 
-const paymentActionLabel = {
+const paymentActionLabels = {
+  PAID: 'Mark paid',
+  FAILED: 'Mark failed',
   PENDING: 'Retry payment',
-  PAID: 'Mark as paid',
-  FAILED: 'Mark as failed',
-  REFUNDED: 'Mark as refunded',
+  REFUNDED: 'Mark refunded',
 }
 
-function nextPaymentStatusesFor(payment) {
-  return payment ? paymentTransitions[payment.status] || [] : []
+function canCancel(order) {
+  return Boolean(
+    order &&
+      !order.invoiceId &&
+      ['PLACED', 'CONFIRMED', 'PREPARING'].includes(order.status),
+  )
 }
 
-function paymentMethodLabel(method) {
-  return method === 'SANDBOX_ONLINE' ? 'Sandbox online' : 'Cash on delivery'
-}
-
-function nextStatusesFor(order) {
-  if (!order) return []
-  switch (order.status) {
-    case 'PLACED':
-      return ['CONFIRMED']
-    case 'CONFIRMED':
-      return ['PREPARING']
-    case 'PREPARING':
-      return [order.orderType === 'PICKUP' ? 'READY_FOR_PICKUP' : 'OUT_FOR_DELIVERY']
-    case 'READY_FOR_PICKUP':
-    case 'OUT_FOR_DELIVERY':
-      return ['COMPLETED']
-    default:
-      return []
+function invoiceBadge(order) {
+  const invoice = order.invoice
+  if (!invoice) {
+    return order.orderType === 'DINE_IN' ? <AdminBadge tone="amber">Unbilled</AdminBadge> : null
   }
-}
-
-function canCancelOrder(order) {
-  return Boolean(order && ['PLACED', 'CONFIRMED', 'PREPARING'].includes(order.status))
-}
-
-function formatTime(iso) {
-  if (!iso) return ''
-  try {
-    return new Date(iso).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
-  } catch {
-    return ''
-  }
+  const tone = invoice.status === 'PAID' ? 'green' : invoice.status === 'VOID' ? 'red' : 'amber'
+  return <AdminBadge tone={tone}>{invoice.status === 'PAID' ? 'Bill paid' : invoice.status === 'VOID' ? 'Bill void' : 'Bill pending'}</AdminBadge>
 }
 
 export default function Orders() {
-  const [orders, setOrders] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState('')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
   const [channel, setChannel] = useState('ALL')
   const [selectedId, setSelectedId] = useState('')
-  const [updateOpen, setUpdateOpen] = useState(false)
-  const [cancelOpen, setCancelOpen] = useState(false)
-  const [paymentOpen, setPaymentOpen] = useState(false)
   const [actionError, setActionError] = useState('')
-  const [isSaving, setIsSaving] = useState(false)
-  const [savedMessage, setSavedMessage] = useState('')
+  const [notice, setNotice] = useState('')
+  const [busyKey, setBusyKey] = useState('')
+  const [cancelTarget, setCancelTarget] = useState(null)
+  const [cancelNote, setCancelNote] = useState('')
 
-  const loadOrders = useCallback(async () => {
-    try {
-      setIsLoading(true)
-      setError('')
-      const data = await listAdminOrders({ limit: 50 })
-      const list = Array.isArray(data) ? data : data?.items || []
-      setOrders(list)
-      setSelectedId((prev) => (prev && list.some((o) => o.id === prev) ? prev : list[0]?.id || ''))
-    } catch (err) {
-      setError(err.message || 'Failed to load orders.')
-    } finally {
-      setIsLoading(false)
-    }
-  }, [])
+  const queuePoll = useAdminPolling(() => getAdminOrderQueue({ limit: 100 }), { interval: 3000 })
+  const orders = useMemo(() => (Array.isArray(queuePoll.data) ? queuePoll.data : []), [queuePoll.data])
 
-  useEffect(() => {
-    loadOrders()
-  }, [loadOrders])
+  const pendingApprovals = useMemo(
+    () => orders.filter((order) => order.awaitingApproval || (order.orderType === 'DINE_IN' && order.status === 'PLACED' && order.source === 'CUSTOMER')),
+    [orders],
+  )
+  const kitchenOrders = useMemo(
+    () => orders.filter((order) => !pendingApprovals.includes(order)),
+    [orders, pendingApprovals],
+  )
+
+  const counts = useMemo(() => {
+    const base = { ALL: orders.length, PLACED: 0, CONFIRMED: 0, PREPARING: 0, READY_GROUP: 0 }
+    orders.forEach((order) => {
+      if (base[order.status] !== undefined) base[order.status] += 1
+      if (['READY', 'READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'].includes(order.status)) base.READY_GROUP += 1
+    })
+    return base
+  }, [orders])
 
   const visible = useMemo(() => {
     const query = search.trim().toLowerCase()
     return orders.filter((order) => {
       const matchesSearch =
         !query ||
-        `${order.reference} ${order.customer?.name || ''} ${order.customer?.phone || ''}`
+        [
+          order.reference,
+          order.customer?.name,
+          order.customer?.phone,
+          order.table?.number ? tableLabel(order.table.number) : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
           .toLowerCase()
           .includes(query)
-      const matchesStatus = statusFilter === 'ALL' || order.status === statusFilter
       const matchesChannel = channel === 'ALL' || order.orderType === channel
-      return matchesSearch && matchesStatus && matchesChannel
+      const matchesStatus =
+        statusFilter === 'ALL' ||
+        (statusFilter === 'READY_GROUP'
+          ? ['READY', 'READY_FOR_PICKUP', 'OUT_FOR_DELIVERY'].includes(order.status)
+          : order.status === statusFilter)
+      return matchesSearch && matchesChannel && matchesStatus
     })
-  }, [orders, search, statusFilter, channel])
+  }, [orders, search, channel, statusFilter])
 
-  const selected = orders.find((order) => order.id === selectedId) || visible[0] || null
+  const selected = visible.find((order) => order.id === selectedId) || visible[0] || null
   const primaryPayment = selected?.payments?.[0] || null
-  const nextStatuses = nextStatusesFor(selected)
-  const nextPaymentStatuses = nextPaymentStatusesFor(primaryPayment)
+  const paymentOptions = primaryPayment ? paymentTransitions[primaryPayment.status] || [] : []
 
-  async function handleUpdateStatus(nextStatus) {
-    if (!selected) return
+  async function runAction(key, fn, message) {
     setActionError('')
-    setIsSaving(true)
+    setNotice('')
+    setBusyKey(key)
     try {
-      const updated = await updateOrderStatus(selected.id, nextStatus)
-      setOrders((prev) => prev.map((order) => (order.id === updated.id ? updated : order)))
-      setUpdateOpen(false)
-      setSavedMessage(`Order #${updated.reference} is now ${statusLabel[updated.status] || updated.status}.`)
+      await fn()
+      if (message) setNotice(message)
+      await queuePoll.refresh()
     } catch (err) {
-      setActionError(err.message || 'Failed to update status.')
+      setActionError(err.message || 'The order action failed.')
     } finally {
-      setIsSaving(false)
+      setBusyKey('')
     }
   }
 
-  async function handleUpdatePayment(nextStatus) {
-    if (!selected || !primaryPayment) return
-    setActionError('')
-    setIsSaving(true)
-    try {
-      const updatedPayment = await updatePaymentStatus(primaryPayment.id, nextStatus)
-      setOrders((prev) =>
-        prev.map((order) =>
-          order.id === selected.id
-            ? {
-                ...order,
-                payments: (order.payments || []).map((payment) =>
-                  payment.id === updatedPayment.id ? updatedPayment : payment,
-                ),
-              }
-            : order,
-        ),
-      )
-      setPaymentOpen(false)
-      setSavedMessage(
-        `Payment for order #${selected.reference} is now ${paymentLabel[updatedPayment.status] || updatedPayment.status}.`,
-      )
-    } catch (err) {
-      setActionError(err.message || 'Failed to update payment status.')
-    } finally {
-      setIsSaving(false)
-    }
+  async function advance(order) {
+    const [next] = nextStatusesFor(order)
+    if (!next) return
+    await runAction(
+      `status-${order.id}`,
+      () => updateOrderStatus(order.id, next),
+      `#${order.reference} moved to ${ORDER_STATUS_LABELS[next] || next}.`,
+    )
   }
 
-  async function handleCancelOrder() {
+  async function confirmCancel() {
+    if (!cancelTarget) return
+    await runAction(
+      `cancel-${cancelTarget.id}`,
+      async () => {
+        await cancelOrder(cancelTarget.id, cancelNote.trim() || 'Cancelled from live orders')
+        setCancelTarget(null)
+        setCancelNote('')
+      },
+      `#${cancelTarget.reference} has been cancelled.`,
+    )
+  }
+
+  async function updatePayment(payment, status) {
     if (!selected) return
-    setActionError('')
-    setIsSaving(true)
-    try {
-      const updated = await cancelOrder(selected.id, 'Cancelled from admin dashboard')
-      setOrders((prev) => prev.map((order) => (order.id === updated.id ? updated : order)))
-      setCancelOpen(false)
-      setSavedMessage(`Order #${updated.reference} has been cancelled.`)
-    } catch (err) {
-      setActionError(err.message || 'Failed to cancel order.')
-    } finally {
-      setIsSaving(false)
-    }
+    await runAction(
+      `payment-${payment.id}`,
+      () => updatePaymentStatus(payment.id, status),
+      `Payment for #${selected.reference} is now ${PAYMENT_STATUS_LABELS[status] || status}.`,
+    )
   }
 
   return (
     <div className="admin-page">
-      <AdminHeader title="Order management" subtitle="Track orders and manage the service queue." />
+      <AdminHeader
+        title="Live orders"
+        subtitle="First-in-first-out service queue across dine-in, pickup and delivery."
+        action={
+          <div className="pos-header-actions">
+            <button
+              type="button"
+              className="admin-btn admin-btn--ghost"
+              onClick={queuePoll.refresh}
+              disabled={queuePoll.isRefreshing}
+            >
+              <RefreshCw size={14} /> {queuePoll.isRefreshing ? 'Refreshing...' : 'Refresh'}
+            </button>
+            <Link to="/admin/order-history" className="admin-btn admin-btn--ghost">
+              <ClipboardList size={14} /> Order history
+            </Link>
+          </div>
+        }
+      />
 
-      {error && <div className="admin-alert admin-alert--error">{error}</div>}
+      {(queuePoll.error || actionError) && (
+        <div className="admin-alert admin-alert--error">{actionError || queuePoll.error}</div>
+      )}
+      {notice && <div className="admin-alert admin-alert--success">{notice}</div>}
+
+      <div className="pos-queue-summary">
+        <div>
+          <span>Awaiting approval</span>
+          <strong>{pendingApprovals.length}</strong>
+        </div>
+        <div>
+          <span>Kitchen queue</span>
+          <strong>{kitchenOrders.length}</strong>
+        </div>
+        <div>
+          <span>Preparing</span>
+          <strong>{counts.PREPARING}</strong>
+        </div>
+        <div>
+          <span>Ready</span>
+          <strong>{counts.READY_GROUP}</strong>
+        </div>
+        <div className="pos-queue-summary__note">Oldest orders appear first. Live refresh every 3 seconds.</div>
+      </div>
+
+      {pendingApprovals.length > 0 && (
+        <section className="admin-card" style={{ marginBottom: 18, borderColor: '#d9c48d' }}>
+          <div className="admin-card__head">
+            <div>
+              <h2>Awaiting Approval ({pendingApprovals.length})</h2>
+              <p>Customer dine-in orders waiting for staff confirmation before entering the kitchen queue.</p>
+            </div>
+          </div>
+          <ul className="pos-detail-orders" style={{ marginTop: 8 }}>
+            {pendingApprovals.map((order) => (
+              <li key={order.id}>
+                <div>
+                  <strong>
+                    #{order.reference} {order.table?.number ? `· ${tableLabel(order.table.number)}` : ''}
+                  </strong>
+                  <span>
+                    {order.customer?.name || 'Guest'} · Customer request · {formatTime(order.createdAt)} ·{' '}
+                    {(order.items || []).map((i) => `${i.name}×${i.quantity}`).join(', ')}
+                  </span>
+                </div>
+                <div className="pos-detail-orders__end" style={{ flexWrap: 'wrap', gap: 8 }}>
+                  <AdminBadge tone="amber">Awaiting Approval</AdminBadge>
+                  <strong>{formatINR(order.total, true)}</strong>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--primary admin-btn--xs"
+                    disabled={busyKey === `status-${order.id}`}
+                    onClick={() => advance(order)}
+                  >
+                    <Check size={12} /> Accept Order
+                  </button>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--ghost admin-btn--xs"
+                    disabled={busyKey === `cancel-${order.id}`}
+                    onClick={() => {
+                      setCancelTarget(order)
+                      setCancelNote('')
+                    }}
+                  >
+                    <X size={12} /> Reject
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="admin-card admin-filter-card">
-        <label className="admin-field admin-field--search">
-          <span>Search orders</span>
+        <label className="admin-field">
+          <span>Search queue</span>
           <div className="admin-search">
             <Search size={15} />
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Reference or customer"
-              aria-label="Search orders"
+              placeholder="Order, customer or table"
+              aria-label="Search live orders"
             />
           </div>
         </label>
@@ -239,257 +302,262 @@ export default function Orders() {
           <div className="admin-sort">
             <select value={channel} onChange={(event) => setChannel(event.target.value)} aria-label="Filter by channel">
               <option value="ALL">All channels</option>
-              <option value="DELIVERY">Delivery</option>
+              <option value="DINE_IN">Dine-in</option>
               <option value="PICKUP">Pickup</option>
+              <option value="DELIVERY">Delivery</option>
             </select>
           </div>
         </label>
         <div className="admin-pills">
-          {statusOptions.map((opt) => (
+          {statusFilters.map((filter) => (
             <button
-              key={opt.value}
+              key={filter.value}
               type="button"
-              className={`admin-pill ${statusFilter === opt.value ? 'admin-pill--active' : ''}`}
-              onClick={() => setStatusFilter(opt.value)}
+              className={`admin-pill ${statusFilter === filter.value ? 'admin-pill--active' : ''}`}
+              onClick={() => setStatusFilter(filter.value)}
             >
-              {opt.label}
+              {filter.label} ({counts[filter.value]})
             </button>
           ))}
         </div>
       </section>
 
-      <div className="admin-orders">
+      <div className="admin-orders pos-live-orders">
         <section className="admin-card admin-orders__table">
           <div className="admin-card__head">
             <div>
-              <h2>Orders</h2>
-              <p>{isLoading ? 'Loading…' : `${visible.length} orders`}</p>
+              <h2>FIFO queue</h2>
+              <p>{queuePoll.isLoading ? 'Loading queue...' : `${visible.length} active orders`}</p>
             </div>
           </div>
-          <div className="admin-table admin-table--orders">
-            <div className="admin-table__head admin-table__row--orders">
+          <div className="admin-table pos-queue-table">
+            <div className="admin-table__head pos-queue-row">
+              <span>FIFO</span>
               <span>Order</span>
-              <span>Customer</span>
-              <span>Time</span>
-              <span>Channel</span>
+              <span>Table / customer</span>
+              <span>Waiting</span>
               <span>Status</span>
-              <span>Payment</span>
-              <span>Total</span>
+              <span>Bill</span>
+              <span>Action</span>
             </div>
-            {!isLoading &&
+            {!queuePoll.isLoading &&
               visible.map((order) => {
-                const pay = order.payments?.[0]
-                const payStatus = pay?.status || 'PENDING'
+                const position = orders.findIndex((entry) => entry.id === order.id) + 1
+                const [next] = nextStatusesFor(order)
+                const isSelected = selected?.id === order.id
                 return (
-                  <button
-                    type="button"
-                    className={`admin-table__row admin-table__row--orders admin-table__row--button ${selected?.id === order.id ? 'is-selected' : ''}`}
+                  <div
                     key={order.id}
-                    onClick={() => setSelectedId(order.id)}
+                    className={`admin-table__row pos-queue-row pos-queue-row--button ${isSelected ? 'is-selected' : ''}`}
                   >
-                    <span className="admin-strong">#{order.reference}</span>
-                    <span>{order.customer?.name || 'Guest'}</span>
-                    <span className="admin-muted">{formatTime(order.createdAt)}</span>
-                    <span>{order.orderType === 'PICKUP' ? 'Pickup' : 'Delivery'}</span>
-                    <span>
-                      <AdminBadge tone={toneByStatus[order.status] || 'amber'}>
-                        {statusLabel[order.status] || order.status}
-                      </AdminBadge>
-                    </span>
-                    <span>
-                      <AdminBadge tone={paymentTone[payStatus] || 'amber'}>
-                        {paymentLabel[payStatus] || payStatus}
-                      </AdminBadge>
-                    </span>
-                    <span className="admin-strong">{formatINR(order.total, true)}</span>
-                  </button>
+                    <button type="button" className="pos-queue-row__select" onClick={() => setSelectedId(order.id)}>
+                      <span className="pos-queue-position">#{position}</span>
+                      <span>
+                        <strong>#{order.reference}</strong>
+                        <small>{orderChannelLabel(order)}</small>
+                      </span>
+                      <span>
+                        <strong>{order.table?.number ? `Table ${order.table.number}` : order.customer?.name || 'Guest'}</strong>
+                        <small>{ORDER_TYPE_LABELS[order.orderType] || order.orderType} / {formatTime(order.createdAt)}</small>
+                      </span>
+                      <span className="pos-queue-wait">{formatOccupantTime(order.createdAt)}</span>
+                      <span>
+                        <AdminBadge tone={ORDER_STATUS_TONES[order.status] || 'amber'}>
+                          {ORDER_STATUS_LABELS[order.status] || order.status}
+                        </AdminBadge>
+                      </span>
+                      <span>
+                        {order.invoice ? invoiceBadge(order) : primaryPaymentFor(order) ? (
+                          <AdminBadge tone={PAYMENT_STATUS_TONES[primaryPaymentFor(order).status] || 'amber'}>
+                            {PAYMENT_STATUS_LABELS[primaryPaymentFor(order).status] || primaryPaymentFor(order).status}
+                          </AdminBadge>
+                        ) : (
+                          invoiceBadge(order)
+                        )}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="admin-btn admin-btn--primary admin-btn--xs"
+                      disabled={!next || busyKey === `status-${order.id}`}
+                      onClick={() => advance(order)}
+                    >
+                      {busyKey === `status-${order.id}` ? 'Saving...' : next ? nextActionLabel(next).replace(' order', '').replace(' to serve', '').replace(' for pickup', '') : 'Done'}
+                      {next && <ArrowRight size={12} />}
+                    </button>
+                  </div>
                 )
               })}
-            {!isLoading && visible.length === 0 && <div className="admin-empty">No orders match these filters.</div>}
+            {!queuePoll.isLoading && visible.length === 0 && (
+              <div className="admin-empty">
+                {orders.length === 0 ? 'The live queue is clear.' : 'No active orders match these filters.'}
+              </div>
+            )}
           </div>
         </section>
 
         <aside className="admin-card admin-order-detail">
           {!selected ? (
-            <div className="admin-empty">{isLoading ? 'Loading…' : 'Select an order to view details.'}</div>
+            <div className="admin-empty">
+              {queuePoll.isLoading ? 'Loading queue...' : 'Select an active order to see its details.'}
+            </div>
           ) : (
             <>
               <div className="admin-order-detail__head">
                 <h2>#{selected.reference}</h2>
                 <p>
-                  {selected.customer?.name || 'Guest'} · {selected.orderType === 'PICKUP' ? 'Pickup' : 'Delivery'} ·{' '}
-                  {formatTime(selected.createdAt)}
+                  {orderChannelLabel(selected)} / {formatTime(selected.createdAt)}
                 </p>
                 <div className="admin-order-detail__badges">
-                  <AdminBadge tone={toneByStatus[selected.status] || 'amber'}>
-                    {statusLabel[selected.status] || selected.status}
+                  <AdminBadge tone={ORDER_STATUS_TONES[selected.status] || 'amber'}>
+                    {ORDER_STATUS_LABELS[selected.status] || selected.status}
                   </AdminBadge>
-                  <AdminBadge tone={paymentTone[primaryPayment?.status || 'PENDING'] || 'amber'}>
-                    {paymentLabel[primaryPayment?.status || 'PENDING'] || 'Due'}
-                  </AdminBadge>
+                  {invoiceBadge(selected)}
+                  {selected.table && <AdminBadge tone="blue">Table {selected.table.number}</AdminBadge>}
                 </div>
               </div>
               <hr className="admin-rule" />
               <h3 className="admin-subhead">Items</h3>
-              <ul className="admin-order-items">
+              <ul className="admin-order-items pos-order-items">
                 {(selected.items || []).map((item) => (
                   <li key={item.id}>
-                    <span>
-                      {item.variantName ? `${item.name} (${item.variantName})` : item.name} × {item.quantity}
-                    </span>
+                    <div>
+                      <span>
+                        {item.variantName ? `${item.name} (${item.variantName})` : item.name} x {item.quantity}
+                      </span>
+                      {item.addOns?.length > 0 && (
+                        <small>+ {item.addOns.map((addOn) => addOn.name).join(', ')}</small>
+                      )}
+                      {item.instructions && <small>Note: {item.instructions}</small>}
+                    </div>
                     <span>{formatINR(item.lineTotal, true)}</span>
                   </li>
                 ))}
               </ul>
               <div className="admin-order-items admin-order-items--fees">
-                <span>Tax and delivery</span>
+                <span>Tax{selected.deliveryFee ? ' and delivery' : ''}</span>
                 <span>{formatINR((selected.taxAmount || 0) + (selected.deliveryFee || 0), true)}</span>
               </div>
               <div className="admin-order-detail__total">
                 <span>Total</span>
                 <strong>{formatINR(selected.total, true)}</strong>
               </div>
+
+              {selected.notes && (
+                <>
+                  <hr className="admin-rule" />
+                  <h3 className="admin-subhead">Order note</h3>
+                  <p className="admin-hint">{selected.notes}</p>
+                </>
+              )}
+
               <hr className="admin-rule" />
-              <span className="admin-label">Status update</span>
-              <input className="admin-input" value={statusLabel[selected.status] || selected.status} readOnly />
-              <span className="admin-label">Payment status</span>
-              <input
-                className="admin-input"
-                value={`${paymentLabel[primaryPayment?.status || 'PENDING'] || 'Due'} · ${paymentMethodLabel(
-                  primaryPayment?.method,
-                )}`}
-                readOnly
-              />
-              <div className="admin-order-detail__actions">
-                <button
-                  type="button"
-                  className="admin-btn admin-btn--primary"
-                  disabled={nextStatuses.length === 0}
-                  onClick={() => {
-                    setActionError('')
-                    setUpdateOpen(true)
-                  }}
-                >
-                  Update status
-                </button>
-                <button
-                  type="button"
-                  className="admin-btn admin-btn--danger"
-                  disabled={!canCancelOrder(selected)}
-                  onClick={() => {
-                    setActionError('')
-                    setCancelOpen(true)
-                  }}
-                >
-                  Cancel order
-                </button>
+              <div className="pos-detail-status-actions">
+                {nextStatusesFor(selected).map((status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    className="admin-btn admin-btn--primary"
+                    disabled={busyKey === `status-${selected.id}`}
+                    onClick={() => runAction(`status-${selected.id}`, () => updateOrderStatus(selected.id, status), `#${selected.reference} moved to ${ORDER_STATUS_LABELS[status] || status}.`)}
+                  >
+                    {nextActionLabel(status)}
+                  </button>
+                ))}
+                {canCancel(selected) && (
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--danger"
+                    onClick={() => {
+                      setCancelNote('')
+                      setCancelTarget(selected)
+                    }}
+                  >
+                    <X size={13} /> Cancel
+                  </button>
+                )}
               </div>
-              <div className="admin-order-detail__actions admin-order-detail__actions--payment">
-                <button
-                  type="button"
-                  className="admin-btn admin-btn--ghost"
-                  disabled={nextPaymentStatuses.length === 0}
-                  onClick={() => {
-                    setActionError('')
-                    setPaymentOpen(true)
-                  }}
-                >
-                  Update payment
-                </button>
-              </div>
+
+              {selected.orderType === 'DINE_IN' && selected.invoice && (
+                <Link to={`/admin/billing?invoiceId=${selected.invoice.id}`} className="admin-btn admin-btn--ghost pos-detail-bill-link">
+                  <Receipt size={14} /> Open {selected.invoice.invoiceNumber}
+                </Link>
+              )}
+
+              {selected.invoiceId && selected.orderType === 'DINE_IN' && (
+                <p className="admin-hint">Billed dine-in orders must be voided from Billing before cancellation.</p>
+              )}
+
+              {primaryPayment && (
+                <>
+                  <hr className="admin-rule" />
+                  <h3 className="admin-subhead">Payment</h3>
+                  <div className="pos-payment-row">
+                    <div>
+                      <strong>{PAYMENT_METHOD_LABELS[primaryPayment.method] || primaryPayment.method}</strong>
+                      <span>{formatINR(primaryPayment.amount, true)}</span>
+                    </div>
+                    <AdminBadge tone={PAYMENT_STATUS_TONES[primaryPayment.status] || 'amber'}>
+                      {PAYMENT_STATUS_LABELS[primaryPayment.status] || primaryPayment.status}
+                    </AdminBadge>
+                  </div>
+                  {paymentOptions.length > 0 && (
+                    <div className="pos-payment-actions">
+                      {paymentOptions.map((status) => (
+                        <button
+                          key={status}
+                          type="button"
+                          className="admin-btn admin-btn--ghost admin-btn--xs"
+                          disabled={busyKey === `payment-${primaryPayment.id}`}
+                          onClick={() => updatePayment(primaryPayment, status)}
+                        >
+                          {paymentActionLabels[status] || status}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
             </>
           )}
         </aside>
       </div>
 
       <AdminDialog
-        open={updateOpen}
-        onClose={() => setUpdateOpen(false)}
-        title="Update status"
-        subtitle={selected ? `Set the next fulfilment stage for #${selected.reference}.` : ''}
+        open={Boolean(cancelTarget)}
+        onClose={() => setCancelTarget(null)}
+        title={cancelTarget ? `Cancel #${cancelTarget.reference}?` : 'Cancel order?'}
+        subtitle="This stops fulfilment. It does not process any refund."
       >
-        {actionError && <div className="admin-alert admin-alert--error">{actionError}</div>}
-        <label className="admin-field">
-          <span>Current status</span>
-          <input value={selected ? statusLabel[selected.status] || selected.status : ''} readOnly />
-        </label>
-        <div className="admin-status-grid">
-          {nextStatuses.map((status) => (
-            <button
-              key={status}
-              type="button"
-              className="admin-btn admin-btn--ghost"
-              disabled={isSaving}
-              onClick={() => handleUpdateStatus(status)}
-            >
-              {statusLabel[status] || status}
+        <div className="admin-form">
+          <label className="admin-field">
+            <span>Reason (optional)</span>
+            <input
+              value={cancelNote}
+              onChange={(event) => setCancelNote(event.target.value)}
+              placeholder="Guest changed their mind..."
+              maxLength={300}
+            />
+          </label>
+          <div className="admin-dialog__actions">
+            <button type="button" className="admin-btn admin-btn--ghost" onClick={() => setCancelTarget(null)} disabled={Boolean(busyKey)}>
+              Keep order
             </button>
-          ))}
-        </div>
-      </AdminDialog>
-
-      <AdminDialog
-        open={paymentOpen}
-        onClose={() => setPaymentOpen(false)}
-        title="Update payment"
-        subtitle={selected ? `Set the payment status for #${selected.reference}.` : ''}
-      >
-        {actionError && <div className="admin-alert admin-alert--error">{actionError}</div>}
-        <label className="admin-field">
-          <span>Current payment status</span>
-          <input
-            value={
-              primaryPayment
-                ? `${paymentLabel[primaryPayment.status] || primaryPayment.status} · ${paymentMethodLabel(
-                    primaryPayment.method,
-                  )}`
-                : ''
-            }
-            readOnly
-          />
-        </label>
-        <div className="admin-status-grid">
-          {nextPaymentStatuses.map((status) => (
             <button
-              key={status}
               type="button"
-              className="admin-btn admin-btn--ghost"
-              disabled={isSaving}
-              onClick={() => handleUpdatePayment(status)}
+              className="admin-btn admin-btn--danger"
+              onClick={confirmCancel}
+              disabled={Boolean(busyKey)}
             >
-              {paymentActionLabel[status] || status}
+              {busyKey ? 'Cancelling...' : 'Cancel order'}
             </button>
-          ))}
+          </div>
         </div>
-      </AdminDialog>
-
-      <AdminDialog
-        open={cancelOpen}
-        onClose={() => setCancelOpen(false)}
-        title={selected ? `Cancel #${selected.reference}?` : 'Cancel order?'}
-        subtitle="This stops fulfilment. Payment refunds are handled separately."
-      >
-        {actionError && <div className="admin-alert admin-alert--error">{actionError}</div>}
-        <div className="admin-dialog__actions">
-          <button type="button" className="admin-btn admin-btn--ghost" onClick={() => setCancelOpen(false)} disabled={isSaving}>
-            Keep order
-          </button>
-          <button type="button" className="admin-btn admin-btn--danger" onClick={handleCancelOrder} disabled={isSaving}>
-            {isSaving ? 'Cancelling…' : 'Cancel order'}
-          </button>
-        </div>
-      </AdminDialog>
-
-      <AdminDialog
-        open={Boolean(savedMessage)}
-        onClose={() => setSavedMessage('')}
-        title="Changes saved"
-        subtitle={savedMessage}
-      >
-        <button type="button" className="admin-btn admin-btn--primary" onClick={() => setSavedMessage('')}>
-          Done
-        </button>
       </AdminDialog>
     </div>
   )
+}
+
+function primaryPaymentFor(order) {
+  return order.payments?.[0] || null
 }

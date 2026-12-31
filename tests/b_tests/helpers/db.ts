@@ -1,7 +1,10 @@
 import { prisma } from "../../../backend/src/db/prisma";
 
 export async function resetOrdersAndCarts() {
-  await prisma.$executeRawUnsafe('TRUNCATE TABLE "Order", "Cart" RESTART IDENTITY CASCADE');
+  await prisma.$executeRawUnsafe(
+    'TRUNCATE TABLE "Order", "Cart", "Invoice", "TableSession" RESTART IDENTITY CASCADE',
+  );
+  await prisma.restaurantTable.updateMany({ data: { status: "AVAILABLE" } });
 }
 
 export async function getItemBySlug(slug: string) {

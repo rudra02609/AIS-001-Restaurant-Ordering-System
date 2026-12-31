@@ -72,6 +72,39 @@ describe("database-driven analytics", () => {
     expect(top.revenue).toBe(507);
   });
 
+  it("honors the popular-items limit and rejects out-of-range limits", async () => {
+    const item = await getItemBySlug("fafda-jalebi");
+    const other = await getItemBySlug("nylon-khaman");
+    const first = await request(app).post("/api/v1/orders").send({
+      customerName: "Popularity One",
+      customerPhone: "9876500001",
+      orderType: "PICKUP",
+      paymentMethod: "COD",
+      items: [{ menuItemId: item.id, quantity: 4 }],
+    });
+    const second = await request(app).post("/api/v1/orders").send({
+      customerName: "Popularity Two",
+      customerPhone: "9876500002",
+      orderType: "PICKUP",
+      paymentMethod: "COD",
+      items: [{ menuItemId: other.id, quantity: 1 }],
+    });
+    expect(first.status).toBe(201);
+    expect(second.status).toBe(201);
+
+    const limited = await request(app)
+      .get("/api/v1/admin/analytics/popular-items?limit=1")
+      .set(auth());
+    expect(limited.status).toBe(200);
+    expect(limited.body.data).toHaveLength(1);
+    expect(limited.body.data[0].name).toBe("Fafda-Jalebi");
+
+    const invalid = await request(app)
+      .get("/api/v1/admin/analytics/popular-items?limit=0")
+      .set(auth());
+    expect(invalid.status).toBe(422);
+  });
+
   it("returns zeroed analytics when no orders exist", async () => {
     const overview = await request(app).get("/api/v1/admin/analytics/overview").set(auth());
     expect(overview.body.data.totalOrders).toBe(0);

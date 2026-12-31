@@ -9,6 +9,12 @@ model AdminUser {
   tokenVersion Int       @default(0)
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
+  startedSessions  TableSession[] @relation("SessionStartedBy")
+  closedSessions   TableSession[] @relation("SessionClosedBy")
+  createdOrders    Order[]        @relation("OrderCreatedBy")
+  createdInvoices  Invoice[]      @relation("InvoiceCreatedBy")
+  voidedInvoices   Invoice[]      @relation("InvoiceVoidedBy")
+  recordedPayments Payment[]      @relation("PaymentRecordedBy")
 
   @@index([email])
 }

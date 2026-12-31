@@ -4,6 +4,7 @@ export const orderStatusEnum = z.enum([
   "PLACED",
   "CONFIRMED",
   "PREPARING",
+  "READY",
   "READY_FOR_PICKUP",
   "OUT_FOR_DELIVERY",
   "COMPLETED",
@@ -12,6 +13,8 @@ export const orderStatusEnum = z.enum([
 
 export const adminOrderQuerySchema = z.object({
   status: orderStatusEnum.optional(),
+  orderType: z.enum(["DELIVERY", "PICKUP", "DINE_IN"]).optional(),
+  tableId: z.string().trim().min(1).optional(),
   from: z.coerce.date().optional(),
   to: z.coerce.date().optional(),
   search: z.string().trim().min(1).max(80).optional(),
