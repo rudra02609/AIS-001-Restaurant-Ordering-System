@@ -28,6 +28,12 @@ dist-ssr
 backend/prisma/generated
 *.tsbuildinfo
 
+# Local artifacts (archives, screenshots, stray root copies)
+*.zip
+/screenshots/
+/public/
+/menubackground.png
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
