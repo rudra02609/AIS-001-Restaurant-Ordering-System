@@ -27,16 +27,30 @@ export async function generateInvoice(sessionId: string, adminId: string) {
     if (session.invoices.length > 0 || session.status === "BILL_PENDING") {
       throw conflict("This session already has a generated bill");
     }
-    if (session.orders.length === 0) {
-      throw badRequest("No unbilled orders are available for this session");
+    const pendingCustomerOrders = await tx.order.count({
+      where: {
+        tableSessionId: sessionId,
+        orderType: "DINE_IN",
+        status: "PLACED",
+        createdByAdminId: null,
+      },
+    });
+    if (pendingCustomerOrders > 0) {
+      throw badRequest("Accept or reject all pending customer orders before generating the bill");
+    }
+    const eligibleOrders = session.orders.filter(
+      (order) => !(order.orderType === "DINE_IN" && order.status === "PLACED" && !order.createdByAdminId),
+    );
+    if (eligibleOrders.length === 0) {
+      throw badRequest("No accepted unbilled orders are available for this session");
     }
     const settings = await tx.restaurantSetting.findUnique({ where: { id: 1 } });
     if (!settings) throw notFound("Restaurant settings are not configured");
-    const subtotal = roundMoney(session.orders.reduce((sum, order) => sum.add(order.subtotal), money(0)));
-    const taxAmount = roundMoney(session.orders.reduce((sum, order) => sum.add(order.taxAmount), money(0)));
+    const subtotal = roundMoney(eligibleOrders.reduce((sum, order) => sum.add(order.subtotal), money(0)));
+    const taxAmount = roundMoney(eligibleOrders.reduce((sum, order) => sum.add(order.taxAmount), money(0)));
     const discountAmount = money(0);
     const total = roundMoney(subtotal.add(taxAmount).sub(discountAmount));
-    const items = session.orders.flatMap((order) =>
+    const items = eligibleOrders.flatMap((order) =>
       order.items.map((item) => ({
         orderId: order.id,
         orderReference: order.reference,
@@ -83,7 +97,7 @@ export async function generateInvoice(sessionId: string, adminId: string) {
     });
     invoiceId = created.id;
     await tx.order.updateMany({
-      where: { id: { in: session.orders.map((order) => order.id) } },
+      where: { id: { in: eligibleOrders.map((order) => order.id) } },
       data: { invoiceId },
     });
     await tx.tableSession.update({ where: { id: sessionId }, data: { status: "BILL_PENDING" } });

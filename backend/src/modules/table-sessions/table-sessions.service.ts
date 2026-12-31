@@ -47,7 +47,7 @@ export async function closeSession(sessionId: string, adminId: string) {
       throw badRequest("Settle the unpaid bill before closing this table");
     }
     if (session.orders.some((order) => !["COMPLETED", "CANCELLED"].includes(order.status))) {
-      throw badRequest("Complete or cancel all active orders before closing this table");
+      throw badRequest("Complete, accept, or reject all pending and active orders before closing this table");
     }
     const paidInvoiceIds = new Set(
       session.invoices.filter((invoice) => invoice.status === "PAID").map((invoice) => invoice.id),
