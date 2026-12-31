@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { ClipboardList, LayoutDashboard, LogOut, Menu, Settings as SettingsIcon, UtensilsCrossed, X } from 'lucide-react'
+import { ClipboardList, History, LayoutDashboard, LogOut, Menu, Receipt, Settings as SettingsIcon, Table2, UtensilsCrossed, X } from 'lucide-react'
 import Logo from '../components/Logo.jsx'
 import { useAdmin } from '../context/AdminContext.jsx'
 import AdminLoginDialog from './AdminLoginDialog.jsx'
 
 const navItems = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/admin/menu', label: 'Menu', icon: UtensilsCrossed },
-  { to: '/admin/orders', label: 'Orders', icon: ClipboardList },
+  { to: '/admin/tables', label: 'Tables', icon: Table2 },
+  { to: '/admin/orders', label: 'Live Orders', icon: ClipboardList },
+  { to: '/admin/menu', label: 'Menu Management', icon: UtensilsCrossed },
+  { to: '/admin/billing', label: 'Billing', icon: Receipt },
+  { to: '/admin/order-history', label: 'Order History', icon: History },
   { to: '/admin/settings', label: 'Settings', icon: SettingsIcon },
 ]
 
@@ -24,7 +27,7 @@ export default function AdminLayout() {
           <div className="admin-login-card">
             <Logo dark className="admin-logo--login" />
             <h1>Admin Access</h1>
-            <p>Sign in to manage menu, orders and settings</p>
+            <p>Sign in to manage tables, orders, billing and menu</p>
             <button type="button" className="btn btn--forest" onClick={() => setLoginOpen(true)}>
               Sign in
             </button>
@@ -93,7 +96,7 @@ export default function AdminLayout() {
         </header>
         <div className="admin-content">
           <Outlet />
-          <p className="admin-foot">AIS-001 / ACE INTELLIGENCE SYSTEMS / DEMO DATA</p>
+          <p className="admin-foot">AIS-001 / AANGAN RESTAURANT POS</p>
         </div>
       </div>
     </div>

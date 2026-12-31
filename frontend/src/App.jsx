@@ -9,10 +9,13 @@ import Checkout from './pages/Checkout.jsx'
 import OrderPlaced from './pages/OrderPlaced.jsx'
 import Tracking from './pages/Tracking.jsx'
 import AdminLayout from './admin/AdminLayout.jsx'
+import Billing from './admin/Billing.jsx'
 import Dashboard from './admin/Dashboard.jsx'
 import MenuManagement from './admin/MenuManagement.jsx'
+import OrderHistory from './admin/OrderHistory.jsx'
 import Orders from './admin/Orders.jsx'
 import Settings from './admin/Settings.jsx'
+import Tables from './admin/Tables.jsx'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -71,8 +74,11 @@ export default function App() {
         <Route path="/order/tracking" element={<Tracking />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
+          <Route path="tables" element={<Tables />} />
           <Route path="menu" element={<MenuManagement />} />
           <Route path="orders" element={<Orders />} />
+          <Route path="billing" element={<Billing />} />
+          <Route path="order-history" element={<OrderHistory />} />
           <Route path="settings" element={<Settings />} />
         </Route>
         <Route path="*" element={<NotFound />} />

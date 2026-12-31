@@ -1,6 +1,17 @@
 import { useEffect, useState } from 'react'
-import AdminDialog, { AdminHeader } from './AdminDialog.jsx'
-import { getAdminSettings, updateAdminSettings } from '../api/admin'
+import AdminDialog, { AdminBadge, AdminHeader } from './AdminDialog.jsx'
+import {
+  archiveAdminTable,
+  createAdminTable,
+  getAdminSettings,
+  listAdminTables,
+  restoreAdminTable,
+  setAdminTableStatus,
+  updateAdminTable,
+  updateAdminSettings,
+} from '../api/admin'
+import { useAdminPolling } from './pos/useAdminPolling.js'
+import { TABLE_STATUS_LABELS, TABLE_STATUS_TONES, tableLabel } from './pos/format.js'
 
 const emptySettings = {
   name: '',
@@ -25,6 +36,15 @@ export default function Settings() {
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState('')
   const [savedOpen, setSavedOpen] = useState(false)
+  const [tableDraft, setTableDraft] = useState({ number: '', capacity: '2' })
+  const [editTable, setEditTable] = useState(null)
+  const [editTableDraft, setEditTableDraft] = useState({ number: '', capacity: '2' })
+  const [tableError, setTableError] = useState('')
+  const [tableNotice, setTableNotice] = useState('')
+  const [tableBusy, setTableBusy] = useState('')
+
+  const tablesPoll = useAdminPolling(() => listAdminTables({ includeInactive: 'true' }), { interval: 10000 })
+  const tables = tablesPoll.data || []
 
   useEffect(() => {
     let active = true
@@ -126,10 +146,80 @@ export default function Settings() {
     }
   }
 
+  async function runTableAction(key, action, message) {
+    setTableError('')
+    setTableNotice('')
+    setTableBusy(key)
+    try {
+      await action()
+      if (message) setTableNotice(message)
+      await tablesPoll.refresh()
+    } catch (err) {
+      setTableError(err.message || 'Unable to update tables.')
+    } finally {
+      setTableBusy('')
+    }
+  }
+
+  async function handleAddTable() {
+    const number = tableDraft.number.trim()
+    const capacity = Number(tableDraft.capacity)
+    setTableError('')
+    setTableNotice('')
+    if (!number) {
+      setTableError('Enter a table number.')
+      return
+    }
+    if (!Number.isInteger(capacity) || capacity < 1 || capacity > 50) {
+      setTableError('Capacity must be a whole number between 1 and 50.')
+      return
+    }
+    await runTableAction(
+      'add-table',
+      async () => {
+        await createAdminTable({ number, capacity })
+        setTableDraft({ number: '', capacity: '2' })
+      },
+      `Table ${number} added.`,
+    )
+  }
+
+  function openTableEdit(table) {
+    setTableError('')
+    setEditTable(table)
+    setEditTableDraft({ number: table.number, capacity: String(table.capacity) })
+  }
+
+  async function handleSaveTableEdit() {
+    if (!editTable) return
+    const number = editTableDraft.number.trim()
+    const capacity = Number(editTableDraft.capacity)
+    setTableError('')
+    if (!number) {
+      setTableError('Enter a table number.')
+      return
+    }
+    if (!Number.isInteger(capacity) || capacity < 1 || capacity > 50) {
+      setTableError('Capacity must be a whole number between 1 and 50.')
+      return
+    }
+    setTableBusy(`edit-${editTable.id}`)
+    try {
+      await updateAdminTable(editTable.id, { number, capacity })
+      setEditTable(null)
+      setTableNotice(`Table ${number} updated.`)
+      await tablesPoll.refresh()
+    } catch (err) {
+      setTableError(err.message || 'Unable to update the table.')
+    } finally {
+      setTableBusy('')
+    }
+  }
+
   if (isLoading) {
     return (
       <div className="admin-page">
-        <AdminHeader title="Restaurant settings" subtitle="Loading settings…" />
+        <AdminHeader title="Restaurant settings" subtitle="Loading settings..." />
       </div>
     )
   }
@@ -316,6 +406,125 @@ export default function Settings() {
             </label>
           </div>
         </section>
+
+        <section className="admin-card pos-settings-tables">
+          <div className="admin-card__head">
+            <div>
+              <h2>Tables</h2>
+              <p>Add tables, change seating capacity and control availability for dine-in service.</p>
+            </div>
+            <span className="admin-tag">{tables.length} TABLES</span>
+          </div>
+
+          {tablesPoll.error && <div className="admin-alert admin-alert--error">{tablesPoll.error}</div>}
+          {tableError && <div className="admin-alert admin-alert--error">{tableError}</div>}
+          {tableNotice && <div className="admin-alert admin-alert--success">{tableNotice}</div>}
+
+          <div className="pos-settings-table-form">
+            <label className="admin-field">
+              <span>Table number</span>
+              <input
+                value={tableDraft.number}
+                onChange={(event) => setTableDraft((prev) => ({ ...prev, number: event.target.value }))}
+                placeholder="T9"
+                maxLength={20}
+                disabled={tableBusy === 'add-table'}
+              />
+            </label>
+            <label className="admin-field">
+              <span>Capacity</span>
+              <input
+                type="number"
+                min="1"
+                max="50"
+                value={tableDraft.capacity}
+                onChange={(event) => setTableDraft((prev) => ({ ...prev, capacity: event.target.value }))}
+                disabled={tableBusy === 'add-table'}
+              />
+            </label>
+            <button type="button" className="admin-btn admin-btn--primary" onClick={handleAddTable} disabled={tableBusy === 'add-table'}>
+              {tableBusy === 'add-table' ? 'Adding...' : 'Add table'}
+            </button>
+          </div>
+
+          <div className="pos-settings-table-list">
+            {tablesPoll.isLoading && tables.length === 0 ? (
+              <div className="admin-empty">Loading tables...</div>
+            ) : tables.length === 0 ? (
+              <div className="admin-empty">No tables configured yet.</div>
+            ) : (
+              tables.map((table) => {
+                const hasSession = ['OCCUPIED', 'BILL_PENDING'].includes(table.status)
+                return (
+                  <div key={table.id} className={`pos-settings-table-row ${!table.isActive ? 'is-archived' : ''}`}>
+                    <div className="pos-settings-table-row__identity">
+                      <strong>{tableLabel(table.number)}</strong>
+                      <span>{table.capacity} seats</span>
+                    </div>
+                    <div className="pos-settings-table-row__status">
+                      <AdminBadge tone={table.isActive ? TABLE_STATUS_TONES[table.status] || 'amber' : 'red'}>
+                        {table.isActive ? TABLE_STATUS_LABELS[table.status] || table.status : 'Archived'}
+                      </AdminBadge>
+                      {table.activeSession && <small>{table.activeSession.orderCount} order(s) in session</small>}
+                    </div>
+                    <div className="pos-settings-table-row__actions">
+                      <button type="button" className="admin-btn admin-btn--ghost admin-btn--xs" onClick={() => openTableEdit(table)}>
+                        Edit
+                      </button>
+                      {table.isActive ? (
+                        <>
+                          <button
+                            type="button"
+                            className="admin-btn admin-btn--ghost admin-btn--xs"
+                            disabled={hasSession || tableBusy === `status-${table.id}`}
+                            onClick={() =>
+                              runTableAction(
+                                `status-${table.id}`,
+                                () => setAdminTableStatus(table.id, table.status === 'AVAILABLE' ? 'UNAVAILABLE' : 'AVAILABLE'),
+                                `Table ${table.number} is now ${table.status === 'AVAILABLE' ? 'unavailable' : 'available'}.`,
+                              )
+                            }
+                          >
+                            {table.status === 'AVAILABLE' ? 'Mark unavailable' : 'Mark available'}
+                          </button>
+                          <button
+                            type="button"
+                            className="admin-btn admin-btn--danger admin-btn--xs"
+                            disabled={hasSession || tableBusy === `archive-${table.id}`}
+                            onClick={() =>
+                              runTableAction(
+                                `archive-${table.id}`,
+                                () => archiveAdminTable(table.id),
+                                `Table ${table.number} archived.`,
+                              )
+                            }
+                          >
+                            Archive
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          className="admin-btn admin-btn--primary admin-btn--xs"
+                          disabled={tableBusy === `restore-${table.id}`}
+                          onClick={() =>
+                            runTableAction(
+                              `restore-${table.id}`,
+                              () => restoreAdminTable(table.id),
+                              `Table ${table.number} restored and available.`,
+                            )
+                          }
+                        >
+                          Restore
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )
+              })
+            )}
+          </div>
+        </section>
       </div>
 
       <AdminDialog
@@ -327,6 +536,45 @@ export default function Settings() {
         <button type="button" className="admin-btn admin-btn--primary" onClick={() => setSavedOpen(false)}>
           Done
         </button>
+      </AdminDialog>
+
+      <AdminDialog
+        open={Boolean(editTable)}
+        onClose={() => setEditTable(null)}
+        title={editTable ? `Edit table ${editTable.number}` : 'Edit table'}
+        subtitle="Update the table number or seating capacity."
+      >
+        <div className="admin-form">
+          {tableError && <div className="admin-alert admin-alert--error">{tableError}</div>}
+          <label className="admin-field">
+            <span>Table number</span>
+            <input
+              value={editTableDraft.number}
+              onChange={(event) => setEditTableDraft((prev) => ({ ...prev, number: event.target.value }))}
+              maxLength={20}
+              disabled={Boolean(tableBusy)}
+            />
+          </label>
+          <label className="admin-field">
+            <span>Capacity</span>
+            <input
+              type="number"
+              min="1"
+              max="50"
+              value={editTableDraft.capacity}
+              onChange={(event) => setEditTableDraft((prev) => ({ ...prev, capacity: event.target.value }))}
+              disabled={Boolean(tableBusy)}
+            />
+          </label>
+          <div className="admin-dialog__actions">
+            <button type="button" className="admin-btn admin-btn--ghost" onClick={() => setEditTable(null)} disabled={Boolean(tableBusy)}>
+              Cancel
+            </button>
+            <button type="button" className="admin-btn admin-btn--primary" onClick={handleSaveTableEdit} disabled={Boolean(tableBusy)}>
+              {tableBusy ? 'Saving...' : 'Save table'}
+            </button>
+          </div>
+        </div>
       </AdminDialog>
     </div>
   )

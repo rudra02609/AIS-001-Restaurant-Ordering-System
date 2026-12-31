@@ -209,6 +209,99 @@ export async function deleteAddOn(addOnId) {
   })
 }
 
+/** POS - Tables */
+export async function listAdminTables(params = {}) {
+  const query = buildQuery(params)
+  return adminFetch(`/admin/tables${query ? `?${query}` : ''}`)
+}
+
+export async function getAdminTable(tableId) {
+  return adminFetch(`/admin/tables/${tableId}`)
+}
+
+export async function createAdminTable(data) {
+  return adminFetch('/admin/tables', {
+    method: 'POST',
+    body: data,
+  })
+}
+
+export async function updateAdminTable(tableId, data) {
+  return adminFetch(`/admin/tables/${tableId}`, {
+    method: 'PATCH',
+    body: data,
+  })
+}
+
+export async function setAdminTableStatus(tableId, status) {
+  return adminFetch(`/admin/tables/${tableId}/status`, {
+    method: 'PATCH',
+    body: { status },
+  })
+}
+
+export async function archiveAdminTable(tableId) {
+  return adminFetch(`/admin/tables/${tableId}/archive`, { method: 'POST' })
+}
+
+export async function restoreAdminTable(tableId) {
+  return adminFetch(`/admin/tables/${tableId}/restore`, { method: 'POST' })
+}
+
+/** POS - Table sessions */
+export async function startTableSession(tableId) {
+  return adminFetch('/admin/table-sessions', {
+    method: 'POST',
+    body: { tableId },
+  })
+}
+
+export async function closeTableSession(sessionId) {
+  return adminFetch(`/admin/table-sessions/${sessionId}/close`, { method: 'POST' })
+}
+
+/** POS - Dine-in orders */
+export async function createDineInOrder(data) {
+  return adminFetch('/admin/dine-in/orders', {
+    method: 'POST',
+    body: data,
+  })
+}
+
+/** POS - Live queue */
+export async function getAdminOrderQueue(params = {}) {
+  const query = buildQuery(params)
+  return adminFetch(`/admin/order-queue${query ? `?${query}` : ''}`)
+}
+
+/** POS - Billing */
+export async function generateSessionInvoice(sessionId) {
+  return adminFetch(`/admin/billing/sessions/${sessionId}/generate`, { method: 'POST' })
+}
+
+export async function listAdminInvoices(params = {}) {
+  const query = buildQuery(params)
+  return adminFetch(`/admin/billing/invoices${query ? `?${query}` : ''}`)
+}
+
+export async function getAdminInvoice(invoiceId) {
+  return adminFetch(`/admin/billing/invoices/${invoiceId}`)
+}
+
+export async function voidAdminInvoice(invoiceId, reason = '') {
+  return adminFetch(`/admin/billing/invoices/${invoiceId}/void`, {
+    method: 'POST',
+    body: reason ? { reason } : {},
+  })
+}
+
+export async function recordAdminInvoicePayment(invoiceId, data) {
+  return adminFetch(`/admin/billing/invoices/${invoiceId}/payment`, {
+    method: 'POST',
+    body: data,
+  })
+}
+
 /** Settings */
 export async function getAdminSettings() {
   return adminFetch('/admin/settings')
