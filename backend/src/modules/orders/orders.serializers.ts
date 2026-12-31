@@ -5,6 +5,8 @@ export const orderInclude = {
   items: { include: { customizations: true }, orderBy: { id: "asc" } },
   payments: { orderBy: { createdAt: "asc" } },
   statusHistory: { orderBy: { createdAt: "asc" } },
+  table: { select: { id: true, number: true, capacity: true } },
+  invoice: { select: { id: true, invoiceNumber: true, status: true, total: true, paidAt: true } },
 } satisfies Prisma.OrderInclude;
 
 export type OrderWithRelations = Prisma.OrderGetPayload<{ include: typeof orderInclude }>;
@@ -18,6 +20,7 @@ export function serializePayment(payment: OrderWithRelations["payments"][number]
     provider: payment.provider,
     providerRef: payment.providerRef,
     failureReason: payment.failureReason,
+    paidAt: payment.paidAt,
     createdAt: payment.createdAt,
     updatedAt: payment.updatedAt,
   };
@@ -30,6 +33,19 @@ export function serializeOrder(order: OrderWithRelations, options: { includeTrac
     ...(options.includeTrackingToken ? { trackingToken: order.trackingToken } : {}),
     status: order.status,
     orderType: order.orderType,
+    tableId: order.tableId,
+    tableSessionId: order.tableSessionId,
+    invoiceId: order.invoiceId,
+    table: order.table ? { id: order.table.id, number: order.table.number, capacity: order.table.capacity } : null,
+    invoice: order.invoice
+      ? {
+          id: order.invoice.id,
+          invoiceNumber: order.invoice.invoiceNumber,
+          status: order.invoice.status,
+          total: moneyNumber(order.invoice.total),
+          paidAt: order.invoice.paidAt,
+        }
+      : null,
     customer: { name: order.customerName, phone: order.customerPhone },
     deliveryAddress: order.deliveryAddress,
     notes: order.notes,

@@ -8,6 +8,8 @@ import type { AdminOrderQuery } from "./admin-orders.schemas";
 export async function listOrders(query: AdminOrderQuery) {
   const where: Prisma.OrderWhereInput = {};
   if (query.status) where.status = query.status;
+  if (query.orderType) where.orderType = query.orderType;
+  if (query.tableId) where.tableId = query.tableId;
   if (query.from || query.to) {
     where.createdAt = {
       ...(query.from ? { gte: query.from } : {}),
@@ -19,6 +21,7 @@ export async function listOrders(query: AdminOrderQuery) {
       { reference: { contains: query.search, mode: "insensitive" } },
       { customerPhone: { contains: query.search } },
       { customerName: { contains: query.search, mode: "insensitive" } },
+      { table: { is: { number: { contains: query.search, mode: "insensitive" } } } },
     ];
   }
   const [orders, total] = await prisma.$transaction([
@@ -44,6 +47,9 @@ export async function updateOrderStatus(id: string, status: OrderStatus, note?: 
   const order = await prisma.order.findUnique({ where: { id } });
   if (!order) throw notFound("Order not found");
   assertTransition(order.status, status, order.orderType);
+  if (status === "CANCELLED" && order.invoiceId) {
+    throw badRequest("Void the current bill before cancelling a billed dine-in order");
+  }
   await prisma.$transaction([
     prisma.order.update({ where: { id }, data: { status } }),
     prisma.orderStatusHistory.create({
@@ -70,6 +76,7 @@ export async function updatePaymentStatus(paymentId: string, status: PaymentStat
     where: { id: paymentId },
     data: {
       status,
+      ...(status === "PAID" ? { paidAt: new Date() } : {}),
       ...(status === "FAILED" ? { failureReason: failureReason ?? "Marked failed by admin" } : {}),
     },
   });

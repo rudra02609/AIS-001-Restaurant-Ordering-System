@@ -15,6 +15,14 @@ model Order {
   currency        String               @default("INR")
   createdAt       DateTime             @default(now())
   updatedAt       DateTime             @updatedAt
+  tableId         String?
+  table           RestaurantTable?     @relation(fields: [tableId], references: [id], onDelete: SetNull)
+  tableSessionId  String?
+  tableSession    TableSession?        @relation(fields: [tableSessionId], references: [id], onDelete: SetNull)
+  invoiceId       String?
+  invoice         Invoice?             @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  createdByAdminId String?
+  createdByAdmin  AdminUser?           @relation("OrderCreatedBy", fields: [createdByAdminId], references: [id], onDelete: SetNull)
   items           OrderItem[]
   payments        Payment[]
   statusHistory   OrderStatusHistory[]
@@ -22,6 +30,9 @@ model Order {
   @@index([status])
   @@index([createdAt])
   @@index([customerPhone])
+  @@index([tableId])
+  @@index([tableSessionId])
+  @@index([invoiceId])
 }
 
 model OrderItem {
@@ -56,20 +67,26 @@ model OrderItemAddOn {
 }
 
 model Payment {
-  id            String        @id @default(cuid())
-  orderId       String
-  order         Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  method        PaymentMethod
-  status        PaymentStatus @default(PENDING)
-  amount        Decimal       @db.Decimal(10, 2)
-  provider      String        @default("sandbox")
-  providerRef   String?
-  failureReason String?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  id                String        @id @default(cuid())
+  orderId           String?
+  order             Order?        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  invoiceId         String?       @unique
+  invoice           Invoice?      @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  recordedByAdminId String?
+  recordedByAdmin   AdminUser?    @relation("PaymentRecordedBy", fields: [recordedByAdminId], references: [id], onDelete: SetNull)
+  method            PaymentMethod
+  status            PaymentStatus @default(PENDING)
+  amount            Decimal       @db.Decimal(10, 2)
+  provider          String        @default("sandbox")
+  providerRef       String?
+  failureReason     String?
+  paidAt            DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
 
   @@index([orderId])
   @@index([status])
+  @@index([paidAt])
 }
 
 model OrderStatusHistory {

@@ -8,7 +8,7 @@ export async function seedSettings(prisma: PrismaClient) {
       id: 1,
       name: "AANGAN Gujarati Restaurant",
       description: "Premium Gujarati food, freshly prepared and delivered with care.",
-      logoUrl: "/images/branding/logo.png",
+      logoUrl: "/logo/aangan-logo-emerald-gold.png",
       phone: "+91 90000 00000",
       email: "hello@aangangujaratikitchen.example",
       addressLine: "12 Heritage Lane, Navrangpura",

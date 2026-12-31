@@ -1,0 +1,96 @@
+model RestaurantTable {
+  id        String          @id @default(cuid())
+  number    String          @unique
+  capacity  Int             @default(2)
+  status    TableStatus     @default(AVAILABLE)
+  isActive  Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  sessions  TableSession[]
+  orders    Order[]
+
+  @@index([status])
+  @@index([isActive, status])
+}
+
+model TableSession {
+  id              String             @id @default(cuid())
+  tableId         String
+  table           RestaurantTable    @relation(fields: [tableId], references: [id], onDelete: Restrict)
+  status          TableSessionStatus @default(ACTIVE)
+  startedAt       DateTime           @default(now())
+  closedAt        DateTime?
+  startedByAdminId String?
+  startedBy       AdminUser?         @relation("SessionStartedBy", fields: [startedByAdminId], references: [id], onDelete: SetNull)
+  closedByAdminId String?
+  closedBy        AdminUser?         @relation("SessionClosedBy", fields: [closedByAdminId], references: [id], onDelete: SetNull)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  orders          Order[]
+  invoices        Invoice[]
+
+  @@index([tableId, status])
+  @@index([status])
+}
+
+model Invoice {
+  id                String        @id @default(cuid())
+  invoiceNumber     String        @unique
+  sessionId         String
+  session           TableSession  @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  status            InvoiceStatus @default(UNPAID)
+  subtotal          Decimal       @db.Decimal(10, 2)
+  taxAmount         Decimal       @db.Decimal(10, 2)
+  discountAmount    Decimal       @default(0) @db.Decimal(10, 2)
+  total             Decimal       @db.Decimal(10, 2)
+  currency          String        @default("INR")
+  taxPercent        Decimal       @db.Decimal(5, 2)
+  restaurantName    String
+  restaurantPhone   String
+  restaurantEmail   String
+  restaurantAddress String
+  restaurantLogoUrl String?
+  createdByAdminId  String?
+  createdBy         AdminUser?    @relation("InvoiceCreatedBy", fields: [createdByAdminId], references: [id], onDelete: SetNull)
+  voidedByAdminId   String?
+  voidedBy          AdminUser?    @relation("InvoiceVoidedBy", fields: [voidedByAdminId], references: [id], onDelete: SetNull)
+  voidReason        String?
+  voidedAt          DateTime?
+  paidAt            DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  orders            Order[]
+  items             InvoiceItem[]
+  payments          Payment[]
+
+  @@index([sessionId, status])
+  @@index([status, createdAt])
+}
+
+model InvoiceItem {
+  id                  String             @id @default(cuid())
+  invoiceId           String
+  invoice             Invoice            @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  orderId             String?
+  orderReference      String
+  menuItemId          String?
+  nameSnapshot        String
+  variantNameSnapshot String?
+  unitPrice           Decimal            @db.Decimal(10, 2)
+  quantity            Int
+  lineTotal           Decimal            @db.Decimal(10, 2)
+  instructions        String?
+  addOns              InvoiceItemAddOn[]
+
+  @@index([invoiceId])
+}
+
+model InvoiceItemAddOn {
+  id              String      @id @default(cuid())
+  invoiceItemId   String
+  invoiceItem     InvoiceItem @relation(fields: [invoiceItemId], references: [id], onDelete: Cascade)
+  nameSnapshot    String
+  price           Decimal     @db.Decimal(10, 2)
+
+  @@index([invoiceItemId])
+}

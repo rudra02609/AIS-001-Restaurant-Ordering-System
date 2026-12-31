@@ -38,9 +38,21 @@ This project uses **PostgreSQL 16** as the database, managed through **Prisma OR
 | `Order` | Placed order, totals, reference and tracking token | `id`, `reference`, `trackingToken`, `status`, `total`, `customerName`, `customerPhone` |
 | `OrderItem` | Immutable order line with name/price snapshots | `id`, `quantity`, `unitPrice`, `menuItemId`, `variantId`, `orderId` |
 | `OrderItemAddOn` | Add-on snapshots on an order line | `orderItemId`, `addOnId` |
-| `Payment` | Payment record linked to an order | `id`, `orderId`, `provider`, `status`, `amount`, `providerReference` |
+| `Payment` | Payment record linked to an order or a dine-in invoice | `id`, `orderId`, `invoiceId`, `recordedByAdminId`, `provider`, `status`, `amount`, `paidAt` |
 | `OrderStatusHistory` | Status transition audit trail | `id`, `orderId`, `fromStatus`, `toStatus`, `changedAt` |
 | `RestaurantSetting` | Singleton restaurant configuration | `id` (always `1`), `taxPercent`, `deliveryFee`, `currency` |
+| `RestaurantTable` | Dining table inventory, capacity and live status | `id`, `number`, `capacity`, `status`, `isActive` |
+| `TableSession` | One dine-in seating lifecycle for a table | `id`, `tableId`, `status`, `startedAt`, `closedAt`, `startedByAdminId`, `closedByAdminId` |
+| `Invoice` | Immutable restaurant-contact snapshot and combined session bill | `id`, `invoiceNumber`, `sessionId`, `status`, `subtotal`, `taxAmount`, `total`, `paidAt`, `voidedAt` |
+| `InvoiceItem` | Bill line snapshot for a session order item | `id`, `invoiceId`, `orderReference`, `nameSnapshot`, `quantity`, `unitPrice`, `lineTotal` |
+| `InvoiceItemAddOn` | Add-on snapshot attached to an invoice line | `id`, `invoiceItemId`, `nameSnapshot`, `price` |
+
+### POS Constraints
+- A table can have only one active or bill-pending `TableSession`, enforced by a partial unique index in PostgreSQL.
+- A session can have only one unpaid `Invoice`, enforced by a partial unique index in PostgreSQL.
+- `Order` can optionally reference `RestaurantTable`, `TableSession` and `Invoice`; customer pickup/delivery orders leave these empty.
+- `Payment.orderId` is optional while `Payment.invoiceId` is unique, supporting manual CASH/UPI/CARD invoice settlement and staff audit via `recordedByAdminId`.
+- Seeded `RestaurantTable` records are idempotent demo tables for immediate admin POS use.
 
 ### Primary Key Strategy
 - All primary keys use **CUID strings** (except `RestaurantSetting` which always has `id = 1`)
