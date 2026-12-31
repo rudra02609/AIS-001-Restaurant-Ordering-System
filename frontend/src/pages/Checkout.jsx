@@ -1,9 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bike,
+  CheckCircle2,
+  Loader2,
+  ShoppingBag,
+  UtensilsCrossed,
+} from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import { SlimFooter } from '../components/Footer.jsx'
 import Modal from '../components/Modal.jsx'
+import { fetchDineInTables } from '../api/orders'
 import { PICKUP_POINT, buildPickupPoint, fetchPublicSettings } from '../api/settings'
 import { useShop } from '../context/ShopContext.jsx'
 import { formatINR } from '../data/menu'
@@ -11,6 +20,12 @@ import { formatINR } from '../data/menu'
 const DEMO_NAME = 'Anaya Patel'
 const DEMO_PHONE = '+91 90000 00000'
 const DEMO_ADDRESS = '24 Banyan Lane, Navrangpura, Ahmedabad 380009'
+
+const ORDER_TYPES = [
+  { id: 'pickup', label: 'Pickup', hint: 'Ready in 15–25 min', Icon: ShoppingBag },
+  { id: 'dine-in', label: 'Dine-in', hint: 'Order to your table', Icon: UtensilsCrossed },
+  { id: 'delivery', label: 'Delivery', hint: '30–40 min doorstep', Icon: Bike },
+]
 
 export default function Checkout() {
   const navigate = useNavigate()
@@ -27,8 +42,17 @@ export default function Checkout() {
   const [placing, setPlacing] = useState(false)
   const [pickupPoint, setPickupPoint] = useState(PICKUP_POINT)
 
+  // Dine-in direct table selection state
+  const [dineInTables, setDineInTables] = useState([])
+  const [tablesLoading, setTablesLoading] = useState(false)
+  const [tablesError, setTablesError] = useState('')
+  const [selectedTableId, setSelectedTableId] = useState('')
+  const [tablesRetryKey, setTablesRetryKey] = useState(0)
+
   useEffect(() => {
-    setOrderType(fulfillment === 'delivery' ? 'DELIVERY' : 'PICKUP')
+    const mapped =
+      fulfillment === 'dine-in' ? 'DINE_IN' : fulfillment === 'pickup' ? 'PICKUP' : 'DELIVERY'
+    setOrderType(mapped)
   }, [fulfillment, setOrderType])
 
   useEffect(() => {
@@ -43,21 +67,74 @@ export default function Checkout() {
     }
   }, [])
 
-  const delivery = fulfillment === 'delivery' ? totals.delivery : 0
+  useEffect(() => {
+    if (fulfillment !== 'dine-in') return undefined
+    let active = true
+    fetchDineInTables()
+      .then((data) => {
+        if (!active) return
+        const list = Array.isArray(data) ? data : []
+        setDineInTables(list)
+        setTablesError('')
+        setSelectedTableId((current) =>
+          list.some((table) => table.id === current && table.eligible) ? current : '',
+        )
+      })
+      .catch((error) => {
+        if (!active) return
+        setTablesError(error.message || 'Unable to load restaurant tables right now.')
+        setDineInTables([])
+        setSelectedTableId('')
+      })
+      .finally(() => {
+        if (active) setTablesLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [fulfillment, tablesRetryKey])
+
+  const isDineIn = fulfillment === 'dine-in'
+  const isDelivery = fulfillment === 'delivery'
+  const selectedTable = useMemo(
+    () => dineInTables.find((table) => table.id === selectedTableId && table.eligible) || null,
+    [dineInTables, selectedTableId],
+  )
+  const eligibleTables = useMemo(
+    () => dineInTables.filter((table) => table.eligible),
+    [dineInTables],
+  )
+  const canSubmitOrder = !placing && (!isDineIn || Boolean(selectedTable))
+  const delivery = isDelivery ? totals.delivery : 0
   const total = totals.total
+
+  function handleSelectFulfillment(next) {
+    setFulfillment(next)
+    if (next === 'dine-in') {
+      setTablesLoading(true)
+      setTablesError('')
+    }
+    setErrors({})
+    setSubmitError('')
+  }
+
+  function handleSelectTable(table) {
+    if (!table.eligible) return
+    setSelectedTableId(table.id)
+    setErrors((prev) => ({ ...prev, tableId: undefined }))
+    setSubmitError('')
+  }
 
   function resetDemo() {
     if (name || phone) {
       setName('')
       setPhone('')
-      setErrors({})
-      setSubmitError('')
     } else {
       setName(DEMO_NAME)
       setPhone(DEMO_PHONE)
-      setErrors({})
-      setSubmitError('')
     }
+    setErrors({})
+    setSubmitError('')
   }
 
   function validate() {
@@ -66,7 +143,8 @@ export default function Checkout() {
     const digits = phone.replace(/\D/g, '')
     const phoneValid = digits.length === 10 || (digits.length === 12 && digits.startsWith('91'))
     if (!phoneValid) nextErrors.phone = 'Enter a 10-digit mobile number.'
-    if (fulfillment === 'delivery' && !address.trim()) nextErrors.address = 'Enter a delivery address.'
+    if (isDelivery && !address.trim()) nextErrors.address = 'Enter a delivery address.'
+    if (isDineIn && !selectedTable) nextErrors.tableId = 'Select your assigned table.'
     setErrors(nextErrors)
     return Object.keys(nextErrors).length === 0
   }
@@ -80,17 +158,38 @@ export default function Checkout() {
     setSubmitError('')
     setPlacing(true)
     try {
-      await placeOrder({
-        customerName: name.trim(),
-        customerPhone: phone.trim(),
-        orderType: fulfillment,
-        deliveryAddress: fulfillment === 'delivery' ? address.trim() : undefined,
-        notes: instructions.trim() || undefined,
-        paymentMethod: payment === 'online' ? 'SANDBOX_ONLINE' : 'COD',
-      })
+      await placeOrder(
+        isDineIn
+          ? {
+              customerName: name.trim(),
+              customerPhone: phone.trim(),
+              orderType: 'DINE_IN',
+              tableId: selectedTable.id,
+              notes: instructions.trim() || undefined,
+            }
+          : {
+              customerName: name.trim(),
+              customerPhone: phone.trim(),
+              orderType: fulfillment,
+              deliveryAddress: isDelivery ? address.trim() : undefined,
+              notes: instructions.trim() || undefined,
+              paymentMethod: payment === 'online' ? 'SANDBOX_ONLINE' : 'COD',
+            },
+      )
       navigate('/order/placed')
     } catch (error) {
       setSubmitError(error.message || 'We could not place your order. Please try again.')
+      if (isDineIn) {
+        fetchDineInTables()
+          .then((data) => {
+            const list = Array.isArray(data) ? data : []
+            setDineInTables(list)
+            setSelectedTableId((current) =>
+              list.some((table) => table.id === current && table.eligible) ? current : '',
+            )
+          })
+          .catch(() => {})
+      }
     } finally {
       setPlacing(false)
     }
@@ -169,32 +268,35 @@ export default function Checkout() {
 
               <section className="panel">
                 <h2 className="panel__title">Choose fulfilment</h2>
-                <div className="radio-cards">
-                  <label className={`radio-card ${fulfillment === 'delivery' ? 'radio-card--active' : ''}`}>
-                    <input
-                      type="radio"
-                      name="fulfillment"
-                      value="delivery"
-                      checked={fulfillment === 'delivery'}
-                      onChange={() => setFulfillment('delivery')}
-                    />
-                    <span className="radio-card__dot" aria-hidden="true" />
-                    Delivery
-                  </label>
-                  <label className={`radio-card ${fulfillment === 'pickup' ? 'radio-card--active' : ''}`}>
-                    <input
-                      type="radio"
-                      name="fulfillment"
-                      value="pickup"
-                      checked={fulfillment === 'pickup'}
-                      onChange={() => setFulfillment('pickup')}
-                    />
-                    <span className="radio-card__dot" aria-hidden="true" />
-                    Pickup
-                  </label>
+                <div className="radio-cards radio-cards--three" role="radiogroup" aria-label="Order type">
+                  {ORDER_TYPES.map((option) => {
+                    const Icon = option.Icon
+                    const active = fulfillment === option.id
+                    return (
+                      <label
+                        key={option.id}
+                        className={`radio-card radio-card--stacked ${active ? 'radio-card--active' : ''}`}
+                      >
+                        <input
+                          type="radio"
+                          name="fulfillment"
+                          value={option.id}
+                          checked={active}
+                          onChange={() => handleSelectFulfillment(option.id)}
+                        />
+                        <span className="radio-card__icon" aria-hidden="true">
+                          <Icon size={18} />
+                        </span>
+                        <span className="radio-card__copy">
+                          <strong>{option.label}</strong>
+                          <span>{option.hint}</span>
+                        </span>
+                      </label>
+                    )
+                  })}
                 </div>
 
-                {fulfillment === 'delivery' ? (
+                {isDelivery && (
                   <div className="field">
                     <label htmlFor="address">Delivery address</label>
                     <input
@@ -205,20 +307,98 @@ export default function Checkout() {
                     />
                     {errors.address && <span className="field-error">{errors.address}</span>}
                   </div>
-                ) : (
+                )}
+
+                {fulfillment === 'pickup' && (
                   <div className="pickup-point">
                     <strong>{pickupPoint.title}</strong>
                     <span>{pickupPoint.detail}</span>
                   </div>
                 )}
 
+                {isDineIn && (
+                  <div className="dine-in-panel" aria-label="Select Your Table">
+                    <div className="dine-in-panel__head">
+                      <h3>Select Your Table</h3>
+                      <p>Choose the table assigned to you by our restaurant staff.</p>
+                    </div>
+
+                    {tablesLoading ? (
+                      <p className="dine-in-panel__hint">Loading tables…</p>
+                    ) : tablesError ? (
+                      <div>
+                        <p className="field-error dine-in-panel__msg" role="alert">
+                          {tablesError}
+                        </p>
+                        <button
+                          type="button"
+                          className="btn btn--ghost-dark btn--small"
+                          style={{ marginTop: 10 }}
+                          onClick={() => {
+                            setTablesLoading(true)
+                            setTablesError('')
+                            setTablesRetryKey((key) => key + 1)
+                          }}
+                        >
+                          Retry loading tables
+                        </button>
+                      </div>
+                    ) : dineInTables.length === 0 ? (
+                      <p className="dine-in-panel__hint">
+                        Please ask our restaurant staff to assign you a table before placing a dine-in order.
+                      </p>
+                    ) : (
+                      <>
+                        <div className="table-tile-grid" role="group" aria-label="Restaurant tables">
+                          {dineInTables.map((table) => {
+                            const selected = table.id === selectedTableId && table.eligible
+                            return (
+                              <button
+                                key={table.id}
+                                type="button"
+                                className={`table-tile ${selected ? 'table-tile--selected' : ''} ${
+                                  !table.eligible ? 'table-tile--disabled' : ''
+                                }`}
+                                disabled={!table.eligible}
+                                aria-pressed={selected}
+                                aria-label={`Table ${table.number}${table.eligible ? ', selectable' : ', unavailable'}`}
+                                onClick={() => handleSelectTable(table)}
+                              >
+                                <UtensilsCrossed size={14} aria-hidden="true" />
+                                <strong>{table.number}</strong>
+                              </button>
+                            )
+                          })}
+                        </div>
+
+                        {eligibleTables.length === 0 ? (
+                          <p className="dine-in-panel__hint">
+                            Please ask our restaurant staff to assign you a table before placing a dine-in order.
+                          </p>
+                        ) : selectedTable ? (
+                          <p className="dine-in-panel__verified">
+                            <CheckCircle2 size={15} /> Table {selectedTable.number} selected — our staff will confirm your order after you submit it.
+                          </p>
+                        ) : (
+                          <p className="dine-in-panel__hint">
+                            Highlighted tables are ready for dine-in ordering. Greyed-out tables require staff assignment.
+                          </p>
+                        )}
+                      </>
+                    )}
+                    {errors.tableId && <span className="field-error dine-in-panel__msg">{errors.tableId}</span>}
+                  </div>
+                )}
+
                 <div className="field">
-                  <label htmlFor="instructions">Order instructions (optional)</label>
+                  <label htmlFor="instructions">
+                    {isDineIn ? 'Special instructions (optional)' : 'Order instructions (optional)'}
+                  </label>
                   <textarea
                     id="instructions"
                     className="input input--area"
                     rows={3}
-                    placeholder="e.g. Call when you arrive"
+                    placeholder={isDineIn ? 'e.g. Less spicy, Jain preparation' : 'e.g. Call when you arrive'}
                     value={instructions}
                     onChange={(event) => setInstructions(event.target.value)}
                   />
@@ -227,83 +407,115 @@ export default function Checkout() {
 
               <section className="panel">
                 <h2 className="panel__title">Payment method</h2>
-                <div className="pay-list">
-                  <label className={`pay-row ${payment === 'cod' ? 'pay-row--selected' : ''}`}>
-                    <input
-                      type="radio"
-                      name="payment"
-                      value="cod"
-                      checked={payment === 'cod'}
-                      onChange={() => setPayment('cod')}
-                    />
-                    <span className="pay-row__dot" aria-hidden="true" />
-                    <span className="pay-row__text">
-                      <strong>Cash on Delivery</strong>
-                      <span>{fulfillment === 'delivery' ? 'Pay when your order arrives.' : 'Pay at pickup.'}</span>
-                    </span>
-                  </label>
-                  <label className={`pay-row ${payment === 'online' ? 'pay-row--selected' : ''}`}>
-                    <input
-                      type="radio"
-                      name="payment"
-                      value="online"
-                      checked={payment === 'online'}
-                      onChange={() => setPayment('online')}
-                    />
-                    <span className="pay-row__dot" aria-hidden="true" />
-                    <span className="pay-row__text">
-                      <strong>Sandbox online payment</strong>
-                      <span>Demo only. No money will be charged.</span>
-                    </span>
-                  </label>
-                </div>
+                {isDineIn ? (
+                  <div className="pay-list">
+                    <label className="pay-row pay-row--selected">
+                      <input type="radio" name="payment" value="restaurant" checked readOnly />
+                      <span className="pay-row__dot" aria-hidden="true" />
+                      <span className="pay-row__text">
+                        <strong>Pay at Restaurant</strong>
+                        <span>Your confirmed dine-in orders are combined on one table bill when you finish.</span>
+                      </span>
+                    </label>
+                  </div>
+                ) : (
+                  <div className="pay-list">
+                    <label className={`pay-row ${payment === 'cod' ? 'pay-row--selected' : ''}`}>
+                      <input
+                        type="radio"
+                        name="payment"
+                        value="cod"
+                        checked={payment === 'cod'}
+                        onChange={() => setPayment('cod')}
+                      />
+                      <span className="pay-row__dot" aria-hidden="true" />
+                      <span className="pay-row__text">
+                        <strong>Cash on Delivery</strong>
+                        <span>{isDelivery ? 'Pay when your order arrives.' : 'Pay at pickup.'}</span>
+                      </span>
+                    </label>
+                    <label className={`pay-row ${payment === 'online' ? 'pay-row--selected' : ''}`}>
+                      <input
+                        type="radio"
+                        name="payment"
+                        value="online"
+                        checked={payment === 'online'}
+                        onChange={() => setPayment('online')}
+                      />
+                      <span className="pay-row__dot" aria-hidden="true" />
+                      <span className="pay-row__text">
+                        <strong>Sandbox online payment</strong>
+                        <span>Demo only. No money will be charged.</span>
+                      </span>
+                    </label>
+                  </div>
+                )}
               </section>
             </div>
 
-            <div className="checkout-aside"><aside className="summary-card checkout-summary">
-              <h2 className="summary-card__title">Order summary</h2>
-              <ul className="summary-card__items">
-                {items.map((item) => (
-                  <li key={item.key}>
-                    <span>
-                      {item.name}
-                      {item.qty > 1 ? ` × ${item.qty}` : ''}
-                    </span>
-                    <span>{formatINR(item.price * item.qty)}</span>
-                  </li>
-                ))}
-              </ul>
-              <hr className="summary-card__rule" />
-              <dl className="summary-card__totals">
-                <div>
-                  <dt>Subtotal</dt>
-                  <dd>{formatINR(totals.subtotal, true)}</dd>
+            <div className="checkout-aside">
+              <aside className="summary-card checkout-summary">
+                <h2 className="summary-card__title">Order summary</h2>
+                <ul className="summary-card__items">
+                  {items.map((item) => (
+                    <li key={item.key}>
+                      <span>
+                        {item.name}
+                        {item.qty > 1 ? ` × ${item.qty}` : ''}
+                      </span>
+                      <span>{formatINR(item.price * item.qty)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <hr className="summary-card__rule" />
+                <dl className="summary-card__totals">
+                  <div>
+                    <dt>Subtotal</dt>
+                    <dd>{formatINR(totals.subtotal, true)}</dd>
+                  </div>
+                  <div>
+                    <dt>Tax (5%)</dt>
+                    <dd>{formatINR(totals.tax, true)}</dd>
+                  </div>
+                  <div>
+                    <dt>{isDelivery ? 'Delivery fee' : isDineIn ? 'Dine-in service' : 'Pickup'}</dt>
+                    <dd>{isDelivery ? formatINR(delivery, true) : 'Free'}</dd>
+                  </div>
+                </dl>
+                <hr className="summary-card__rule" />
+                <div className="summary-card__total">
+                  <span>Total</span>
+                  <strong>{formatINR(total, true)}</strong>
                 </div>
-                <div>
-                  <dt>Tax (5%)</dt>
-                  <dd>{formatINR(totals.tax, true)}</dd>
-                </div>
-                <div>
-                  <dt>{fulfillment === 'delivery' ? 'Delivery fee' : 'Pickup'}</dt>
-                  <dd>{fulfillment === 'delivery' ? formatINR(delivery, true) : 'Free'}</dd>
-                </div>
-              </dl>
-              <hr className="summary-card__rule" />
-              <div className="summary-card__total">
-                <span>Total</span>
-                <strong>{formatINR(total, true)}</strong>
-              </div>
-              <button type="button" className="btn btn--forest btn--block summary-card__cta" onClick={handlePlaceOrder} disabled={placing}>
-                Place order <ArrowRight size={15} />
-              </button>
-              <p className="summary-card__hint">{payment === 'cod' ? 'Cash on delivery · pay when it arrives.' : 'Sandbox payment · no real money is collected.'}</p>
-            </aside>
+                <button
+                  type="button"
+                  className="btn btn--forest btn--block summary-card__cta"
+                  onClick={handlePlaceOrder}
+                  disabled={!canSubmitOrder}
+                >
+                  {isDineIn ? 'Place Dine-in Order' : 'Place order'} <ArrowRight size={15} />
+                </button>
+                <p className="summary-card__hint">
+                  {isDineIn
+                    ? selectedTable
+                      ? `Table ${selectedTable.number} · awaiting staff confirmation after placing.`
+                      : 'Select your assigned table above to place a dine-in order.'
+                    : payment === 'cod'
+                      ? isDelivery
+                        ? 'Cash on delivery · pay when it arrives.'
+                        : 'Pay at pickup counter.'
+                      : 'Sandbox payment · no real money is collected.'}
+                </p>
+              </aside>
               <div className={`demo-note ${submitError ? 'demo-note--error' : ''}`}>
                 {submitError ? (
                   submitError
                 ) : (
                   <>
-                    <strong>Demo order</strong> · No live payment or delivery.
+                    <strong>{isDineIn ? 'Table service' : 'Demo order'}</strong> ·{' '}
+                    {isDineIn
+                      ? 'Orders are reviewed by our staff before preparation.'
+                      : 'No live payment or delivery.'}
                   </>
                 )}
               </div>
@@ -313,10 +525,19 @@ export default function Checkout() {
       </main>
       <SlimFooter />
 
-      <Modal open={placing} onClose={() => {}} className="status-modal status-modal--placing" overlayClassName="modal-overlay--status">
+      <Modal
+        open={placing}
+        onClose={() => {}}
+        className="status-modal status-modal--placing"
+        overlayClassName="modal-overlay--status"
+      >
         <span className="eyebrow">Order in progress</span>
         <h2 className="status-modal__title">Placing your order…</h2>
-        <p className="status-modal__text">This is a demo. No payment will be taken.</p>
+        <p className="status-modal__text">
+          {isDineIn
+            ? 'Sending your order request to our restaurant staff for confirmation.'
+            : 'This is a demo. No payment will be taken.'}
+        </p>
         <span className="status-modal__loader">
           <Loader2 size={16} className="spin" /> Sending it to the kitchen
         </span>
@@ -324,4 +545,3 @@ export default function Checkout() {
     </div>
   )
 }
-
