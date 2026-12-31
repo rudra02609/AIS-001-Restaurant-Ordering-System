@@ -1,8 +1,16 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Clock, Plus, Receipt, RefreshCw, Search, Users } from 'lucide-react'
-import { AdminBadge, AdminHeader } from './AdminDialog.jsx'
-import { getAdminTable, listAdminTables, startTableSession, generateSessionInvoice, setAdminTableStatus } from '../api/admin.js'
+import { Check, Clock, Plus, Receipt, RefreshCw, Search, Users, X } from 'lucide-react'
+import AdminDialog, { AdminBadge, AdminHeader } from './AdminDialog.jsx'
+import {
+  cancelOrder,
+  generateSessionInvoice,
+  getAdminTable,
+  listAdminTables,
+  setAdminTableStatus,
+  startTableSession,
+  updateOrderStatus,
+} from '../api/admin.js'
 import { formatINR } from '../data/menu.js'
 import OrderBuilder from './pos/OrderBuilder.jsx'
 import { useAdminPolling } from './pos/useAdminPolling.js'
@@ -27,6 +35,8 @@ export default function Tables() {
   const [actionError, setActionError] = useState('')
   const [notice, setNotice] = useState('')
   const [busyAction, setBusyAction] = useState('')
+  const [rejectTarget, setRejectTarget] = useState(null)
+  const [rejectReason, setRejectReason] = useState('')
 
   const tablesPoll = useAdminPolling(() => listAdminTables(), { interval: 4000 })
   const detailPoll = useAdminPolling(
@@ -93,6 +103,27 @@ export default function Tables() {
       `Table ${table.number} session started.`,
     )
     if (started) selectTable(table.id)
+  }
+
+  async function handleAcceptOrder(order) {
+    await runAction(
+      `accept-${order.id}`,
+      () => updateOrderStatus(order.id, 'CONFIRMED', 'Accepted by staff after guest confirmation'),
+      `Order #${order.reference} accepted and sent to the kitchen queue.`,
+    )
+  }
+
+  async function handleConfirmReject() {
+    if (!rejectTarget) return
+    await runAction(
+      `reject-${rejectTarget.id}`,
+      async () => {
+        await cancelOrder(rejectTarget.id, rejectReason.trim() || 'Order rejected by staff')
+        setRejectTarget(null)
+        setRejectReason('')
+      },
+      `Order #${rejectTarget.reference} rejected.`,
+    )
   }
 
   async function handleGenerateBill(sessionId) {
@@ -231,7 +262,12 @@ export default function Tables() {
                           <span>
                             <Clock size={12} /> {formatOccupantTime(active.startedAt, active.occupantMinutes)}
                           </span>
-                          <span>{active.orderCount} order{active.orderCount === 1 ? '' : 's'} / {formatINR(active.subtotal, true)}</span>
+                          <span>{active.acceptedOrderCount ?? active.orderCount} accepted / {formatINR(active.subtotal, true)}</span>
+                          {(active.pendingApprovalCount || 0) > 0 && (
+                            <span className="pos-table-card__invoice">
+                              {active.pendingApprovalCount} awaiting approval
+                            </span>
+                          )}
                           {active.openInvoice && (
                             <span className="pos-table-card__invoice">Bill {active.openInvoice.invoiceNumber} pending</span>
                           )}
@@ -382,7 +418,11 @@ export default function Tables() {
                       <button
                         type="button"
                         className="admin-btn admin-btn--ghost"
-                        disabled={busyAction === 'bill' || session.orderCount === 0}
+                        disabled={
+                          busyAction === 'bill' ||
+                          session.orderCount === 0 ||
+                          (session.pendingApprovalCount || 0) > 0
+                        }
                         onClick={() => handleGenerateBill(session.id)}
                       >
                         <Receipt size={14} /> {busyAction === 'bill' ? 'Generating...' : 'Generate bill'}
@@ -399,29 +439,112 @@ export default function Tables() {
                     )}
                   </div>
 
-                  <h3 className="admin-subhead pos-detail-heading">Orders in this session</h3>
-                  {session.orders.length === 0 ? (
-                    <div className="admin-empty">No orders added yet.</div>
-                  ) : (
-                    <ul className="pos-detail-orders">
-                      {session.orders.map((order) => (
-                        <li key={order.id}>
-                          <div>
-                            <strong>#{order.reference}</strong>
-                            <span>
-                              {formatTime(order.createdAt)} / {(order.items || []).length} item{(order.items || []).length === 1 ? '' : 's'}
-                            </span>
-                          </div>
-                          <div className="pos-detail-orders__end">
-                            <AdminBadge tone={ORDER_STATUS_TONES[order.status] || 'amber'}>
-                              {ORDER_STATUS_LABELS[order.status] || order.status}
-                            </AdminBadge>
-                            <strong>{formatINR(order.total, true)}</strong>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  {(() => {
+                    const allOrders = session.orders || []
+                    const pendingOrders = allOrders.filter(
+                      (o) => o.awaitingApproval || (o.orderType === 'DINE_IN' && o.status === 'PLACED' && o.source === 'CUSTOMER'),
+                    )
+                    const activeOrders = allOrders.filter(
+                      (o) => !pendingOrders.includes(o) && !['COMPLETED', 'CANCELLED'].includes(o.status),
+                    )
+                    const servedOrders = allOrders.filter((o) => o.status === 'COMPLETED')
+                    return (
+                      <>
+                        {pendingOrders.length > 0 && (
+                          <>
+                            <h3 className="admin-subhead pos-detail-heading">
+                              Pending Customer Orders ({pendingOrders.length})
+                            </h3>
+                            <ul className="pos-detail-orders">
+                              {pendingOrders.map((order) => (
+                                <li key={order.id}>
+                                  <div>
+                                    <strong>#{order.reference}</strong>
+                                    <span>
+                                      {order.customer?.name} · {formatTime(order.createdAt)} · {(order.items || []).length} item{(order.items || []).length === 1 ? '' : 's'}
+                                    </span>
+                                  </div>
+                                  <div className="pos-detail-orders__end" style={{ flexWrap: 'wrap', gap: 6 }}>
+                                    <AdminBadge tone="amber">Awaiting Approval</AdminBadge>
+                                    <strong>{formatINR(order.total, true)}</strong>
+                                    <button
+                                      type="button"
+                                      className="admin-btn admin-btn--primary admin-btn--xs"
+                                      disabled={busyAction === `accept-${order.id}`}
+                                      onClick={() => handleAcceptOrder(order)}
+                                    >
+                                      <Check size={12} /> Accept
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="admin-btn admin-btn--ghost admin-btn--xs"
+                                      disabled={busyAction === `reject-${order.id}`}
+                                      onClick={() => {
+                                        setRejectTarget(order)
+                                        setRejectReason('')
+                                      }}
+                                    >
+                                      <X size={12} /> Reject
+                                    </button>
+                                  </div>
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+
+                        <h3 className="admin-subhead pos-detail-heading">
+                          Accepted / Active Orders ({activeOrders.length})
+                        </h3>
+                        {activeOrders.length === 0 ? (
+                          <div className="admin-empty">No active accepted orders.</div>
+                        ) : (
+                          <ul className="pos-detail-orders">
+                            {activeOrders.map((order) => (
+                              <li key={order.id}>
+                                <div>
+                                  <strong>#{order.reference}</strong>
+                                  <span>
+                                    {formatTime(order.createdAt)} / {(order.items || []).length} item{(order.items || []).length === 1 ? '' : 's'}
+                                  </span>
+                                </div>
+                                <div className="pos-detail-orders__end">
+                                  <AdminBadge tone={ORDER_STATUS_TONES[order.status] || 'amber'}>
+                                    {ORDER_STATUS_LABELS[order.status] || order.status}
+                                  </AdminBadge>
+                                  <strong>{formatINR(order.total, true)}</strong>
+                                </div>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {servedOrders.length > 0 && (
+                          <>
+                            <h3 className="admin-subhead pos-detail-heading">
+                              Served Orders ({servedOrders.length})
+                            </h3>
+                            <ul className="pos-detail-orders">
+                              {servedOrders.map((order) => (
+                                <li key={order.id}>
+                                  <div>
+                                    <strong>#{order.reference}</strong>
+                                    <span>
+                                      {formatTime(order.createdAt)} / {(order.items || []).length} item{(order.items || []).length === 1 ? '' : 's'}
+                                    </span>
+                                  </div>
+                                  <div className="pos-detail-orders__end">
+                                    <AdminBadge tone="green">Served</AdminBadge>
+                                    <strong>{formatINR(order.total, true)}</strong>
+                                  </div>
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                      </>
+                    )
+                  })()}
 
                   <h3 className="admin-subhead pos-detail-heading">Bills</h3>
                   {session.invoices.length === 0 ? (
@@ -470,6 +593,40 @@ export default function Tables() {
           }}
         />
       )}
+
+      <AdminDialog
+        open={Boolean(rejectTarget)}
+        onClose={() => setRejectTarget(null)}
+        title="Reject Customer Order"
+        subtitle={rejectTarget ? `Order #${rejectTarget.reference}` : ''}
+        width="440px"
+        footer={
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, width: '100%' }}>
+            <button type="button" className="admin-btn admin-btn--ghost" onClick={() => setRejectTarget(null)}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="admin-btn admin-btn--primary"
+              disabled={rejectTarget && busyAction === `reject-${rejectTarget.id}`}
+              onClick={handleConfirmReject}
+            >
+              Reject Order
+            </button>
+          </div>
+        }
+      >
+        <label className="admin-field">
+          <span>Rejection reason (optional)</span>
+          <textarea
+            className="admin-input"
+            rows={3}
+            placeholder="e.g. Guest did not confirm order at table"
+            value={rejectReason}
+            onChange={(event) => setRejectReason(event.target.value)}
+          />
+        </label>
+      </AdminDialog>
     </div>
   )
 }

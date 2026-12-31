@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ClipboardList, Receipt, RefreshCw, Search, X } from 'lucide-react'
+import { ArrowRight, Check, ClipboardList, Receipt, RefreshCw, Search, X } from 'lucide-react'
 import AdminDialog, { AdminBadge, AdminHeader } from './AdminDialog.jsx'
 import { cancelOrder, getAdminOrderQueue, updateOrderStatus, updatePaymentStatus } from '../api/admin.js'
 import { formatINR } from '../data/menu.js'
@@ -93,6 +93,15 @@ export default function Orders() {
 
   const queuePoll = useAdminPolling(() => getAdminOrderQueue({ limit: 100 }), { interval: 3000 })
   const orders = useMemo(() => (Array.isArray(queuePoll.data) ? queuePoll.data : []), [queuePoll.data])
+
+  const pendingApprovals = useMemo(
+    () => orders.filter((order) => order.awaitingApproval || (order.orderType === 'DINE_IN' && order.status === 'PLACED' && order.source === 'CUSTOMER')),
+    [orders],
+  )
+  const kitchenOrders = useMemo(
+    () => orders.filter((order) => !pendingApprovals.includes(order)),
+    [orders, pendingApprovals],
+  )
 
   const counts = useMemo(() => {
     const base = { ALL: orders.length, PLACED: 0, CONFIRMED: 0, PREPARING: 0, READY_GROUP: 0 }
@@ -208,12 +217,12 @@ export default function Orders() {
 
       <div className="pos-queue-summary">
         <div>
-          <span>In queue</span>
-          <strong>{counts.ALL}</strong>
+          <span>Awaiting approval</span>
+          <strong>{pendingApprovals.length}</strong>
         </div>
         <div>
-          <span>Placed</span>
-          <strong>{counts.PLACED}</strong>
+          <span>Kitchen queue</span>
+          <strong>{kitchenOrders.length}</strong>
         </div>
         <div>
           <span>Preparing</span>
@@ -225,6 +234,55 @@ export default function Orders() {
         </div>
         <div className="pos-queue-summary__note">Oldest orders appear first. Live refresh every 3 seconds.</div>
       </div>
+
+      {pendingApprovals.length > 0 && (
+        <section className="admin-card" style={{ marginBottom: 18, borderColor: '#d9c48d' }}>
+          <div className="admin-card__head">
+            <div>
+              <h2>Awaiting Approval ({pendingApprovals.length})</h2>
+              <p>Customer dine-in orders waiting for staff confirmation before entering the kitchen queue.</p>
+            </div>
+          </div>
+          <ul className="pos-detail-orders" style={{ marginTop: 8 }}>
+            {pendingApprovals.map((order) => (
+              <li key={order.id}>
+                <div>
+                  <strong>
+                    #{order.reference} {order.table?.number ? `· ${tableLabel(order.table.number)}` : ''}
+                  </strong>
+                  <span>
+                    {order.customer?.name || 'Guest'} · Customer request · {formatTime(order.createdAt)} ·{' '}
+                    {(order.items || []).map((i) => `${i.name}×${i.quantity}`).join(', ')}
+                  </span>
+                </div>
+                <div className="pos-detail-orders__end" style={{ flexWrap: 'wrap', gap: 8 }}>
+                  <AdminBadge tone="amber">Awaiting Approval</AdminBadge>
+                  <strong>{formatINR(order.total, true)}</strong>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--primary admin-btn--xs"
+                    disabled={busyKey === `status-${order.id}`}
+                    onClick={() => advance(order)}
+                  >
+                    <Check size={12} /> Accept Order
+                  </button>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--ghost admin-btn--xs"
+                    disabled={busyKey === `cancel-${order.id}`}
+                    onClick={() => {
+                      setCancelTarget(order)
+                      setCancelNote('')
+                    }}
+                  >
+                    <X size={12} /> Reject
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="admin-card admin-filter-card">
         <label className="admin-field">
