@@ -26,6 +26,7 @@ services:
     restart: "no"
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-ais_user}:${POSTGRES_PASSWORD:-ais_password}@db:5432/${POSTGRES_DB:-ais_restaurant}?schema=public
+      DIRECT_URL: postgresql://${POSTGRES_USER:-ais_user}:${POSTGRES_PASSWORD:-ais_password}@db:5432/${POSTGRES_DB:-ais_restaurant}?schema=public
     depends_on:
       db:
         condition: service_healthy
@@ -42,6 +43,7 @@ services:
       NODE_ENV: production
       PORT: 4000
       DATABASE_URL: postgresql://${POSTGRES_USER:-ais_user}:${POSTGRES_PASSWORD:-ais_password}@db:5432/${POSTGRES_DB:-ais_restaurant}?schema=public
+      DIRECT_URL: postgresql://${POSTGRES_USER:-ais_user}:${POSTGRES_PASSWORD:-ais_password}@db:5432/${POSTGRES_DB:-ais_restaurant}?schema=public
       JWT_SECRET: ${JWT_SECRET:-change-this-in-production}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-12h}
       BCRYPT_ROUNDS: ${BCRYPT_ROUNDS:-10}
