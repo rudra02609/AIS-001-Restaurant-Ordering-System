@@ -8,7 +8,8 @@ This project uses **PostgreSQL 16** as the database, managed through **Prisma OR
 ### Environment Variables
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `DATABASE_URL` | Yes | PostgreSQL connection string |
+| `DATABASE_URL` | Yes | PostgreSQL connection string used by the Prisma Client (pooled Neon URL in production) |
+| `DIRECT_URL` | Yes | Direct (unpooled) PostgreSQL connection string used by Prisma Migrate (same local database in development) |
 | `TEST_DATABASE_URL` | No | Overrides test database URL |
 
 ### Docker Compose Services
@@ -74,9 +75,15 @@ npx prisma generate
 # Create migration (development)
 npx prisma migrate dev --name <migration_name>
 
-# Deploy migrations (production/CI)
+# Deploy migrations (production/CI) — uses DIRECT_URL
 npx prisma migrate deploy
 ```
+
+### Neon Production Connections
+- Use Neon's **pooled** connection string for `DATABASE_URL` (runtime Prisma Client).
+- Use Neon's **direct/unpooled** connection string for `DIRECT_URL` (Prisma Migrate).
+- Both URLs should include `sslmode=require`; apply schema changes only with `prisma migrate deploy`, never `migrate dev` or `db:reset` in production.
+- `npm run db:seed` is idempotent: it creates missing demo data, preserves existing admin accounts and settings, and never modifies orders/carts. Re-running it refreshes the demo menu fields.
 
 ### CI/CD Pipeline
 - On every push, GitHub Actions spins up PostgreSQL 16

@@ -3,6 +3,8 @@
 NODE_ENV=development
 PORT=4000
 DATABASE_URL=postgresql://ais_user:ais_password@localhost:5432/ais_restaurant?schema=public
+# PostgreSQL direct connection used by Prisma Migrate. For Neon, use the unpooled URL here and the pooled URL in DATABASE_URL.
+DIRECT_URL=postgresql://ais_user:ais_password@localhost:5432/ais_restaurant?schema=public
 JWT_SECRET=replace-with-a-long-random-secret-string
 JWT_EXPIRES_IN=12h
 BCRYPT_ROUNDS=10

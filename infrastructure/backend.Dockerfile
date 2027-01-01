@@ -18,7 +18,10 @@ RUN apk add --no-cache openssl && addgroup -S app && adduser -S app -G app
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/prisma ./prisma
+COPY docker-entrypoint.sh ./
 COPY package.json ./
+RUN chmod +x docker-entrypoint.sh
 USER app
 EXPOSE 4000
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
 CMD ["node", "dist/server.js"]

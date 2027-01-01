@@ -2,9 +2,11 @@ import { execSync } from "node:child_process";
 import { getTestDatabaseUrl } from "./helpers/env";
 
 export default function globalSetup() {
+  const testDatabaseUrl = getTestDatabaseUrl();
   const env = {
     ...process.env,
-    DATABASE_URL: getTestDatabaseUrl(),
+    DATABASE_URL: testDatabaseUrl,
+    DIRECT_URL: testDatabaseUrl,
     NODE_ENV: "test",
     BCRYPT_ROUNDS: "4",
   } as NodeJS.ProcessEnv;

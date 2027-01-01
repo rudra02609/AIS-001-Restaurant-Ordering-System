@@ -3,8 +3,8 @@ import { env } from "./config/env";
 import { prisma } from "./db/prisma";
 
 const app = createApp();
-const server = app.listen(env.PORT, () => {
-  console.log(`AIS-001 API listening on port ${env.PORT} (${env.NODE_ENV})`);
+const server = app.listen(env.PORT, "0.0.0.0", () => {
+  console.log("AIS-001 API listening on 0.0.0.0");
 });
 
 async function shutdown(signal: string) {
