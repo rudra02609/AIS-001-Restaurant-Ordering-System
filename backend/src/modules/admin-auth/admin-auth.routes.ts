@@ -13,8 +13,15 @@ const loginLimiter = createRateLimiter({
   message: "Too many login attempts. Please wait a moment and try again.",
 });
 
+const sessionLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 120,
+  keyFn: (req) => req.ip || "unknown",
+  message: "Too many requests. Please wait a moment and try again.",
+});
+
 export const adminAuthRouter = Router();
 
 adminAuthRouter.post("/login", loginLimiter, validate({ body: adminLoginSchema }), handleLogin);
-adminAuthRouter.post("/logout", authenticate, handleLogout);
-adminAuthRouter.get("/me", authenticate, handleMe);
+adminAuthRouter.post("/logout", sessionLimiter, authenticate, handleLogout);
+adminAuthRouter.get("/me", sessionLimiter, authenticate, handleMe);
