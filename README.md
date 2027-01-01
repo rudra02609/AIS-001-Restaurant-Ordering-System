@@ -229,8 +229,9 @@ Seed data is database-driven and idempotent. Re-running the seed refreshes demo 
 | --- | --- | --- |
 | `NODE_ENV` | No | `development`, `test`, or `production` (default `development`) |
 | `PORT` | No | API port (default `4000`) |
-| `DATABASE_URL` | Yes | PostgreSQL connection string |
-| `JWT_SECRET` | Yes | At least 16 characters; use a long random value |
+| `DATABASE_URL` | Yes | PostgreSQL connection string (pooled Neon URL in production) |
+| `DIRECT_URL` | Yes | Direct/unpooled PostgreSQL URL for Prisma Migrate (Neon unpooled URL in production; same local database in development) |
+| `JWT_SECRET` | Yes | At least 16 characters in development/test; at least 32 random characters in production |
 | `JWT_EXPIRES_IN` | No | JWT lifetime (default `12h`) |
 | `BCRYPT_ROUNDS` | No | Password hashing cost (default `10`) |
 | `CORS_ORIGIN` | No | Comma-separated allowed origins, or `*` |
