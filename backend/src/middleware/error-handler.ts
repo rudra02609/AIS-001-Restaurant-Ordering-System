@@ -17,20 +17,27 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     return sendError(res, error.statusCode, error.code, error.message, error.details);
   }
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    const details = env.NODE_ENV === "production" ? undefined : error.meta;
     if (error.code === "P2002") {
-      return sendError(res, 409, "CONFLICT", "A record with these values already exists", error.meta);
+      return sendError(res, 409, "CONFLICT", "A record with these values already exists", details);
     }
     if (error.code === "P2025") {
       return sendError(res, 404, "NOT_FOUND", "Resource not found");
     }
     if (error.code === "P2003") {
-      return sendError(res, 400, "BAD_REQUEST", "Related record constraint failed", error.meta);
+      return sendError(res, 400, "BAD_REQUEST", "Related record constraint failed", details);
     }
     return sendError(res, 400, "DATABASE_ERROR", "Database operation failed");
   }
   const httpStatus = (error as { status?: number }).status;
   if (typeof httpStatus === "number" && httpStatus >= 400 && httpStatus < 500) {
-    return sendError(res, httpStatus, "REQUEST_ERROR", error instanceof Error ? error.message : "Invalid request");
+    const message =
+      env.NODE_ENV === "production"
+        ? "Invalid request"
+        : error instanceof Error
+          ? error.message
+          : "Invalid request";
+    return sendError(res, httpStatus, "REQUEST_ERROR", message);
   }
   console.error("Unhandled error:", error);
   const message = env.NODE_ENV === "production" ? "Something went wrong" : String(error);

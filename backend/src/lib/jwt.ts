@@ -12,13 +12,14 @@ export type AdminTokenPayload = {
 
 export function signAdminToken(payload: AdminTokenPayload): string {
   return jwt.sign(payload, env.JWT_SECRET, {
+    algorithm: "HS256",
     expiresIn: env.JWT_EXPIRES_IN as SignOptions["expiresIn"],
   });
 }
 
 export function verifyAdminToken(token: string): AdminTokenPayload {
   try {
-    const decoded = jwt.verify(token, env.JWT_SECRET);
+    const decoded = jwt.verify(token, env.JWT_SECRET, { algorithms: ["HS256"] });
     if (typeof decoded === "string" || !decoded.sub) throw new Error("Malformed token");
     return {
       sub: String(decoded.sub),
